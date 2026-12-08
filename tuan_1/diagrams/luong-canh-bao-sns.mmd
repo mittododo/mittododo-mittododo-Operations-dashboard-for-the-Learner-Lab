@@ -1,0 +1,10 @@
+flowchart TD
+    Input([Nhận snapshot theo lịch]) --> Fresh{Snapshot còn mới và đầy đủ?}
+    Fresh -->|Không| Skip[Ghi trạng thái nguồn và bỏ qua đánh giá]
+    Fresh -->|Có| Limit{Đã chạm hoặc vượt ngưỡng?}
+    Limit -->|Không| Reset[Lưu trạng thái dưới ngưỡng]
+    Limit -->|Có| Sent{Trước đó ở dưới ngưỡng?}
+    Sent -->|Không| Keep[Ghi trạng thái và bỏ qua gửi SNS]
+    Sent -->|Có| Notify[Gửi SNS và lưu trạng thái khi gửi thành công]
+    classDef focus fill:#fff0d7,stroke:#b56817,color:#202f45
+    class Limit,Notify focus

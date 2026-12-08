@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant UI as Trình duyệt
+    participant API as API Gateway
+    participant Read as Lambda đọc
+    participant DB as DynamoDB
+
+    UI->>API: GET /summary và token
+    API->>Read: Chuyển yêu cầu
+    alt Token hoặc tham số không hợp lệ
+        Read-->>API: 401 thiếu hoặc sai token, 400 sai tham số
+        API-->>UI: Trả mã lỗi
+    else Yêu cầu hợp lệ
+        Read->>DB: Đọc snapshot theo vùng và kỳ
+        DB-->>Read: Snapshot hoặc kết quả rỗng
+        Read-->>API: Dữ liệu, lần cập nhật và trạng thái
+        API-->>UI: Trả dữ liệu dashboard
+    end
+    Note over Read,DB: Luồng đọc không gọi Cost Explorer.

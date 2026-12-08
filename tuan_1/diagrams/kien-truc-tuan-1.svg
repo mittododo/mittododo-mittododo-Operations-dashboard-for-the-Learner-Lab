@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 660" role="img" aria-labelledby="kien-truc-tuan-1-title kien-truc-tuan-1-desc">
+  <title id="kien-truc-tuan-1-title">Kiến trúc dashboard cho AWS Learner Lab</title>
+  <desc id="kien-truc-tuan-1-desc">EventBridge kích hoạt Lambda thu thập để gọi các API AWS, lưu snapshot và chi phí vào DynamoDB và gửi cảnh báo qua SNS. Trình duyệt tải giao diện từ S3 và đọc dữ liệu DynamoDB qua API Gateway và Lambda.</desc>
+  <defs>
+    <marker id="kien-truc-tuan-1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 0 10 Z" fill="#4a5d76"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="660" fill="#f6f8fc"/>
+  <g font-family="Geist, Segoe UI, Arial, sans-serif">
+    <text x="56" y="52" fill="#84501b" font-size="15" font-weight="700" letter-spacing="1.8">AWS ACADEMY LEARNER LAB  ·  TUẦN 1</text>
+    <text x="56" y="102" fill="#202f45" font-size="39" font-weight="700">Kiến trúc dashboard vận hành</text>
+    <text x="56" y="132" fill="#4a5d76" font-size="17">Thiết kế dự kiến tại us-east-1  ·  Trần Hữu Thành Đô</text>
+
+    <rect x="56" y="156" width="1168" height="260" rx="16" fill="#eaf0f8" stroke="#cbd7e6"/>
+    <rect x="56" y="436" width="1168" height="152" rx="16" fill="#eaf0f8" stroke="#cbd7e6"/>
+    <text x="84" y="186" fill="#314963" font-size="16" font-weight="700">THU THẬP VÀ CẢNH BÁO</text>
+    <text x="84" y="464" fill="#314963" font-size="16" font-weight="700">GIAO DIỆN VÀ ĐỌC DỮ LIỆU</text>
+
+    <g fill="none" stroke="#4a5d76" stroke-width="2" marker-end="url(#kien-truc-tuan-1-arrow)">
+      <path d="M316 242 H390"/>
+      <path d="M634 242 H914"/>
+      <path d="M513 288 V320"/>
+      <path d="M634 266 H766 Q776 266 776 276 V350 Q776 360 786 360 H914"/>
+      <path d="M316 524 H390"/>
+      <path d="M634 524 H746"/>
+      <path d="M1038 524 H1186 Q1196 524 1196 514 V276 Q1196 266 1186 266 H1168"/>
+    </g>
+    <text x="765" y="228" text-anchor="middle" fill="#4a5d76" font-size="14">Ghi dữ liệu</text>
+    <text x="852" y="347" text-anchor="middle" fill="#4a5d76" font-size="14">Vượt ngưỡng</text>
+    <text x="1107" y="509" text-anchor="middle" fill="#4a5d76" font-size="14">Đọc dữ liệu</text>
+
+    <g>
+      <rect x="84" y="206" width="232" height="82" rx="12" fill="#ffffff" stroke="#b0c0d4" stroke-width="1.5"/>
+      <text x="100" y="233" fill="#202f45" font-size="19" font-weight="700">Amazon EventBridge</text>
+      <text x="100" y="256" fill="#4a5d76" font-size="15">Lịch kiểm kê · 15 phút</text>
+      <text x="100" y="274" fill="#4a5d76" font-size="15">Lịch chi phí · 24 giờ</text>
+    </g>
+    <g>
+      <rect x="392" y="206" width="242" height="82" rx="12" fill="#fff0d7" stroke="#b56817" stroke-width="1.5"/>
+      <text x="408" y="233" fill="#202f45" font-size="19" font-weight="700">Lambda thu thập</text>
+      <text x="408" y="256" fill="#4a5d76" font-size="15">Kiểm kê và chi phí</text>
+      <text x="408" y="274" fill="#4a5d76" font-size="15">Chạy bằng LabRole</text>
+    </g>
+    <g>
+      <rect x="916" y="206" width="250" height="82" rx="12" fill="#fff0d7" stroke="#b56817" stroke-width="1.5"/>
+      <text x="932" y="233" fill="#202f45" font-size="19" font-weight="700">Amazon DynamoDB</text>
+      <text x="932" y="256" fill="#4a5d76" font-size="15">Snapshot tài nguyên</text>
+      <text x="932" y="274" fill="#4a5d76" font-size="15">Bộ nhớ đệm chi phí</text>
+    </g>
+    <g>
+      <rect x="392" y="322" width="242" height="76" rx="12" fill="#ffffff" stroke="#b0c0d4" stroke-width="1.5"/>
+      <text x="408" y="349" fill="#202f45" font-size="19" font-weight="700">API nguồn AWS</text>
+      <text x="408" y="372" fill="#4a5d76" font-size="15">EC2 · RDS · SageMaker · EKS</text>
+      <text x="408" y="390" fill="#4a5d76" font-size="15">Cost Explorer</text>
+    </g>
+    <g>
+      <rect x="916" y="322" width="250" height="76" rx="12" fill="#ffffff" stroke="#b0c0d4" stroke-width="1.5"/>
+      <text x="932" y="349" fill="#202f45" font-size="19" font-weight="700">Amazon SNS</text>
+      <text x="932" y="372" fill="#4a5d76" font-size="15">Thông báo khi chạm</text>
+      <text x="932" y="390" fill="#4a5d76" font-size="15">hoặc vượt ngưỡng</text>
+    </g>
+    <g>
+      <rect x="84" y="482" width="232" height="82" rx="12" fill="#ffffff" stroke="#b0c0d4" stroke-width="1.5"/>
+      <text x="100" y="509" fill="#202f45" font-size="19" font-weight="700">Amazon S3</text>
+      <text x="100" y="532" fill="#4a5d76" font-size="15">Lưu tệp giao diện</text>
+    </g>
+    <g>
+      <rect x="392" y="482" width="242" height="82" rx="12" fill="#ffffff" stroke="#b0c0d4" stroke-width="1.5"/>
+      <text x="408" y="509" fill="#202f45" font-size="19" font-weight="700">Trình duyệt</text>
+      <text x="408" y="532" fill="#4a5d76" font-size="15">Dashboard và trạng thái dữ liệu</text>
+    </g>
+    <g>
+      <rect x="748" y="482" width="290" height="82" rx="12" fill="#ffffff" stroke="#b0c0d4" stroke-width="1.5"/>
+      <text x="764" y="509" fill="#202f45" font-size="19" font-weight="700">API Gateway + Lambda đọc</text>
+      <text x="764" y="532" fill="#4a5d76" font-size="15">Kiểm tra token và tham số</text>
+      <text x="764" y="550" fill="#4a5d76" font-size="15">Đọc snapshot đã lưu</text>
+    </g>
+    <text x="56" y="628" fill="#465b77" font-size="16">Giao diện đọc bản đã lưu. Thao tác làm mới không gọi trực tiếp Cost Explorer.</text>
+  </g>
+</svg>

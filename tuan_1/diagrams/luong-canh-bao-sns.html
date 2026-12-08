@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Luồng cảnh báo SNS</title><style>body{margin:0;background:#f6f8fc}main{max-width:1280px;margin:auto}svg{display:block;width:100%;height:auto}</style></head><body><main>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 770" role="img" aria-labelledby="luong-canh-bao-sns-title luong-canh-bao-sns-desc">
+  <title id="luong-canh-bao-sns-title">Flowchart · Cảnh báo vượt ngưỡng</title>
+  <desc id="luong-canh-bao-sns-desc">Kiểm tra độ mới của snapshot và ngưỡng. Chỉ gửi SNS khi chạm ngưỡng lần đầu sau một trạng thái dưới ngưỡng.</desc>
+  <defs><marker id="luong-canh-bao-sns-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#4a5d76"/></marker></defs>
+  <rect width="1280" height="770" fill="#f6f8fc"/>
+  <g font-family="Geist, Segoe UI, Arial, sans-serif" fill="#202f45">
+  <text x="56" y="45" font-size="15" fill="#84501b" font-weight="700" letter-spacing="1.4">AWS ACADEMY LEARNER LAB  ·  THIẾT KẾ TUẦN 1</text>
+  <text x="56" y="94" font-size="38" font-weight="700">Flowchart · Cảnh báo vượt ngưỡng</text>
+  <text x="56" y="124" font-size="17" fill="#4a5d76">Luồng xử lý SNS dự kiến  ·  Trần Hữu Thành Đô</text>
+
+  <path d="M640 197 V213" stroke="#4a5d76" stroke-width="2" fill="none" marker-end="url(#luong-canh-bao-sns-arrow)"/>
+  <path d="M777 266 H926" stroke="#4a5d76" stroke-width="2" fill="none" marker-end="url(#luong-canh-bao-sns-arrow)"/>
+  <path d="M640 316 V337" stroke="#4a5d76" stroke-width="2" fill="none" marker-end="url(#luong-canh-bao-sns-arrow)"/>
+  <path d="M497 388 H394" stroke="#4a5d76" stroke-width="2" fill="none" marker-end="url(#luong-canh-bao-sns-arrow)"/>
+  <path d="M640 438 V466" stroke="#4a5d76" stroke-width="2" fill="none" marker-end="url(#luong-canh-bao-sns-arrow)"/>
+  <path d="M786 518 H926" stroke="#4a5d76" stroke-width="2" fill="none" marker-end="url(#luong-canh-bao-sns-arrow)"/>
+  <path d="M640 568 V620" stroke="#4a5d76" stroke-width="2" fill="none" marker-end="url(#luong-canh-bao-sns-arrow)"/>
+  <text x="852" y="253" font-size="15" text-anchor="middle" font-weight="700">Không</text>
+  <text x="655" y="333" font-size="15" font-weight="700">Có</text>
+  <text x="446" y="374" font-size="15" text-anchor="middle" font-weight="700">Không</text>
+  <text x="654" y="456" font-size="15" font-weight="700">Có</text>
+  <text x="852" y="505" font-size="15" text-anchor="middle" font-weight="700">Không</text>
+  <text x="655" y="600" font-size="15" font-weight="700">Có</text>
+  <rect x="479" y="146" width="322" height="51" rx="25" fill="#eaf0f8" stroke="#879bb3" stroke-width="1.5"/>
+  <text x="640" y="178" font-size="17" text-anchor="middle" font-weight="700">Nhận snapshot theo lịch</text>
+  <path d="M 640 216 L 776 266 L 640 316 L 504 266 Z" fill="#ffffff" stroke="#879bb3" stroke-width="1.6"/><text x="640" y="262" font-size="16" text-anchor="middle" font-weight="700">Snapshot còn mới</text>
+<text x="640" y="283" font-size="16" text-anchor="middle" fill="#4a5d76">và đầy đủ?</text>
+  <path d="M 640 338 L 782 388 L 640 438 L 498 388 Z" fill="#fff0d7" stroke="#b56817" stroke-width="1.6"/><text x="640" y="384" font-size="16" text-anchor="middle" font-weight="700">Đã chạm hoặc</text>
+<text x="640" y="405" font-size="16" text-anchor="middle" fill="#4a5d76">vượt ngưỡng?</text>
+  <path d="M 640 468 L 785 518 L 640 568 L 495 518 Z" fill="#ffffff" stroke="#879bb3" stroke-width="1.6"/><text x="640" y="514" font-size="16" text-anchor="middle" font-weight="700">Trước đó ở</text>
+<text x="640" y="535" font-size="16" text-anchor="middle" fill="#4a5d76">dưới ngưỡng?</text>
+  <rect x="928" y="232" width="272" height="68" rx="8" fill="#ffffff" stroke="#879bb3" stroke-width="1.5"/>
+  <text x="1064" y="259" font-size="16" text-anchor="middle" font-weight="700">Ghi trạng thái nguồn</text>
+<text x="1064" y="280" font-size="16" text-anchor="middle" fill="#4a5d76">Bỏ qua đánh giá lần này</text>
+  <rect x="80" y="354" width="312" height="68" rx="8" fill="#ffffff" stroke="#879bb3" stroke-width="1.5"/>
+  <text x="236" y="382" font-size="16" text-anchor="middle" font-weight="700">Lưu trạng thái dưới ngưỡng</text>
+<text x="236" y="403" font-size="16" text-anchor="middle" fill="#4a5d76">Cho phép cảnh báo lần vượt sau</text>
+  <rect x="928" y="484" width="272" height="68" rx="8" fill="#ffffff" stroke="#879bb3" stroke-width="1.5"/>
+  <text x="1064" y="512" font-size="16" text-anchor="middle" font-weight="700">Ghi trạng thái hiện tại</text>
+<text x="1064" y="533" font-size="16" text-anchor="middle" fill="#4a5d76">Bỏ qua gửi SNS</text>
+  <rect x="453" y="622" width="374" height="72" rx="9" fill="#fff0d7" stroke="#b56817" stroke-width="1.5"/>
+  <text x="640" y="651" font-size="16" text-anchor="middle" font-weight="700">Gửi thông báo qua SNS</text>
+<text x="640" y="672" font-size="16" text-anchor="middle" fill="#4a5d76">Gửi thành công thì lưu trạng thái</text>
+  <text x="80" y="735" font-size="16" fill="#465b77">Theo dõi trạng thái riêng cho ngưỡng tài nguyên và ngưỡng chi phí.</text>
+
+  </g>
+</svg>
+</main></body></html>

@@ -1,13 +1,15 @@
-# Phân công và thời lượng thực tế tuần 1
+# Nhật ký công việc tuần 1
 
-**Hình thức thực hiện** — Cá nhân  
-**Sinh viên** — Trần Hữu Thành Đô
+**Sinh viên** — Trần Hữu Thành Đô  
+**Hình thức** — Cá nhân  
 
-Nhật ký ghi thời gian sinh viên trực tiếp thực hiện công việc. Yêu cầu của tuần là tối thiểu 8 giờ. Thời gian Codex thao tác riêng không tính vào tổng thời lượng của sinh viên.
+## Công việc sinh viên trực tiếp thực hiện
 
-| Ngày       | Công việc sinh viên trực tiếp thực hiện                                                          | Kết quả hoặc minh chứng                                                                                        |                         Thời lượng thực tế |
-| ---------- | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- | -----------------------------------------: |
-| 08/12/2026 | Sao chép hồ sơ vào thư mục làm việc, khởi tạo Git, tạo hai commit và đẩy nhánh `main` lên GitHub | Commit `5601bf5` lưu tài liệu nguồn dữ liệu. Commit `2cbd131` lưu thiết kế, kế hoạch tuần 2 và nhật ký tuần 1. |                       [Bổ sung thời lượng] |
-|            | **Tổng thời lượng thực tế**                                                                      |                                                                                                                | **[Cộng thời lượng các công việc đã ghi]** |
+| Ngày | Công việc | Kết quả hoặc minh chứng |
+| --- | --- | --- |
+| 08/12/2026 | Sao chép hồ sơ vào thư mục làm việc, khởi tạo repo Git, tạo commit và push nhánh `main`. | Hai commit [`5601bf5`](https://github.com/mittododo/mittododo-mittododo-Operations-dashboard-for-the-Learner-Lab/commit/5601bf518186ca18ea9afdc9ce21bb8bc5cc5bb7) và [`2cbd131`](https://github.com/mittododo/mittododo-mittododo-Operations-dashboard-for-the-Learner-Lab/commit/2cbd131df0e6f0d11afec8d6881e38562a6be740). |
+| 08/12/2026 | Commit và push bản cập nhật nhật ký tuần 1. | Commit [`63c9396`](https://github.com/mittododo/mittododo-mittododo-Operations-dashboard-for-the-Learner-Lab/commit/63c9396ecd4a0607543390a0e41f8185444c8753). |
 
-Trước khi nộp, bổ sung những công việc khác bạn đã trực tiếp thực hiện, kèm ngày, kết quả và thời lượng. Nếu bạn tự kiểm tra lại Learner Lab, ghi kết quả của phiên bạn thao tác. Xóa ghi chú này sau khi hoàn thiện nhật ký.
+## Hỗ trợ AI
+
+Codex hỗ trợ soạn bản nháp, sắp xếp tài liệu, lên kế hoạch và thực hiện lần kiểm tra `LabRole`, tạo bucket S3 đã ghi trong [biên bản Learner Lab](kiem-tra-learner-lab.md).

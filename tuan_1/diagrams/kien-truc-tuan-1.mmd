@@ -1,0 +1,10 @@
+flowchart LR
+    Schedule["EventBridge theo lịch"] --> Collector["Lambda thu thập"]
+    Collector --> Inventory["EC2 · RDS · SageMaker · EKS"]
+    Collector --> Cost["Cost Explorer"]
+    Collector --> Store["DynamoDB · snapshot và bộ nhớ đệm"]
+    Collector --> Alerts["SNS · cảnh báo vượt ngưỡng"]
+    S3["S3 · tệp giao diện"] --> Browser["Trình duyệt"]
+    Browser --> Gateway["API Gateway"]
+    Gateway --> Reader["Lambda đọc dữ liệu"]
+    Reader --> Store
