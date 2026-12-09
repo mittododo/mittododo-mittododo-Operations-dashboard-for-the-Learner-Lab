@@ -14,4 +14,8 @@ Codex thao tác kiểm tra role và tạo bucket trong phiên đã ghi nhận. Q
 
 ## Kiểm tra lại ngày 08/12/2026
 
-Đã vào lại Learner Lab và xác nhận `LabRole` vẫn có `lambda.amazonaws.com` trong trust policy, bucket vẫn ở `us-east-1`, bốn tùy chọn Block Public Access đều bật và có tag `Project`, `Owner`. Giá trị `Project` là `learner-lab-ops-dashboard`. [Xem ba ảnh minh chứng](evidence/README.md).
+Đã vào lại Learner Lab và xác nhận `LabRole` vẫn có `lambda.amazonaws.com` trong trust policy, bucket vẫn ở `us-east-1`, bốn tùy chọn Block Public Access đều bật và có tag `Project`, `Owner`. Giá trị `Project` là `learner-lab-ops-dashboard`.
+
+## Ảnh S3 bổ sung ngày 09/12/2026
+
+Bucket overview xác nhận vùng `us-east-1` và ngày tạo **08/12/2026, 19:40:13 (UTC+07)**. Bảng tag xác nhận `Project=learner-lab-ops-dashboard` và sự hiện diện của `Owner`. Phần cài đặt chi tiết cho thấy bốn tùy chọn Block Public Access đều được chọn. [Xem ảnh S3 và IAM](evidence/README.md).

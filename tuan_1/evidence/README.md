@@ -1,21 +1,29 @@
 # Minh chứng AWS Learner Lab tuần 1
 
-Ảnh được chụp khi kiểm tra lại trên AWS Console ngày 08/12/2026 (UTC+07). Ảnh đã cắt bỏ thanh tài khoản và giá trị tag `Owner`. [Biên bản kiểm tra](../kiem-tra-learner-lab.md) ghi bối cảnh, kết quả và các bước chưa kiểm chứng.
+Ảnh `LabRole` được chụp ngày 08/12/2026. Ba ảnh S3 bổ sung được chụp trực tiếp trên AWS Console ngày 09/12/2026, theo giờ Việt Nam. Ảnh đã cắt bỏ thanh tài khoản. Giá trị tag `Owner` được che trong bộ ảnh này.
 
 ## IAM · LabRole
 
-Trust policy liệt kê `lambda.amazonaws.com` trong danh sách dịch vụ được phép assume `LabRole`.
+Trust policy của `LabRole` liệt kê `lambda.amazonaws.com` trong các dịch vụ có thể assume role.
 
 ![Trust policy của LabRole hiển thị lambda.amazonaws.com](01-labrole-trusted-entities.jpg)
 
-## S3 · Chặn truy cập công khai
+## S3 · Bucket overview
 
-Bucket `learner-lab-ops-dashboard-w1-2b7e1a` ở `us-east-1` có **Block all public access** bật. Bốn tùy chọn riêng lẻ đều ở trạng thái bật khi đối chiếu trong Console.
+Bucket `learner-lab-ops-dashboard-w1-2b7e1a` nằm tại `us-east-1`. Console ghi ngày tạo là **08/12/2026, 19:40:13 (UTC+07)**.
 
-![Bucket S3 với Block all public access bật](02-s3-block-public-access.jpg)
+![Bucket overview cho thấy tên, vùng và thời điểm tạo bucket](04-s3-bucket-overview.jpg)
 
 ## S3 · Tag tài nguyên
 
-Bảng tag có hai khóa `Owner` và `Project`. Giá trị `Project` đã đối chiếu là `learner-lab-ops-dashboard`. Ảnh chỉ hiển thị cột khóa.
+Mục **User-defined tags** ghi `Project=learner-lab-ops-dashboard` và có tag `Owner`.
 
-![Hai khóa tag Owner và Project của bucket S3](03-s3-tag-keys.jpg)
+![Bảng tag S3 có giá trị Project và khóa Owner, giá trị Owner đã được che](05-s3-tag-values.jpg)
+
+## S3 · Bốn tùy chọn Block Public Access
+
+**Block all public access** ở trạng thái **On**. Phần cài đặt chi tiết hiển thị bốn ô đều được chọn.
+
+![Bốn tùy chọn Block Public Access của bucket S3 đều bật](06-s3-block-public-access-4-settings.jpg)
+
+Xem [biên bản kiểm tra Learner Lab](../kiem-tra-learner-lab.md) để đối chiếu bối cảnh và phạm vi xác minh.
