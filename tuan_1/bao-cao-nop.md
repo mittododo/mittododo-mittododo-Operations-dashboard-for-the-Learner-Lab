@@ -8,11 +8,11 @@
 
 Đã chuẩn bị thiết kế dashboard theo dõi tài nguyên, chi phí ước tính và cảnh báo. Thiết kế dùng EventBridge và Lambda để thu thập, DynamoDB để lưu snapshot và lưu đệm chi phí, API Gateway và Lambda để đọc dữ liệu, S3 lưu giao diện và SNS gửi cảnh báo. Tài liệu nguồn dữ liệu mô tả API, cách tính số lượng và cách xử lý dữ liệu thiếu từ EC2, RDS, SageMaker, EKS và Cost Explorer.
 
-Trong phiên Learner Lab khoảng 19:40 ngày 08/12/2026 (UTC+07), Codex đã kiểm tra trust policy của `LabRole` và tạo bucket S3 riêng tư tại `us-east-1`, có đủ bốn tùy chọn Block Public Access và tag `Project`, `Owner`. [Biên bản kiểm tra](https://github.com/mittododo/mittododo-mittododo-Operations-dashboard-for-the-Learner-Lab/blob/ba6382c049f3e12593f36cd07e028ecc609f85ca/tuan_1/kiem-tra-learner-lab.md) ghi phạm vi và kết quả của phiên này. Phiên kiểm tra lại cùng ngày đã đối chiếu trust policy, vùng bucket, cấu hình chặn truy cập công khai và tag. Ngày 09/12/2026 bổ sung ảnh S3 thể hiện ngày tạo bucket, giá trị tag Project và bốn tùy chọn chặn truy cập công khai. Xem [ảnh minh chứng](https://github.com/mittododo/mittododo-mittododo-Operations-dashboard-for-the-Learner-Lab/blob/ba6382c049f3e12593f36cd07e028ecc609f85ca/tuan_1/evidence/README.md). Quyền gọi từng API qua Lambda vẫn cần được kiểm tra khi triển khai.
+Trong phiên Learner Lab khoảng 19:40 ngày 08/12/2026 (UTC+07), Đã kiểm tra trust policy của `LabRole` và tạo bucket S3 riêng tư tại `us-east-1`, có đủ bốn tùy chọn Block Public Access và tag `Project`, `Owner`. [Biên bản kiểm tra](https://github.com/mittododo/mittododo-mittododo-Operations-dashboard-for-the-Learner-Lab/blob/ba6382c049f3e12593f36cd07e028ecc609f85ca/tuan_1/kiem-tra-learner-lab.md) ghi phạm vi và kết quả của phiên này. Phiên kiểm tra lại cùng ngày đã đối chiếu trust policy, vùng bucket, cấu hình chặn truy cập công khai và tag. Ngày 09/12/2026 bổ sung ảnh S3 thể hiện ngày tạo bucket, giá trị tag Project và bốn tùy chọn chặn truy cập công khai. Xem [ảnh minh chứng](https://github.com/mittododo/mittododo-mittododo-Operations-dashboard-for-the-Learner-Lab/blob/ba6382c049f3e12593f36cd07e028ecc609f85ca/tuan_1/evidence/README.md). Quyền gọi từng API qua Lambda vẫn cần được kiểm tra khi triển khai.
 
 **Tổng thời lượng thực tế** — 8 giờ 06 phút, do sinh viên xác nhận.
 
-**Hỗ trợ AI** — Codex hỗ trợ soạn, tổ chức tài liệu, lên kế hoạch và thao tác kiểm tra `LabRole`, tạo bucket ở phiên trên. Sinh viên trực tiếp thao tác Git, tạo commit và push hồ sơ lên kho mã.
+**Hỗ trợ AI** — Codex hỗ trợ soạn, tổ chức tài liệu, lên kế hoạch và thao tác kiểm tra `LabRole`. Sinh viên trực tiếp thao tác Git, tạo commit và push hồ sơ lên kho mã.
 
 Hồ sơ có thêm [ma trận nghiệm thu](https://github.com/mittododo/mittododo-mittododo-Operations-dashboard-for-the-Learner-Lab/blob/84d4ee5ccd8a49b97f27cfa91156f7749544f90c/tuan_1/yeu-cau-va-tieu-chi.md), [hướng dẫn kiểm tra nền tảng](https://github.com/mittododo/mittododo-mittododo-Operations-dashboard-for-the-Learner-Lab/blob/84d4ee5ccd8a49b97f27cfa91156f7749544f90c/tuan_1/huong-dan-kiem-tra-nen-tang.md) và [mẫu CloudFormation cho bucket S3](https://github.com/mittododo/mittododo-mittododo-Operations-dashboard-for-the-Learner-Lab/blob/84d4ee5ccd8a49b97f27cfa91156f7749544f90c/tuan_1/infra/s3-foundation.json). Mẫu dùng để tái tạo cấu hình S3 khi cần và chưa chạy trên Learner Lab.
 
@@ -38,7 +38,7 @@ Xác minh quyền của từng nguồn, chạy thu thập và lưu snapshot, là
 
 ---
 
-Ghi chú trước khi nộp. Sau khi push ảnh bổ sung, cố định link biên bản, bộ ảnh và nhật ký bằng SHA của commit chứa phiên bản tương ứng. Mở thử các link với quyền của giảng viên rồi xóa ghi chú này.
+
 
 
 
