@@ -30,7 +30,7 @@ Hồ sơ có thêm [ma trận nghiệm thu](https://github.com/mittododo/mittodo
 | README tuần 1 | [Thiết kế và kết quả](https://github.com/mittododo/mittododo-mittododo-Operations-dashboard-for-the-Learner-Lab/blob/84d4ee5ccd8a49b97f27cfa91156f7749544f90c/tuan_1/README.md) |
 | Nguồn dữ liệu | [`data-sources.md`](https://github.com/mittododo/mittododo-mittododo-Operations-dashboard-for-the-Learner-Lab/blob/5601bf518186ca18ea9afdc9ce21bb8bc5cc5bb7/docs/data-sources.md) |
 | Kế hoạch tuần 2 | [`09-week2-plan.md`](https://github.com/mittododo/mittododo-mittododo-Operations-dashboard-for-the-Learner-Lab/blob/2cbd131df0e6f0d11afec8d6881e38562a6be740/tuan_1/09-week2-plan.md) |
-| Nhật ký công việc và thời lượng | [`10-week1-assignment-and-time.md`](https://github.com/mittododo/mittododo-mittododo-Operations-dashboard-for-the-Learner-Lab/blob/ba6382c049f3e12593f36cd07e028ecc609f85ca/tuan_1/10-week1-assignment-and-time.md) |
+| Nhật ký công việc và thời lượng | [`10-week1-assignment-and-time.md`](https://github.com/mittododo/mittododo-mittododo-Operations-dashboard-for-the-Learner-Lab/blob/3002177288fc5c8d251644234ba2682877b18779/tuan_1/10-week1-assignment-and-time.md) |
 
 ## Kế hoạch tuần 2
 
@@ -39,5 +39,6 @@ Xác minh quyền của từng nguồn, chạy thu thập và lưu snapshot, là
 ---
 
 Ghi chú trước khi nộp. Sau khi push ảnh bổ sung, cố định link biên bản, bộ ảnh và nhật ký bằng SHA của commit chứa phiên bản tương ứng. Mở thử các link với quyền của giảng viên rồi xóa ghi chú này.
+
 
 
