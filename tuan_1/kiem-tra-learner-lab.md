@@ -21,6 +21,10 @@ Mục **VPC → Your VPCs** của Learner Lab tại `us-east-1` hiển thị VPC
 
 Đã vào lại Learner Lab và xác nhận `LabRole` vẫn có `lambda.amazonaws.com` trong trust policy, bucket vẫn ở `us-east-1`, bốn tùy chọn Block Public Access đều bật và có tag `Project`, `Owner`. Giá trị `Project` là `learner-lab-ops-dashboard`.
 
+## Kiểm tra bổ sung bằng AWS CLI ngày 11/12/2026
+
+Từ **00:54:09 đến 00:54:14 (UTC+07)**, CloudShell trong Learner Lab xác nhận một VPC mặc định `available` tại `us-east-1` thuộc tài khoản phiên hiện tại. Các lệnh S3 kiểm tra thành công chủ bucket, vùng, bốn cờ Block Public Access, giá trị tag `Project` và sự hiện diện của `Owner`. [Đầu ra CLI đã lọc mã tài khoản](evidence/2026-12-11-vpc-s3-cli.md).
+
 ## Ảnh S3 bổ sung ngày 09/12/2026
 
 Bucket overview xác nhận vùng `us-east-1` và ngày tạo **08/12/2026, 19:40:13 (UTC+07)**. Bảng tag xác nhận `Project=learner-lab-ops-dashboard` và sự hiện diện của `Owner`. Phần cài đặt chi tiết cho thấy bốn tùy chọn Block Public Access đều được chọn. [Xem ảnh S3 và IAM](evidence/README.md).

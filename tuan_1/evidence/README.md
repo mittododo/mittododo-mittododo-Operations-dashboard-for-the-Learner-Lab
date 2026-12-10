@@ -2,6 +2,10 @@
 
 Ảnh `LabRole` được chụp ngày 08/12/2026. Ba ảnh S3 bổ sung được chụp trực tiếp trên AWS Console ngày 09/12/2026, theo giờ Việt Nam. Ảnh đã cắt bỏ thanh tài khoản. Giá trị tag `Owner` được che trong bộ ảnh này.
 
+## Kiểm tra CLI bổ sung ngày 11/12/2026
+
+[Đầu ra CloudShell](2026-12-11-vpc-s3-cli.md) ghi thời gian kiểm tra từ **00:54:09 đến 00:54:14 (UTC+07)**. Đã đối chiếu VPC mặc định, vùng và chủ bucket, bốn cờ Block Public Access, tag `Project` và sự hiện diện của tag `Owner`. Bản công khai đã lược Account ID. Xem cách đối chiếu bản đủ thông tin qua kênh nộp riêng trong tài liệu CLI.
+
 ## IAM · LabRole
 
 Trust policy của `LabRole` liệt kê `lambda.amazonaws.com` trong các dịch vụ có thể assume role.

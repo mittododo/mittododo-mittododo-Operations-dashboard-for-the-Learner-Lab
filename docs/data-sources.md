@@ -14,7 +14,7 @@ Phạm vi thử nghiệm ban đầu là `us-east-1` cho tài nguyên theo vùng.
 
 - Duyệt hết các trang kết quả của từng nguồn rồi mới tính tổng. Nếu lỗi giữa chừng, đánh dấu kết quả chưa đầy đủ và giữ kết quả thành công gần nhất nếu có. Một truy vấn thành công mà không có tài nguyên mới được ghi nhận là 0.
 - Cost Explorer là dữ liệu chi phí theo phạm vi tài khoản xem được. Xác minh quyền và bộ lọc trước khi gắn nhãn chi phí riêng của dự án hoặc của một vùng. Ngày kết thúc truy vấn là mốc loại trừ. Cộng các khoản cùng đơn vị tiền và ghi rõ ngày cuối kỳ hiện có.
-- DynamoDB lưu bản mới nhất và các snapshot phục vụ xem lịch sử. Bản ghi dự kiến có `source`, `scope`, `observedAt`, `status`, `payload` và `expiresAt` nếu cần dọn dữ liệu. Lambda đọc kiểm tra mốc làm mới riêng. TTL chỉ phục vụ dọn bản ghi vì việc xóa diễn ra bất đồng bộ.
+- DynamoDB lưu bản mới nhất và các snapshot phục vụ xem lịch sử. Bản mới nhất, lần thử gần nhất và lịch sử được đọc theo khóa riêng. Xem [mô hình khóa và ví dụ truy vấn DynamoDB](../tuan_1/thiet-ke-s3-dynamodb.md#mô-hình-dynamodb). Lambda đọc kiểm tra mốc làm mới riêng. TTL chỉ phục vụ dọn bản ghi vì việc xóa diễn ra bất đồng bộ.
 - Chi phí được làm mới theo lịch riêng và ghi số lần gọi thực tế, kể cả phân trang. API dashboard đọc bản đã lưu. Khi bị từ chối quyền Cost Explorer, hiển thị nguồn chi phí chưa khả dụng hoặc dữ liệu cũ có dấu thời gian. Dữ liệu mẫu, nếu dùng để kiểm tra giao diện, phải được ghi nhãn.
 
 ## Cách xác minh trong tuần 2

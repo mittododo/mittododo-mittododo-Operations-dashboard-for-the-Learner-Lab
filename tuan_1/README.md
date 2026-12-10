@@ -9,7 +9,7 @@
 | --- | --- |
 | Phạm vi thiết kế | Theo dõi tài nguyên đang hoạt động, chi phí ước tính tháng và cảnh báo vượt ngưỡng. Phạm vi thử nghiệm ban đầu là `us-east-1`. |
 | Nguồn dữ liệu | Đã lập bảng API cho EC2, RDS, SageMaker, EKS và Cost Explorer, kèm cách đếm và cách hiển thị lỗi quyền. |
-| Nền tảng Learner Lab | Phiên ngày 08/12/2026 đã ghi nhận `LabRole` cho Lambda và bucket S3 riêng tư có tag `Project`, `Owner`. Lần kiểm tra bổ sung ngày 11/12/2026 ghi nhận một VPC mặc định ở `us-east-1`. Thiết kế bản đầu dự kiến dùng mạng do Lambda quản lý. Xem [biên bản kiểm tra](kiem-tra-learner-lab.md). |
+| Nền tảng Learner Lab | Phiên ngày 08/12/2026 đã ghi nhận `LabRole` cho Lambda và bucket S3 riêng tư có tag `Project`, `Owner`. Lần kiểm tra bổ sung ngày 11/12/2026 ghi nhận một VPC mặc định ở `us-east-1`. Thiết kế bản đầu dự kiến dùng mạng do Lambda quản lý. [Đầu ra CLI ngày 11/12](evidence/2026-12-11-vpc-s3-cli.md) đối chiếu VPC và cấu hình bucket. |
 | Triển khai tiếp theo | Xác minh quyền gọi API qua `LabRole`, chạy Lambda và kiểm thử luồng đọc dữ liệu trong tuần 2. Dùng `LabInstanceProfile` nếu cần EC2. |
 
 ## Kiến trúc dự kiến
@@ -38,7 +38,7 @@ flowchart LR
 
 - Lambda ghi snapshot theo vùng và thời điểm thu thập. Mỗi nguồn có trạng thái, số lượng và thời điểm cập nhật riêng. Khi nguồn lỗi quyền, giao diện hiển thị trạng thái lỗi để tránh hiểu nhầm là số lượng bằng 0.
 - Giả định ban đầu là cập nhật tài nguyên mỗi 15 phút và chi phí tối đa một lượt làm mới theo lịch mỗi 24 giờ. Tách lịch theo loại dữ liệu. Lambda đọc chỉ trả dữ liệu đã lưu, bao gồm thời điểm cập nhật và cờ dữ liệu cũ.
-- REST API Gateway dùng request validator để kiểm tra sự hiện diện của các tham số bắt buộc. Lambda đọc xác thực token, kiểm tra vùng và khoảng ngày rồi mới đọc DynamoDB. Nhập token khi dùng bản demo và lưu bí mật ở phía máy chủ. Kiểm tra cách phân phối giao diện S3 trong giới hạn Learner Lab.
+- REST API Gateway dùng request validator để kiểm tra sự hiện diện của các tham số bắt buộc. Lambda đọc xác thực token, kiểm tra vùng và khoảng ngày rồi mới đọc DynamoDB. Nhập token khi dùng bản demo và lưu bí mật ở phía máy chủ. Bản demo mở một tệp HTML từ bucket riêng tư bằng URL ký trước theo vùng. [Thiết kế S3 và DynamoDB](thiet-ke-s3-dynamodb.md) mô tả luồng trình duyệt, khóa dữ liệu và cách kiểm thử.
 - Đánh giá số lượng tài nguyên và chi phí theo ngưỡng riêng. Lưu trạng thái theo ngưỡng để chỉ gửi SNS khi chuyển từ dưới ngưỡng sang chạm hoặc vượt ngưỡng. Dữ liệu thiếu hoặc cũ được đánh dấu để tránh cảnh báo sai.
 
 ## Sơ đồ chi tiết
@@ -59,7 +59,7 @@ flowchart LR
 | [Hướng dẫn kiểm tra nền tảng](huong-dan-kiem-tra-nen-tang.md) | Các bước kiểm tra cấu hình AWS và phương án tái tạo S3. |
 | [Mẫu CloudFormation cho S3](infra/s3-foundation.json) | Mẫu tái tạo bucket riêng tư. Trạng thái hiện tại: chưa chạy trên Learner Lab. |
 | [Biên bản Learner Lab](kiem-tra-learner-lab.md) | Phạm vi và quan sát trong phiên kiểm tra `LabRole`, S3. |
-| [Ảnh minh chứng Learner Lab](evidence/README.md) | Ảnh IAM trust policy, cấu hình truy cập S3 và hai khóa tag. |
+| [Minh chứng Learner Lab](evidence/README.md) | Ảnh IAM/S3, đầu ra CLI có giờ kiểm tra và cách đối chiếu riêng Account ID. |
 | [Kế hoạch tuần 2](09-week2-plan.md) | Đầu ra theo từng việc và các bài kiểm thử. |
 | [Nhật ký công việc](10-week1-assignment-and-time.md) | Công việc sinh viên trực tiếp thực hiện và minh chứng. |
 | [Báo cáo tuần 1](bao-cao-nop.md) | Nội dung để rà soát và đưa lên cổng đề tài. |

@@ -12,6 +12,8 @@ Mục tiêu là có luồng thu thập và đọc dữ liệu đầu tiên chạ
 
 ## Tiêu chí kiểm thử
 
+- Kiểm thử phân phối một tệp HTML từ S3 riêng tư qua URL ký trước, kiểm tra hết hạn và CORS. Đối chiếu hai đường đọc DynamoDB gồm snapshot mới nhất và lịch sử theo khoảng ngày. [Thiết kế và tiêu chí S3/DynamoDB](thiet-ke-s3-dynamodb.md).
+
 - Ghi kết quả thật của từng API chạy bằng Lambda với `LabRole`. Ghi vùng hoặc phạm vi, thời điểm, mã lỗi và số lượng khi truy vấn thành công. Lưu một lần chạy EventBridge theo lịch và thời điểm snapshot tương ứng trong DynamoDB.
 - Thử bốn trường hợp của `GET /summary` gồm thiếu tham số, sai giá trị tham số, thiếu hoặc sai token và yêu cầu hợp lệ. Đối chiếu mã phản hồi và tầng xử lý theo [ma trận nghiệm thu](yeu-cau-va-tieu-chi.md).
 - Thử ít nhất 10 yêu cầu làm mới liên tiếp. Ghi mã phản hồi, độ trễ từng lượt và đối chiếu thời điểm với log Lambda để xác minh luồng đọc không phát sinh lượt gọi Cost Explorer.
