@@ -16,7 +16,7 @@
 
 ![Sơ đồ kiến trúc dashboard tuần 1 minh họa luồng thu thập, cảnh báo và đọc dữ liệu](diagrams/kien-truc-tuan-1.svg)
 
-[Mở bản SVG](diagrams/kien-truc-tuan-1.svg) · [Tệp HTML để chỉnh sửa](diagrams/kien-truc-tuan-1.html) · [Nguồn Mermaid](diagrams/kien-truc-tuan-1.mmd)
+[Mở bản SVG](diagrams/kien-truc-tuan-1.svg) · [Nguồn Mermaid](diagrams/kien-truc-tuan-1.mmd)
 
 <details>
 <summary>Nguồn Mermaid</summary>
