@@ -5,14 +5,15 @@ sequenceDiagram
     participant DB as DynamoDB
 
     UI->>API: GET /summary và token
-    API->>Read: Chuyển yêu cầu
-    alt Token hoặc tham số không hợp lệ
-        Read-->>API: 401 thiếu hoặc sai token, 400 sai tham số
-        API-->>UI: Trả mã lỗi
-    else Yêu cầu hợp lệ
-        Read->>DB: Đọc snapshot theo vùng và kỳ
+    Note right of API: Validator kiểm tra tham số bắt buộc
+    alt Thiếu tham số bắt buộc
+        API-->>UI: 400 từ Gateway
+    else Đủ tham số bắt buộc
+        API->>Read: Chuyển yêu cầu
+        Note right of Read: Xác thực token và kiểm tra vùng, khoảng ngày
+        Read->>DB: Chỉ đọc snapshot khi yêu cầu hợp lệ
         DB-->>Read: Snapshot hoặc kết quả rỗng
-        Read-->>API: Dữ liệu, lần cập nhật và trạng thái
-        API-->>UI: Trả dữ liệu dashboard
+        Read-->>API: 200 dữ liệu, 401 lỗi token hoặc 400 sai giá trị
+        API-->>UI: Trả dữ liệu hoặc mã lỗi
     end
     Note over Read,DB: Luồng đọc không gọi Cost Explorer.

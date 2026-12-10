@@ -12,7 +12,7 @@ Ba sơ đồ mô tả thiết kế dự kiến của dashboard. Trạng thái ki
 
 ## UML Sequence · Làm mới dashboard
 
-![Trình tự tải dashboard qua API Gateway, Lambda và DynamoDB](trinh-tu-doc-dashboard.svg)
+![API Gateway kiểm tra tham số bắt buộc. Lambda xác thực token và chỉ đọc DynamoDB khi yêu cầu hợp lệ.](trinh-tu-doc-dashboard.svg)
 
 [Mở SVG](trinh-tu-doc-dashboard.svg) · [Nguồn Mermaid](trinh-tu-doc-dashboard.mmd)
 

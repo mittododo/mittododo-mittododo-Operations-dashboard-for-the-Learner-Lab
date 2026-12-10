@@ -5,7 +5,8 @@
 1. Khởi động Learner Lab và mở AWS Console. Chọn vùng `us-east-1` cho S3.
 2. Trong IAM, mở role `LabRole` và đối chiếu mục **Trust relationships** với service principal `lambda.amazonaws.com`. Ghi lại kết quả quan sát. Quyền đọc dữ liệu từng dịch vụ sẽ được xác minh ở bước chạy Lambda.
 3. Trong S3, mở bucket đã nêu trong [biên bản tuần 1](kiem-tra-learner-lab.md). Kiểm tra vùng, bốn tùy chọn **Block Public Access** và hai tag `Project`, `Owner`. Nếu bucket hoặc quyền truy cập thay đổi, ghi đúng trạng thái hoặc mã lỗi quan sát được.
-4. Bổ sung ngày giờ, mục kiểm tra và kết quả vào biên bản. Nếu có ảnh, che mã tài khoản AWS, mã sinh viên, thông tin xác thực và URL tạm trước khi đưa lên GitHub.
+4. Trong **VPC → Your VPCs**, kiểm tra danh sách ở `us-east-1` và cột **Default VPC**. Ghi ngày giờ kiểm tra, vùng, trạng thái quan sát hoặc mã lỗi quyền. Đây là bước đối chiếu hiện trạng cho quyết định mạng trong [biên bản tuần 1](kiem-tra-learner-lab.md).
+5. Bổ sung ngày giờ, mục kiểm tra và kết quả vào biên bản. Nếu có ảnh, che mã tài khoản AWS, mã sinh viên, thông tin xác thực và URL tạm trước khi đưa lên GitHub.
 
 ## Tái tạo cấu hình S3 khi cần
 

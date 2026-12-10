@@ -4,13 +4,18 @@
 **Phiên kiểm tra đã ghi nhận** — Khoảng 19:40 ngày 08/12/2026 (UTC+07), trong AWS Academy Learner Lab  
 **Vùng tài nguyên** — `us-east-1`
 
-| Hạng mục | Kết quả ghi nhận |
-| --- | --- |
-| IAM · `LabRole` | Đã thấy role có sẵn và trust policy cho `lambda.amazonaws.com`. |
-| S3 · `learner-lab-ops-dashboard-w1-2b7e1a` | Đã tạo bucket riêng tư tại `us-east-1`. Cả bốn tùy chọn Block Public Access được bật. |
-| Tag bucket | Đã kiểm tra `Project=learner-lab-ops-dashboard` và sự hiện diện của tag `Owner`. |
+| Hạng mục                                   | Kết quả ghi nhận                                                                                                     |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| IAM · `LabRole`                            | Đã thấy role có sẵn và trust policy cho `lambda.amazonaws.com`.                                                      |
+| S3 · `learner-lab-ops-dashboard-w1-2b7e1a` | Đã tạo bucket riêng tư tại `us-east-1`. Cả bốn tùy chọn Block Public Access được bật.                                |
+| VPC · `us-east-1`                          | Lúc 00:01 ngày 11/12/2026 (UTC+07), AWS Console hiển thị 1 VPC ở trạng thái `Available`, cột `Default VPC` là `Yes`. |
+| Tag bucket                                 | Đã kiểm tra `Project=learner-lab-ops-dashboard` và sự hiện diện của tag `Owner`.                                     |
 
-Codex thao tác kiểm tra role và tạo bucket trong phiên đã ghi nhận. Quyền gọi từng API dưới `LabRole` vẫn cần kiểm tra khi chạy Lambda. Việc phân phối giao diện trên S3 thuộc bước triển khai tiếp theo.
+## Quyết định về VPC cho bản đầu
+
+Luồng dự kiến chỉ gọi API quản lý của các dịch vụ AWS và đọc hoặc ghi DynamoDB. Hai Lambda dự kiến dùng mạng do Lambda quản lý. Chỉ xem xét kết nối Lambda với VPC của Learner Lab nếu phát sinh nhu cầu truy cập tài nguyên có địa chỉ riêng, chẳng hạn kết nối trực tiếp đến cơ sở dữ liệu. [Cấu hình VPC cho AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html).
+
+Mục **VPC → Your VPCs** của Learner Lab tại `us-east-1` hiển thị VPC mặc định với dải IPv4 `172.31.0.0/16`. Đây là kết quả quan sát hiện trạng trước khi nộp báo cáo tuần 1. [Hướng dẫn kiểm tra nền tảng](huong-dan-kiem-tra-nen-tang.md#kiểm-tra-tài-nguyên-đã-ghi-nhận).
 
 ## Kiểm tra lại ngày 08/12/2026
 
