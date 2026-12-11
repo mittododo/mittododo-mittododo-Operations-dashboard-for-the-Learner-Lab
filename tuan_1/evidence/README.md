@@ -20,7 +20,7 @@ Bucket `learner-lab-ops-dashboard-w1-2b7e1a` nằm tại `us-east-1`. Console gh
 
 ## S3 · Tag tài nguyên
 
-Mục **User-defined tags** ghi `Project=learner-lab-ops-dashboard` và có tag `Owner`.
+Mục **User-defined tags** ghi `Project=learner-lab-ops-dashboard` và `Owner=24110012` theo ảnh gốc trên AWS Console.
 
 ![Bảng tag S3 có giá trị Project và khóa Owner, giá trị Owner đã được che](05-s3-tag-values.jpg)
 
