@@ -1,6 +1,6 @@
 # Minh chứng AWS Learner Lab tuần 1
 
-Ảnh `LabRole` được chụp ngày 08/12/2026. Ba ảnh S3 bổ sung được chụp trực tiếp trên AWS Console ngày 09/12/2026, theo giờ Việt Nam. Ảnh đã cắt bỏ thanh tài khoản. Giá trị tag `Owner` được che trong bộ ảnh này.
+Ảnh `LabRole` được chụp ngày 08/12/2026. Ba ảnh S3 bổ sung được chụp trực tiếp trên AWS Console ngày 09/12/2026, theo giờ Việt Nam. Ảnh đã cắt bỏ thanh tài khoản.
 
 ## Kiểm tra CLI bổ sung ngày 11/12/2026
 
@@ -22,7 +22,7 @@ Bucket `learner-lab-ops-dashboard-w1-2b7e1a` nằm tại `us-east-1`. Console gh
 
 Mục **User-defined tags** ghi `Project=learner-lab-ops-dashboard` và `Owner=24110012` theo ảnh gốc trên AWS Console.
 
-![Bảng tag S3 có giá trị Project và khóa Owner, giá trị Owner đã được che](05-s3-tag-values.jpg)
+![Bảng tag S3 hiển thị giá trị của Project và Owner](05-s3-tag-values.jpg)
 
 ## S3 · Bốn tùy chọn Block Public Access
 
