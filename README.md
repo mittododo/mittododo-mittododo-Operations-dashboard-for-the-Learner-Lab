@@ -3,11 +3,13 @@
 **Sinh viên** — Trần Hữu Thành Đô  
 **Nhóm đề tài** — Monitoring & Operations
 
-Dashboard dự kiến theo dõi tài nguyên đang hoạt động, chi phí ước tính trong tháng và cảnh báo vượt ngưỡng trong AWS Academy Learner Lab.
+Dashboard theo dõi tài nguyên đang hoạt động, chi phí ước tính trong tháng và cảnh báo ngưỡng EC2 trong AWS Academy Learner Lab. Bản Tuần 2 đã được triển khai và kiểm thử tại `us-east-1`.
 
 | Tài liệu | Nội dung |
 | --- | --- |
 | [Hồ sơ tuần 1](tuan_1/README.md) | Kết quả đã ghi nhận, kiến trúc dự kiến và các mốc Git. |
+| [Hồ sơ Tuần 2](tuan_2/README.md) | Bảng nghiệm thu, hướng dẫn triển khai và kết quả kiểm thử AWS. |
+| [Kế hoạch Tuần 3](tuan_2/09-week3-plan.md) | Xác minh lịch chạy, giám sát CloudWatch và kiểm thử hồi quy. |
 | [Nguồn dữ liệu](docs/data-sources.md) | API AWS, cách đếm tài nguyên và cách xử lý lỗi quyền hoặc dữ liệu cũ. |
 | [Yêu cầu và tiêu chí nghiệm thu](tuan_1/yeu-cau-va-tieu-chi.md) | Phạm vi dashboard và cách kiểm tra từng chức năng. |
 | [Hướng dẫn kiểm tra nền tảng](tuan_1/huong-dan-kiem-tra-nen-tang.md) | Cách đối chiếu Learner Lab và mẫu S3 có thể tái sử dụng. |
@@ -17,4 +19,10 @@ Dashboard dự kiến theo dõi tài nguyên đang hoạt động, chi phí ư�
 | [Kế hoạch tuần 2](tuan_1/09-week2-plan.md) | Trình tự triển khai, thời lượng dự kiến và tiêu chí kiểm thử. |
 | [Nhật ký tuần 1](tuan_1/10-week1-assignment-and-time.md) | Công việc sinh viên trực tiếp thực hiện và minh chứng. |
 
-Tuần 1 tập trung vào thiết kế, xác định nguồn dữ liệu và kiểm tra nền tảng. Tuần 2 dự kiến triển khai thu thập theo lịch, API đọc dữ liệu, giao diện và cảnh báo.
+## Kết quả Tuần 2
+
+- Đã đối chiếu bốn snapshot trong DynamoDB từ cùng một sự kiện EventBridge. AWS CLI xác nhận lịch kiểm kê được bật ở chu kỳ 15 phút. API lịch sử trả 16 snapshot cho ngày kiểm thử. [Minh chứng AWS](tuan_2/evidence/2026-12-15-aws-followup.md)
+- Dashboard trên S3 riêng tư gọi REST API và hiển thị đủ bốn nhóm tài nguyên cùng bảng chi phí. Hai thông báo SNS từ ca thử ngưỡng mô phỏng được nhận qua SQS và khớp ID lượt thử. [Ảnh dashboard](tuan_2/evidence/dashboard-da-tai-2026-12-15.jpg) · [Kết quả SNS](tuan_2/evidence/2026-12-15-aws-followup.json)
+- Cả 10 lần làm mới trả HTTP `200` và khớp request ID với CloudWatch. Ghi nhận 0 lượt gọi Cost Explorer trong 4,331 giây. [Bảng đối chiếu](tuan_2/evidence/2026-12-15-aws-10-refresh.md)
+
+[Xem commit Tuần 2](https://github.com/mittododo/mittododo-mittododo-Operations-dashboard-for-the-Learner-Lab/commit/e7a953bc543e3b9c0fc722ab01e31e3bf303bd66) · [Bảng chi phí tháng](tuan_2/chi-phi-thang.md) · [Worklog](tuan_2/worklog.md)
