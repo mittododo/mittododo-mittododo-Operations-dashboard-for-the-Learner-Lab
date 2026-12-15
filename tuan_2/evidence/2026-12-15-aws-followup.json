@@ -1,0 +1,114 @@
+{
+  "history": {
+    "observedUtc": "2026-12-15T03:18:53.940127+00:00",
+    "startDate": "2026-12-15",
+    "endDateExclusive": "2026-12-16",
+    "status": 200,
+    "gatewayRequestId": "15ffc5a9-681d-4303-ab98-c9c871acd584",
+    "elapsedMs": 1539.5,
+    "expectedEventId": "fa453796-27a5-3ac2-a06b-5d99ef981a65",
+    "sources": {
+      "EC2": {
+        "count": 4,
+        "matchedObservedAt": "2026-12-15T03:04:45.467Z",
+        "truncated": false
+      },
+      "EKS": {
+        "count": 4,
+        "matchedObservedAt": "2026-12-15T03:04:48.509Z",
+        "truncated": false
+      },
+      "RDS": {
+        "count": 4,
+        "matchedObservedAt": "2026-12-15T03:04:46.560Z",
+        "truncated": false
+      },
+      "SAGEMAKER": {
+        "count": 4,
+        "matchedObservedAt": "2026-12-15T03:04:47.968Z",
+        "truncated": false
+      }
+    },
+    "passed": true
+  },
+  "browser": {
+    "observedUtc": "2026-12-15T03:19:47.898Z",
+    "browser": "Microsoft Edge",
+    "page": "Private S3 dashboard opened with a presigned URL",
+    "startDate": "2026-12-15",
+    "endDateExclusive": "2026-12-16",
+    "status": "Đã tải dữ liệu.",
+    "sources": [
+      {
+        "name": "EC2",
+        "progress": 1,
+        "status": "Không có tài nguyên",
+        "updated": true
+      },
+      {
+        "name": "RDS",
+        "progress": 1,
+        "status": "Không có tài nguyên",
+        "updated": true
+      },
+      {
+        "name": "SAGEMAKER",
+        "progress": 2,
+        "status": "Không có tài nguyên",
+        "updated": true
+      },
+      {
+        "name": "EKS",
+        "progress": 1,
+        "status": "Không có tài nguyên",
+        "updated": true
+      }
+    ],
+    "costHeadings": [
+      "2026-12"
+    ],
+    "costRows": 1
+  },
+  "ruleConfiguration": {
+    "observedWithHistory": true,
+    "InventoryRule": {
+      "state": "ENABLED",
+      "expression": "rate(15 minutes)"
+    },
+    "CostRule": {
+      "state": "ENABLED",
+      "expression": "cron(30 1 * * ? *)"
+    }
+  },
+  "sns": {
+    "observedUtc": "2026-12-15T03:20:07.255027+00:00",
+    "testRunId": "1eaa66416f41497db4c21af1c1c39046",
+    "input": [
+      0,
+      1,
+      2,
+      0,
+      1
+    ],
+    "publishFlags": [
+      false,
+      true,
+      false,
+      false,
+      true
+    ],
+    "deliveries": [
+      {
+        "count": 1,
+        "threshold": 1,
+        "versionKey": "2026-12-15T03:20:02.854Z#1eaa66416f41497db4c21af1c1c39046#01"
+      },
+      {
+        "count": 1,
+        "threshold": 1,
+        "versionKey": "2026-12-15T03:20:02.854Z#1eaa66416f41497db4c21af1c1c39046#04"
+      }
+    ],
+    "pass": true
+  }
+}

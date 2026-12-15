@@ -1,0 +1,79 @@
+{"kind": "dashboard_read", "requestId": "offline-bad-token", "gatewayRequestId": "offline-gateway-bad-token", "status": 401, "dynamoRead": false, "costExplorerCalls": 0}
+{"kind": "dashboard_read", "requestId": "offline-no-token", "gatewayRequestId": "offline-gateway-no-token", "status": 401, "dynamoRead": false, "costExplorerCalls": 0}
+{"kind": "dashboard_read", "requestId": "offline-bad-date", "gatewayRequestId": "offline-gateway-bad-date", "status": 400, "dynamoRead": false, "costExplorerCalls": 0}
+{"kind": "dashboard_read", "requestId": "offline-bad-region", "gatewayRequestId": "offline-gateway-bad-region", "status": 400, "dynamoRead": false, "costExplorerCalls": 0}
+{"kind": "dashboard_read", "requestId": "offline-1", "gatewayRequestId": "offline-gateway-1", "status": 200, "dynamoRead": true, "costExplorerCalls": 0}
+{"kind": "dashboard_read", "requestId": "offline-2", "gatewayRequestId": "offline-gateway-2", "status": 200, "dynamoRead": true, "costExplorerCalls": 0}
+{"kind": "dashboard_read", "requestId": "offline-3", "gatewayRequestId": "offline-gateway-3", "status": 200, "dynamoRead": true, "costExplorerCalls": 0}
+{"kind": "dashboard_read", "requestId": "offline-4", "gatewayRequestId": "offline-gateway-4", "status": 200, "dynamoRead": true, "costExplorerCalls": 0}
+{"kind": "dashboard_read", "requestId": "offline-5", "gatewayRequestId": "offline-gateway-5", "status": 200, "dynamoRead": true, "costExplorerCalls": 0}
+{"kind": "dashboard_read", "requestId": "offline-6", "gatewayRequestId": "offline-gateway-6", "status": 200, "dynamoRead": true, "costExplorerCalls": 0}
+{"kind": "dashboard_read", "requestId": "offline-7", "gatewayRequestId": "offline-gateway-7", "status": 200, "dynamoRead": true, "costExplorerCalls": 0}
+{"kind": "dashboard_read", "requestId": "offline-8", "gatewayRequestId": "offline-gateway-8", "status": 200, "dynamoRead": true, "costExplorerCalls": 0}
+{"kind": "dashboard_read", "requestId": "offline-9", "gatewayRequestId": "offline-gateway-9", "status": 200, "dynamoRead": true, "costExplorerCalls": 0}
+{"kind": "dashboard_read", "requestId": "offline-10", "gatewayRequestId": "offline-gateway-10", "status": 200, "dynamoRead": true, "costExplorerCalls": 0}
+{"kind": "dashboard_read", "requestId": "offline-cors", "gatewayRequestId": "offline-gateway-cors", "status": 200, "dynamoRead": true, "costExplorerCalls": 0}
+{
+  "testMode": "offline / fake DynamoDB",
+  "params": "region=us-east-1&startDate=2026-12-10&endDate=2026-12-12",
+  "checks": [
+    "token missing/wrong",
+    "malformed date",
+    "wrong region",
+    "stale cache",
+    "CORS origin"
+  ],
+  "refreshes": [
+    {
+      "run": 1,
+      "status": 200,
+      "dynamoReads": 11
+    },
+    {
+      "run": 2,
+      "status": 200,
+      "dynamoReads": 11
+    },
+    {
+      "run": 3,
+      "status": 200,
+      "dynamoReads": 11
+    },
+    {
+      "run": 4,
+      "status": 200,
+      "dynamoReads": 11
+    },
+    {
+      "run": 5,
+      "status": 200,
+      "dynamoReads": 11
+    },
+    {
+      "run": 6,
+      "status": 200,
+      "dynamoReads": 11
+    },
+    {
+      "run": 7,
+      "status": 200,
+      "dynamoReads": 11
+    },
+    {
+      "run": 8,
+      "status": 200,
+      "dynamoReads": 11
+    },
+    {
+      "run": 9,
+      "status": 200,
+      "dynamoReads": 11
+    },
+    {
+      "run": 10,
+      "status": 200,
+      "dynamoReads": 11
+    }
+  ],
+  "costExplorerClientCalls": 0
+}

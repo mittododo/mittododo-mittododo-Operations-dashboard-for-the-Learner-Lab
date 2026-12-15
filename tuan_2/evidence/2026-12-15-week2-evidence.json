@@ -1,0 +1,375 @@
+{
+  "startUtc": "2026-12-15T03:05:01.613784+00:00",
+  "simulatedAlertInputs": true,
+  "inventory": {
+    "ec2": {
+      "observedAt": "2026-12-15T03:05:02.882Z",
+      "outcome": "EMPTY",
+      "counts": {
+        "running": 0
+      }
+    },
+    "rds": {
+      "observedAt": "2026-12-15T03:05:04.238Z",
+      "outcome": "EMPTY",
+      "counts": {
+        "available": 0
+      }
+    },
+    "sagemaker": {
+      "observedAt": "2026-12-15T03:05:04.765Z",
+      "outcome": "EMPTY",
+      "counts": {
+        "endpoints": 0,
+        "notebooks": 0
+      }
+    },
+    "eks": {
+      "observedAt": "2026-12-15T03:05:05.159Z",
+      "outcome": "EMPTY",
+      "counts": {
+        "active": 0
+      }
+    }
+  },
+  "costAttempt": {
+    "observedAt": "2026-12-15T03:05:07.830Z",
+    "outcome": "OK"
+  },
+  "rest": {
+    "missingParam": {
+      "status": 400,
+      "elapsedMs": 25.2,
+      "id": "9233f920-652f-4dd7-a1c2-e1b5edb9ccc4",
+      "cors": "https://learner-lab-ops-dashboard-w1-2b7e1a.s3.us-east-1.amazonaws.com",
+      "contentType": "application/json"
+    },
+    "badRegion": {
+      "status": 400,
+      "elapsedMs": 578.6,
+      "id": "9936eeb9-b4bf-4447-81dc-90ace95617e2",
+      "cors": "https://learner-lab-ops-dashboard-w1-2b7e1a.s3.us-east-1.amazonaws.com",
+      "contentType": "application/json; charset=utf-8"
+    },
+    "missingToken": {
+      "status": 401,
+      "elapsedMs": 35.5,
+      "id": "dd8db23b-d1aa-4f24-b58e-ce12160a251f",
+      "cors": "https://learner-lab-ops-dashboard-w1-2b7e1a.s3.us-east-1.amazonaws.com",
+      "contentType": "application/json; charset=utf-8"
+    },
+    "badToken": {
+      "status": 401,
+      "elapsedMs": 38.9,
+      "id": "7e9a3d4e-297f-4116-ba68-990c23681cb4",
+      "cors": "https://learner-lab-ops-dashboard-w1-2b7e1a.s3.us-east-1.amazonaws.com",
+      "contentType": "application/json; charset=utf-8"
+    },
+    "valid": {
+      "status": 200,
+      "elapsedMs": 701.9,
+      "id": "2d8482f7-0c04-4f06-9e8f-34b9b2048a3e",
+      "cors": "https://learner-lab-ops-dashboard-w1-2b7e1a.s3.us-east-1.amazonaws.com",
+      "contentType": "application/json; charset=utf-8"
+    },
+    "otherOrigin": {
+      "status": 200,
+      "elapsedMs": 459.8,
+      "id": "8160a973-10ad-4414-b48b-fe3a61ac5e48",
+      "cors": null,
+      "contentType": "application/json; charset=utf-8"
+    },
+    "preflight": {
+      "status": 204,
+      "elapsedMs": 9.5,
+      "id": "3b701d0c-9122-43de-ba04-3958ac57cce3",
+      "cors": "https://learner-lab-ops-dashboard-w1-2b7e1a.s3.us-east-1.amazonaws.com",
+      "contentType": "application/json"
+    }
+  },
+  "history": {
+    "status": 200,
+    "elapsedMs": 609.2,
+    "id": "824b9ea3-734b-4bbd-9890-6af55f4d4069",
+    "cors": "https://learner-lab-ops-dashboard-w1-2b7e1a.s3.us-east-1.amazonaws.com",
+    "contentType": "application/json; charset=utf-8",
+    "sources": {
+      "EC2": {
+        "snapshots": 0,
+        "truncated": false
+      },
+      "RDS": {
+        "snapshots": 0,
+        "truncated": false
+      },
+      "SAGEMAKER": {
+        "snapshots": 0,
+        "truncated": false
+      },
+      "EKS": {
+        "snapshots": 0,
+        "truncated": false
+      }
+    }
+  },
+  "s3": {
+    "presigned": {
+      "status": 200,
+      "elapsedMs": 44.1,
+      "id": null,
+      "cors": null,
+      "contentType": "text/html; charset=utf-8"
+    },
+    "unsigned": {
+      "status": 403,
+      "elapsedMs": 26.5,
+      "id": null,
+      "cors": null,
+      "contentType": "application/xml"
+    },
+    "expired": {
+      "status": 403,
+      "elapsedMs": 11.4,
+      "id": null,
+      "cors": null,
+      "contentType": "application/xml"
+    },
+    "apiEndpointInHtml": true
+  },
+  "sns": {
+    "input": [
+      0,
+      1,
+      2,
+      0,
+      1
+    ],
+    "publishFlags": [
+      false,
+      true,
+      false,
+      false,
+      true
+    ],
+    "deliveries": [
+      {
+        "count": 1,
+        "threshold": 1,
+        "versionKey": "2026-12-15T03:05:17.482Z#ab2134b6-0d96-45b0-9e6e-81c991512b77#01"
+      },
+      {
+        "count": 1,
+        "threshold": 1,
+        "versionKey": "2026-12-15T03:05:17.482Z#ab2134b6-0d96-45b0-9e6e-81c991512b77#04"
+      }
+    ],
+    "matched": true
+  },
+  "refresh10": {
+    "startMs": 1797303921729,
+    "endMs": 1797303926060,
+    "requests": [
+      {
+        "n": 1,
+        "at": "2026-12-15T03:05:21.729296+00:00",
+        "status": 200,
+        "elapsedMs": 429.6,
+        "id": "79c588bf-6673-44e1-9e56-4798c2c09603",
+        "cors": "https://learner-lab-ops-dashboard-w1-2b7e1a.s3.us-east-1.amazonaws.com",
+        "contentType": "application/json; charset=utf-8"
+      },
+      {
+        "n": 2,
+        "at": "2026-12-15T03:05:22.158948+00:00",
+        "status": 200,
+        "elapsedMs": 439.2,
+        "id": "f8234183-8f7c-4941-af55-37c3517550c0",
+        "cors": "https://learner-lab-ops-dashboard-w1-2b7e1a.s3.us-east-1.amazonaws.com",
+        "contentType": "application/json; charset=utf-8"
+      },
+      {
+        "n": 3,
+        "at": "2026-12-15T03:05:22.598167+00:00",
+        "status": 200,
+        "elapsedMs": 661.2,
+        "id": "c1657c23-cc1d-4509-8daa-9ca7eb3d4b11",
+        "cors": "https://learner-lab-ops-dashboard-w1-2b7e1a.s3.us-east-1.amazonaws.com",
+        "contentType": "application/json; charset=utf-8"
+      },
+      {
+        "n": 4,
+        "at": "2026-12-15T03:05:23.259390+00:00",
+        "status": 200,
+        "elapsedMs": 421.2,
+        "id": "b157d448-6858-4c19-887d-0dd231cc9e38",
+        "cors": "https://learner-lab-ops-dashboard-w1-2b7e1a.s3.us-east-1.amazonaws.com",
+        "contentType": "application/json; charset=utf-8"
+      },
+      {
+        "n": 5,
+        "at": "2026-12-15T03:05:23.680586+00:00",
+        "status": 200,
+        "elapsedMs": 398.9,
+        "id": "7009f8ce-d368-4211-af5c-bd81263e9497",
+        "cors": "https://learner-lab-ops-dashboard-w1-2b7e1a.s3.us-east-1.amazonaws.com",
+        "contentType": "application/json; charset=utf-8"
+      },
+      {
+        "n": 6,
+        "at": "2026-12-15T03:05:24.079488+00:00",
+        "status": 200,
+        "elapsedMs": 400.5,
+        "id": "dbed3f91-303e-4d27-804d-ec7958e87f30",
+        "cors": "https://learner-lab-ops-dashboard-w1-2b7e1a.s3.us-east-1.amazonaws.com",
+        "contentType": "application/json; charset=utf-8"
+      },
+      {
+        "n": 7,
+        "at": "2026-12-15T03:05:24.479984+00:00",
+        "status": 200,
+        "elapsedMs": 381.2,
+        "id": "5e403ebd-2e8e-42ce-8695-e095968b4581",
+        "cors": "https://learner-lab-ops-dashboard-w1-2b7e1a.s3.us-east-1.amazonaws.com",
+        "contentType": "application/json; charset=utf-8"
+      },
+      {
+        "n": 8,
+        "at": "2026-12-15T03:05:24.861254+00:00",
+        "status": 200,
+        "elapsedMs": 398.4,
+        "id": "4a5d5a1f-efc2-4d54-bc0d-c3c35ed0eee3",
+        "cors": "https://learner-lab-ops-dashboard-w1-2b7e1a.s3.us-east-1.amazonaws.com",
+        "contentType": "application/json; charset=utf-8"
+      },
+      {
+        "n": 9,
+        "at": "2026-12-15T03:05:25.259714+00:00",
+        "status": 200,
+        "elapsedMs": 400.7,
+        "id": "e6ae0013-cc98-417f-a389-ffbdc6cfd807",
+        "cors": "https://learner-lab-ops-dashboard-w1-2b7e1a.s3.us-east-1.amazonaws.com",
+        "contentType": "application/json; charset=utf-8"
+      },
+      {
+        "n": 10,
+        "at": "2026-12-15T03:05:25.660419+00:00",
+        "status": 200,
+        "elapsedMs": 399.7,
+        "id": "13d829cf-a37d-482e-a299-2846c8e892de",
+        "cors": "https://learner-lab-ops-dashboard-w1-2b7e1a.s3.us-east-1.amazonaws.com",
+        "contentType": "application/json; charset=utf-8"
+      }
+    ],
+    "readerLogs": [
+      {
+        "kind": "dashboard_read",
+        "requestId": "bbdce665-8f20-4e78-995d-cbb587dd370b",
+        "gatewayRequestId": "79c588bf-6673-44e1-9e56-4798c2c09603",
+        "status": 200,
+        "dynamoRead": true,
+        "costExplorerCalls": 0
+      },
+      {
+        "kind": "dashboard_read",
+        "requestId": "2f444911-71e7-4daa-9cf7-1a4c0dbad28c",
+        "gatewayRequestId": "f8234183-8f7c-4941-af55-37c3517550c0",
+        "status": 200,
+        "dynamoRead": true,
+        "costExplorerCalls": 0
+      },
+      {
+        "kind": "dashboard_read",
+        "requestId": "14872306-b321-4ba5-87b1-19ed2d6c13ae",
+        "gatewayRequestId": "c1657c23-cc1d-4509-8daa-9ca7eb3d4b11",
+        "status": 200,
+        "dynamoRead": true,
+        "costExplorerCalls": 0
+      },
+      {
+        "kind": "dashboard_read",
+        "requestId": "7b20b746-6691-4a6e-8e4b-162e1245de5e",
+        "gatewayRequestId": "b157d448-6858-4c19-887d-0dd231cc9e38",
+        "status": 200,
+        "dynamoRead": true,
+        "costExplorerCalls": 0
+      },
+      {
+        "kind": "dashboard_read",
+        "requestId": "cab0631e-16d8-47a4-a8fe-077e28f46027",
+        "gatewayRequestId": "7009f8ce-d368-4211-af5c-bd81263e9497",
+        "status": 200,
+        "dynamoRead": true,
+        "costExplorerCalls": 0
+      },
+      {
+        "kind": "dashboard_read",
+        "requestId": "0b9a7a32-f181-45e3-af0c-a7b1118b8e00",
+        "gatewayRequestId": "dbed3f91-303e-4d27-804d-ec7958e87f30",
+        "status": 200,
+        "dynamoRead": true,
+        "costExplorerCalls": 0
+      },
+      {
+        "kind": "dashboard_read",
+        "requestId": "b7ac2b7d-c662-4546-98de-23ff6675e035",
+        "gatewayRequestId": "5e403ebd-2e8e-42ce-8695-e095968b4581",
+        "status": 200,
+        "dynamoRead": true,
+        "costExplorerCalls": 0
+      },
+      {
+        "kind": "dashboard_read",
+        "requestId": "a4db8020-23d2-40c8-b649-98cca6d2e29a",
+        "gatewayRequestId": "4a5d5a1f-efc2-4d54-bc0d-c3c35ed0eee3",
+        "status": 200,
+        "dynamoRead": true,
+        "costExplorerCalls": 0
+      },
+      {
+        "kind": "dashboard_read",
+        "requestId": "12199aad-4c85-49b1-912d-3021aa63d4d6",
+        "gatewayRequestId": "e6ae0013-cc98-417f-a389-ffbdc6cfd807",
+        "status": 200,
+        "dynamoRead": true,
+        "costExplorerCalls": 0
+      },
+      {
+        "kind": "dashboard_read",
+        "requestId": "38b7e817-dd69-4673-9487-fb1edc61bda5",
+        "gatewayRequestId": "13d829cf-a37d-482e-a299-2846c8e892de",
+        "status": 200,
+        "dynamoRead": true,
+        "costExplorerCalls": 0
+      }
+    ],
+    "costLogsWithinWindow": [],
+    "pass": true
+  },
+  "scheduled": {
+    "eventId": "fa453796-27a5-3ac2-a06b-5d99ef981a65",
+    "trigger": "aws.events",
+    "snapshots": [
+      {
+        "service": "ec2",
+        "snapshotFound": true,
+        "observedUtc": "2026-12-15T03:04:45.467Z"
+      },
+      {
+        "service": "eks",
+        "snapshotFound": true,
+        "observedUtc": "2026-12-15T03:04:48.509Z"
+      },
+      {
+        "service": "rds",
+        "snapshotFound": true,
+        "observedUtc": "2026-12-15T03:04:46.560Z"
+      },
+      {
+        "service": "sagemaker",
+        "snapshotFound": true,
+        "observedUtc": "2026-12-15T03:04:47.968Z"
+      }
+    ],
+    "pass": true
+  }
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Vận hành AWS Learner Lab</title>
+<style>
+*{box-sizing:border-box}body{font:16px system-ui,sans-serif;background:#f2f5f8;color:#172536;margin:0}
+main{max-width:1050px;margin:auto;padding:36px 20px}h1{margin:0 0 8px;font-size:clamp(1.7rem,4vw,2.6rem)}p{color:#405970}
+form{display:flex;align-items:end;gap:14px;flex-wrap:wrap;margin:30px 0 15px}label{display:grid;gap:6px;font-weight:600}
+input,button{padding:10px;border:1px solid #526b83;border-radius:7px;font:inherit}button{background:#145b72;color:white;cursor:pointer}
+button:disabled{opacity:.6}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+article{padding:15px;background:white;border:1px solid #c7d5df;border-radius:10px}article h3{margin:0 0 8px}article p{margin:5px 0}
+table{border-collapse:collapse;width:100%;background:white}th,td{padding:8px;text-align:left;border-bottom:1px solid #d7e2ed}
+</style>
+<main>
+<h1>Vận hành AWS Learner Lab</h1>
+<p>us-east-1 · Snapshot và chi phí từ dữ liệu đã lưu</p>
+<form id="query"><label>Token truy cập<input id="token" type="password" autocomplete="off" required></label>
+<label>Từ ngày UTC<input id="start" type="date" required></label><label>Đến ngày UTC, không bao gồm<input id="end" type="date" required></label>
+<button type="submit">Làm mới</button></form>
+<p id="status" role="status"></p>
+<h2>Tài nguyên theo nguồn</h2><section class="grid" id="inventory"></section>
+<h2>Chi phí ước tính theo ngày</h2><div id="cost"></div>
+</main>
+<script>
+const endpoint = '__API_URL__';
+const by = id => document.getElementById(id);
+const make = (tag,text) => { const el=document.createElement(tag); el.textContent=text; return el; };
+const today=new Date(), yesterday=new Date(today); yesterday.setUTCDate(today.getUTCDate()-1);
+by('start').value=yesterday.toISOString().slice(0,10); by('end').value=today.toISOString().slice(0,10);
+const state={OK:'Đã cập nhật',EMPTY:'Không có tài nguyên',STALE:'Dữ liệu cũ',NO_DATA:'Chưa có snapshot',ERROR:'Lỗi nguồn',PARTIAL:'Dữ liệu chưa đầy đủ'};
+function show(data) {
+  by('inventory').replaceChildren();
+  for (const [name,item] of Object.entries(data.inventory)) {
+    const card=make('article',''); card.append(make('h3',name),make('p',state[item.status] || item.status));
+    if (item.data) {
+      for(const [key,value] of Object.entries(item.data)){
+        const bar=make('progress',''); bar.setAttribute('value',value); bar.setAttribute('max',Math.max(1,...Object.values(item.data).map(Number)));
+        bar.setAttribute('aria-label',key); card.append(make('p',key+' · '+value),bar);
+      }
+      card.append(make('p','Cập nhật UTC · '+item.observedAt));
+    }
+    if(item.alert) card.append(make('p',item.alert.aboveThreshold?'Đã chạm ngưỡng cảnh báo':'Dưới ngưỡng cảnh báo'));
+    by('inventory').append(card);
+  }
+  by('cost').replaceChildren(make('p','Phạm vi chi phí · tài khoản Learner Lab'));
+  for(const [month,item] of Object.entries(data.cost)){
+    by('cost').append(make('h3',month),make('p',(state[item.status]||item.status)+(item.observedAt?' · '+item.observedAt:'')));
+    if(!item.days.length) continue;
+    const table=make('table',''); const head=table.createTHead().insertRow(); for(const h of ['Ngày UTC','Chi phí','Dữ liệu'])head.append(make('th',h));
+    const body=table.createTBody(); for(const row of item.days){const tr=body.insertRow();for(const v of [row.day,row.amount+' '+row.unit,row.estimated?'Ước tính':'Ghi nhận'])tr.append(make('td',v));}
+    by('cost').append(table);
+  }
+}
+by('query').addEventListener('submit',async event=>{
+  event.preventDefault(); const button=event.submitter; button.disabled=true; by('status').textContent='Đang đọc snapshot…';
+  const qs=new URLSearchParams({region:'us-east-1',startDate:by('start').value,endDate:by('end').value});
+  try{
+    const response=await fetch(endpoint+'?'+qs,{headers:{Authorization:'Bearer '+by('token').value},cache:'no-store'});
+    if(!response.ok) throw new Error('API phản hồi HTTP '+response.status);
+    show(await response.json()); by('status').textContent='Đã tải dữ liệu.';
+  }catch(error){ by('status').textContent=error.message; }finally{button.disabled=false;}
+});
+</script>
+</main>
