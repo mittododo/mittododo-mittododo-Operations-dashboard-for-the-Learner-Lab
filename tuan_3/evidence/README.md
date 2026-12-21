@@ -17,6 +17,4 @@
 
 ![Dashboard hiển thị bốn nguồn và bảng chi phí](2026-12-20-dashboard.jpg)
 
-Ảnh được chụp từ viewport trình duyệt, với con trỏ ở ngoài vùng cắt. Vùng ảnh loại bỏ thông tin đăng nhập và URL ký. Số lỗi Lambda trong ảnh thuộc cửa sổ CloudWatch 24 giờ. [Diễn giải](../bao-cao-nop.md#giám-sát-lỗi-và-thời-lượng-lambda)
 
-Ảnh có Account ID, Region và thời gian được lưu riêng trong thư mục local evidence/private để nộp qua kênh của môn học. Git bỏ qua thư mục này.
