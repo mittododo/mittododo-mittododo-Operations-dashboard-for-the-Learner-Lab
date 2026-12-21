@@ -9,7 +9,7 @@
 | 20/12/2026      | Rà kết quả hiển thị dashboard, kiểm tra minh chứng truy cập S3 và đối chiếu số thông báo SNS                                     |      2 giờ | [Ảnh dashboard](evidence/2026-12-20-dashboard.jpg) · [Ảnh CloudShell](evidence/2026-12-20-aws-verification.jpg)         |
 | 21/12/2026      | Tự kiểm tra lại kết quả nghiệm thu bằng cách đối chiếu báo cáo với log kiểm thử và dữ liệu AWS đã lưu                            |      1 giờ | [Kết quả kiểm thử local](evidence/local-tests.txt) · [Kết quả AWS](evidence/2026-12-20-week3-aws.json)                  |
 | 21/12/2026      | Rà nội dung báo cáo và kiểm tra ảnh minh chứng trước khi nộp                                                                     |      1 giờ | [Báo cáo Tuần 3](bao-cao-nop.md) · [Danh mục minh chứng](evidence/README.md)                                            |
-| **Tổng Tuần 3** | **20/12 làm 6 giờ và 21/12 làm 2 giờ**                                                                                           |  **8 giờ** | **Đủ mốc thời lượng theo đề bài**                                                                                       |
+| **Tổng Tuần 3** | **20/12 làm 6 giờ và 21/12 làm 2 giờ**                                                                                           |  **8 giờ** | **Tổng giờ thực tế đã xác nhận**                                                                                       |
 
 ## Phần sinh viên tự kiểm tra
 

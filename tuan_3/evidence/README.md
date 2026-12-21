@@ -4,7 +4,7 @@
 
 | Minh chứng | Nội dung |
 | --- | --- |
-| [Ảnh CloudShell](2026-12-20-aws-verification.jpg) | Hai ID EventBridge cách nhau 900 giây, đối chiếu đủ tám snapshot, 10 lượt làm mới, S3, SNS và tổng chỉ số Lambda. |
+| [Ảnh CloudShell](2026-12-20-aws-verification.jpg) | Hai ID EventBridge cách nhau 900 giây, đối chiếu đủ tám snapshot, 10 lượt gọi API làm mới từ CloudShell, S3, SNS và tổng chỉ số Lambda. |
 | [Ảnh dashboard S3](2026-12-20-dashboard.jpg) | Trình duyệt đã tải dữ liệu của bốn nguồn và bảng chi phí ngày 20/12 UTC. |
 | [Kết quả AWS dạng JSON](2026-12-20-week3-aws.json) | Kết quả theo từng ca kiểm thử, request ID, kiểm tra giới hạn Cost Explorer và các điểm CloudWatch. |
 | [Kết quả kiểm thử cục bộ](local-tests.txt) | 9 ca Python và 3 ca JavaScript với dữ liệu mô phỏng, gồm trạng thái mới, cũ, thiếu và kết quả rỗng. |

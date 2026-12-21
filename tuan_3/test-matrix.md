@@ -7,7 +7,7 @@ Kết quả ghi đúng môi trường thực hiện; không trộn kết quả l
 | T01 | EventBridge 15 phút; 4 nguồn mỗi lượt | 900 giây, 8/8 snapshot khớp | AWS 20/12 | Đạt |
 | T02 | S3 riêng tư; ký/không ký/hết hạn = 200/403/403 | 200/403/403, 4 cờ Block Public Access bật | AWS 20/12 | Đạt |
 | T03 | Token sai = 401 | 401 | AWS 20/12 | Đạt |
-| T04 | 10 refresh = 200; không gọi Cost Explorer từ Reader | 10/10, 377–400 ms, 0 call trong cửa sổ 3,879 giây | AWS 20/12 | Đạt |
+| T04 | 10 lượt gọi API làm mới trả HTTP 200, Reader không gọi Cost Explorer | 10/10, 377–400 ms, 0 call trong cửa sổ 3,879 giây | AWS CloudShell 20/12 | Đạt |
 | T05 | SNS vượt ngưỡng 0→1→2→0→1 chỉ 2 thông báo | 2 SQS messages khớp ID | AWS, đầu vào mô phỏng | Đạt |
 | T06 | Bộ đếm Cost Explorer ≤3/ngày | 1/3 ngày 20/12 UTC; 1 lần Lambda cost có kiểm soát trả OK | AWS 20/12 | Đạt |
 | T07 | Snapshot mới, cũ, thiếu, rỗng; truy vấn lỗi | 9 unittest Python + 3 Node tests đạt | Local, mô phỏng | Đạt |
