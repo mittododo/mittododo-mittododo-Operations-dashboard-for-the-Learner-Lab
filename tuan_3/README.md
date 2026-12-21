@@ -12,7 +12,7 @@ Tiếp tục dùng stack Tuần 2 tại `us-east-1`.
 | Giám sát Lambda | Có số lượt gọi, lỗi và thời lượng cho Inventory, Cost và Reader. Cửa sổ 24 giờ ghi nhận lỗi lịch sử của Inventory và Cost. | [Bảng CloudWatch](bao-cao-nop.md#giám-sát-lỗi-và-thời-lượng-lambda) |
 | Hồi quy và hồ sơ | **12/12** ca local đạt. Sinh viên xác nhận 8 giờ thực tế, có phân bổ theo từng đầu việc và ghi nhận phần tự kiểm tra cùng phần AI hỗ trợ. | [Kiểm thử local](evidence/local-tests.txt) · [Worklog](worklog.md) |
 
-[Báo cáo nộp Tuần 3](bao-cao-nop.md) · [Danh mục minh chứng](evidence/README.md) · [Kế hoạch đã nộp từ Tuần 2](../tuan_2/09-week3-plan.md)
+[Báo cáo nộp Tuần 3](bao-cao-nop.md) · [Danh mục minh chứng](evidence/README.md) · [Kế hoạch đã nộp từ Tuần 2](../tuan_2/09-week3-plan.md) · [Kế hoạch Tuần 4](09-week4-plan.md)
 Cách sắp xếp báo cáo, worklog và minh chứng theo từng tuần được đối chiếu với [repo tham khảo](https://github.com/leminhhuy-ute/learnerlab-ops-dashboard).
 
 ## Chạy kiểm thử cục bộ
