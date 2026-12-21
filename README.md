@@ -9,6 +9,7 @@ Dashboard theo dõi tài nguyên đang hoạt động, chi phí ước tính tro
 | --- | --- |
 | [Hồ sơ tuần 1](tuan_1/README.md) | Kết quả đã ghi nhận, kiến trúc dự kiến và các mốc Git. |
 | [Hồ sơ Tuần 2](tuan_2/README.md) | Bảng nghiệm thu, hướng dẫn triển khai và kết quả kiểm thử AWS. |
+| [Hồ sơ Tuần 3](tuan_3/README.md) | Kiểm thử hồi quy, giám sát Lambda và đối chiếu hai lượt EventBridge. |
 | [Kế hoạch Tuần 3](tuan_2/09-week3-plan.md) | Xác minh lịch chạy, giám sát CloudWatch và kiểm thử hồi quy. |
 | [Nguồn dữ liệu](docs/data-sources.md) | API AWS, cách đếm tài nguyên và cách xử lý lỗi quyền hoặc dữ liệu cũ. |
 | [Yêu cầu và tiêu chí nghiệm thu](tuan_1/yeu-cau-va-tieu-chi.md) | Phạm vi dashboard và cách kiểm tra từng chức năng. |
@@ -26,3 +27,11 @@ Dashboard theo dõi tài nguyên đang hoạt động, chi phí ước tính tro
 - Cả 10 lần làm mới trả HTTP `200` và khớp request ID với CloudWatch. Ghi nhận 0 lượt gọi Cost Explorer trong 4,331 giây. [Bảng đối chiếu](tuan_2/evidence/2026-12-15-aws-10-refresh.md)
 
 [Xem commit Tuần 2](https://github.com/mittododo/mittododo-mittododo-Operations-dashboard-for-the-Learner-Lab/commit/e7a953bc543e3b9c0fc722ab01e31e3bf303bd66) · [Bảng chi phí tháng](tuan_2/chi-phi-thang.md) · [Worklog](tuan_2/worklog.md)
+
+## Kết quả Tuần 3
+
+- Đối chiếu hai lượt EventBridge cách nhau 15 phút với DynamoDB và API lịch sử. Cả tám snapshot khớp theo nguồn và thời điểm.
+- Dashboard S3 hiển thị dữ liệu thật. 10/10 lượt làm mới trả 200 và ghi nhận 0 lượt gọi Cost Explorer trong cửa sổ đo. SQS nhận đúng hai thông báo SNS của ca thử.
+- Đã ghi số lượt gọi, lỗi và thời lượng ba Lambda trong CloudWatch. 12/12 kiểm thử cục bộ đạt.
+
+[Báo cáo Tuần 3](tuan_3/bao-cao-nop.md) · [Ảnh và dữ liệu AWS](tuan_3/evidence/README.md) · [Worklog Tuần 3](tuan_3/worklog.md)
