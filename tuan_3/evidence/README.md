@@ -18,3 +18,15 @@
 ![Dashboard hiển thị bốn nguồn và bảng chi phí](2026-12-20-dashboard.jpg)
 
 
+
+## Phân tích dẫn xuất từ JSON đã lưu ngày 20/12
+
+- [Tệp CSV](cloudwatch-aligned.csv) · [Tổng hợp JSON](cloudwatch-audit.json) · [Biểu đồ HTML](cloudwatch-chart.html). Đây là dữ liệu tái xử lý, không phải ảnh Console hay phép đo AWS mới.
+
+## AWS bổ sung ngày 21/12
+
+- [EC2 thật 0→1→0](week3-ec2-live.json)
+- [CloudWatch Alarm OK→ALARM→OK](week3-alarm-live.json)
+- [Truy vấn metric 60 giây](week3-monitoring-requery.json)
+
+Ba tệp JSON được tải trực tiếp từ CloudShell, không chỉnh nội dung. Xem [biên bản](../aws-live-followup.md).

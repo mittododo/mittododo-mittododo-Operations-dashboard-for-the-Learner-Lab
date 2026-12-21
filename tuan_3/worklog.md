@@ -20,5 +20,5 @@
 ## Khai báo hỗ trợ AI
 
 - **Công cụ** — ChatGPT
-- **AI hỗ trợ** — Đối chiếu nhận xét với hồ sơ Tuần 2, lên kế hoạch tuần 3.
+- **AI hỗ trợ** — Đối chiếu nhận xét với hồ sơ Tuần 2, lên kế hoạch tuần 3, ChatGPT hỗ trợ đọc mã nguồn và kiểm thử hồi quy, đối chiếu metric CloudWatch theo mốc thời gian, viết script phân tích
 - **Ghi nhận thời lượng** — Tổng 8 giờ là thời gian sinh viên trực tiếp thực hiện các đầu việc đã xác nhận.

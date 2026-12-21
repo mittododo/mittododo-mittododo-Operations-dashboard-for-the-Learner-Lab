@@ -1,0 +1,12 @@
+import boto3,datetime,json,pathlib,re,collections
+r='us-east-1'; cw=boto3.client('cloudwatch',region_name=r); cf=boto3.client('cloudformation',region_name=r); log=boto3.client('logs',region_name=r); o={x['OutputKey']:x['OutputValue'] for x in cf.describe_stacks(StackName='learner-lab-ops-week2')['Stacks'][0]['Outputs']}; dt=datetime.datetime; start=dt.fromisoformat('2026-12-19T14:22:11+00:00'); end=dt.fromisoformat('2026-12-20T14:22:11+00:00'); report={'region':r,'fromUtc':start.isoformat(),'toUtc':end.isoformat(),'periodSeconds':60,'functions':{}}
+for f in ['Inventory','Cost','Reader']:
+ name=o[f]; queries=[{'Id':m.lower(),'MetricStat':{'Metric':{'Namespace':'AWS/Lambda','MetricName':m,'Dimensions':[{'Name':'FunctionName','Value':name}]},'Period':60,'Stat':'Sum'},'ReturnData':True} for m in ['Invocations','Errors','Throttles']]; res=cw.get_metric_data(MetricDataQueries=queries,StartTime=start,EndTime=end,ScanBy='TimestampAscending',MaxDatapoints=5000); by={i['Id']:{t.isoformat():v for t,v in zip(i['Timestamps'],i['Values'])} for i in res['MetricDataResults']}; inv=by['invocations']; err=by['errors']; unmatched=[t for t,v in err.items() if v>0 and t not in inv]; paired=[t for t,v in err.items() if v>0 and t in inv and v>inv[t]]; types=collections.Counter(); total=0
+ try:
+  for p in log.get_paginator('filter_log_events').paginate(logGroupName='/aws/lambda/'+name,startTime=int(start.timestamp()*1000),endTime=int(end.timestamp()*1000)):
+   for row in p['events']:
+    total+=1; m=row['message']; matches=re.findall(r'\b(?:[A-Za-z][A-Za-z0-9]*(?:Exception|Error)|Task timed out|Runtime.ExitError|INIT_REPORT)\b',m)
+    for t in set(matches): types[t]+=1
+ except Exception as ex:types[type(ex).__name__]+=1
+ row={'sum':{k:sum(v.values()) for k,v in by.items()},'points':{k:len(v) for k,v in by.items()},'errorsPositiveMissingInvocations':len(unmatched),'errorsExceedAlignedInvocations':len(paired),'logEvents':total,'logErrorTokens':dict(types),'metricStatus':{i['Id']:i['StatusCode'] for i in res['MetricDataResults']},'truncated':bool(res.get('NextToken'))};report['functions'][f]=row; print(f,json.dumps(row),flush=True)
+pathlib.Path('week3-monitoring-requery.json').write_text(json.dumps(report,indent=2));print('REQUERY COMPLETE',flush=True)

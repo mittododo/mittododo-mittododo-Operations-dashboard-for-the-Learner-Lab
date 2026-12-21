@@ -1,0 +1,19 @@
+import boto3, json, datetime, urllib.request, urllib.parse, pathlib, time
+from botocore.exceptions import ClientError
+R='us-east-1'; c=lambda s:boto3.client(s,region_name=R)
+e=c('ec2'); l=c('lambda'); d=boto3.resource('dynamodb',region_name=R); f=c('cloudformation')
+o={v['OutputKey']:v['OutputValue'] for v in f.describe_stacks(StackName='learner-lab-ops-week2')['Stacks'][0]['Outputs']}; token=(pathlib.Path.home()/'learner-lab-week2/.demo-token').read_text().strip(); iid=None; report={'region':R,'mode':'real EC2; manual invocation of deployed Inventory; no Cost Explorer call','samples':[]}
+def count(): return sum(1 for p in e.get_paginator('describe_instances').paginate(Filters=[{'Name':'instance-state-name','Values':['running']}]) for r in p['Reservations'] for i in r['Instances'])
+def snap(label,expected):
+ a=count(); resp=l.invoke(FunctionName=o['Inventory'],Payload=b'{}'); b=json.loads(resp['Payload'].read()); assert not resp.get('FunctionError'),b.get('errorType'); ec=b['ec2']; item=d.Table(o['Snapshots']).get_item(Key={'PK':'INV#us-east-1#EC2','SK':'SNAP#'+ec['versionKey']},ConsistentRead=True)['Item']; day=datetime.datetime.now(datetime.timezone.utc).date(); query=urllib.parse.urlencode(dict(region=R,startDate=day.isoformat(),endDate=(day+datetime.timedelta(days=1)).isoformat())); req=urllib.request.Request(o['ApiUrl']+'?'+query,headers={'Authorization':'Bearer '+token}); response=urllib.request.urlopen(req,timeout=20); data=json.load(response)['inventory']['EC2']; row=dict(label=label,utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),actualEC2=a,lambdaCount=ec['counts']['running'],dynamoCount=int(item['payload']['running']),apiCount=int(data['data']['running']),apiStatus=response.status,requestId=response.headers.get('x-amzn-RequestId'),snapshot=ec['versionKey']); row['pass']=all(row[k]==expected for k in ['actualEC2','lambdaCount','dynamoCount','apiCount']); report['samples'].append(row); print(json.dumps(row),flush=True); assert row['pass']
+try:
+ snap('baseline',0)
+ v=e.describe_vpcs(Filters=[{'Name':'is-default','Values':['true']}])['Vpcs'][0]['VpcId']; sub=e.describe_subnets(Filters=[{'Name':'vpc-id','Values':[v]}])['Subnets'][0]['SubnetId']; sg=e.describe_security_groups(Filters=[{'Name':'vpc-id','Values':[v]},{'Name':'group-name','Values':['default']}])['SecurityGroups'][0]['GroupId']; ami=c('ssm').get_parameter(Name='/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64')['Parameter']['Value']; tags=[{'Key':'Project','Value':'learner-lab-ops-dashboard'},{'Key':'Owner','Value':'24110012'},{'Key':'Name','Value':'week3-inventory-smoke'}]; result=e.run_instances(ImageId=ami,InstanceType='t3.micro',MinCount=1,MaxCount=1,NetworkInterfaces=[{'DeviceIndex':0,'AssociatePublicIpAddress':False,'SubnetId':sub,'Groups':[sg]}],TagSpecifications=[{'ResourceType':x,'Tags':tags} for x in ['instance','volume']],MetadataOptions={'HttpTokens':'required'}); iid=result['Instances'][0]['InstanceId']; report['instanceId']=iid; print('EC2 created '+iid,flush=True); e.get_waiter('instance_running').wait(InstanceIds=[iid],WaiterConfig={'Delay':10,'MaxAttempts':24}); time.sleep(5); snap('running',1)
+except Exception as ex:
+ report['error']=ex.response['Error']['Code'] if isinstance(ex,ClientError) else type(ex).__name__; print('ERROR',report['error'],flush=True)
+finally:
+ if iid:
+  try:
+   e.terminate_instances(InstanceIds=[iid]); e.get_waiter('instance_terminated').wait(InstanceIds=[iid],WaiterConfig={'Delay':10,'MaxAttempts':24}); report['cleanup']='terminated'; snap('after-cleanup',0)
+  except Exception as ex: report['cleanupError']=ex.response['Error']['Code'] if isinstance(ex,ClientError) else type(ex).__name__
+ report['pass']=len(report['samples'])==3 and all(x['pass'] for x in report['samples']) and report.get('cleanup')=='terminated'; pathlib.Path('week3-ec2-live.json').write_text(json.dumps(report,indent=2)); print('RESULT',json.dumps(report),flush=True)

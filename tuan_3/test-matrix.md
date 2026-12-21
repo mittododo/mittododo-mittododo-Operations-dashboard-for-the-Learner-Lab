@@ -1,0 +1,21 @@
+# Ma trận kiểm thử và minh chứng — Tuần 3
+
+Kết quả ghi đúng môi trường thực hiện; không trộn kết quả local với lần chạy thật trên AWS.
+
+| ID | Điều kiện / mong đợi | Quan sát | Môi trường | Trạng thái |
+|---|---|---|---|---|
+| T01 | EventBridge 15 phút; 4 nguồn mỗi lượt | 900 giây, 8/8 snapshot khớp | AWS 20/12 | Đạt |
+| T02 | S3 riêng tư; ký/không ký/hết hạn = 200/403/403 | 200/403/403, 4 cờ Block Public Access bật | AWS 20/12 | Đạt |
+| T03 | Token sai = 401 | 401 | AWS 20/12 | Đạt |
+| T04 | 10 refresh = 200; không gọi Cost Explorer từ Reader | 10/10, 377–400 ms, 0 call trong cửa sổ 3,879 giây | AWS 20/12 | Đạt |
+| T05 | SNS vượt ngưỡng 0→1→2→0→1 chỉ 2 thông báo | 2 SQS messages khớp ID | AWS, đầu vào mô phỏng | Đạt |
+| T06 | Bộ đếm Cost Explorer ≤3/ngày | 1/3 ngày 20/12 UTC; 1 lần Lambda cost có kiểm soát trả OK | AWS 20/12 | Đạt |
+| T07 | Snapshot mới, cũ, thiếu, rỗng; truy vấn lỗi | 9 unittest Python + 3 Node tests đạt | Local, mô phỏng | Đạt |
+| T08 | Giám sát đủ Invocations/Errors/Duration | Đã truy vấn lại ở 60 giây; sai lệch ở mốc thiếu Invocations, Throttles=0; nguyên nhân gốc chưa rõ | AWS 20–21/12 + phân tích offline | Đã đo, chưa rõ nguyên nhân |
+| T09 | Alarm lỗi và phục hồi OK→ALARM→OK | OK→ALARM→OK, lỗi thật của Lambda riêng, đã dọn đủ 3 tài nguyên | AWS 21/12, test riêng | Đạt |
+| T10 | EC2 thật 0→1→0, DynamoDB và API cùng giá trị | 3/3 mốc 0→1→0 khớp EC2, Lambda, DynamoDB và API; đã terminate | AWS 21/12 | Đạt |
+
+[Nguồn AWS](evidence/2026-12-20-week3-aws.json) · [Test local](evidence/local-tests.txt) · [Đối chiếu CloudWatch](monitoring-audit.md) · [Ảnh dashboard](evidence/2026-12-20-dashboard.jpg)
+
+
+

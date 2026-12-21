@@ -46,3 +46,10 @@ Python gọi trực tiếp handler đang dùng của Tuần 2. Node chạy mã J
 5. Mở giao diện thật từ URL ký trước của phiên demo. Đối chiếu ảnh hiển thị với API. Thử snapshot cũ và thiếu bằng dữ liệu kiểm thử local hoặc stack cô lập để giữ nguyên bản ghi đang vận hành. Với ảnh nộp giảng viên, lưu Account ID, Region và thời gian qua kênh riêng, giữ token và URL ký ngoài hồ sơ công khai.
 
 Xem [cách lưu minh chứng](evidence/README.md) và [kế hoạch Tuần 3 đã nộp](../tuan_2/09-week3-plan.md).
+
+## Rà soát bổ sung
+
+- [Ma trận kiểm thử](test-matrix.md): phân biệt AWS thật, đầu vào mô phỏng và kiểm thử local.
+- [Đối chiếu CloudWatch](monitoring-audit.md): căn chỉnh các điểm theo Timestamp, không coi dữ liệu thiếu là 0.
+
+- [Kiểm thử bổ sung AWS 21/12](aws-live-followup.md): EC2 thật và truy vấn lại CloudWatch.

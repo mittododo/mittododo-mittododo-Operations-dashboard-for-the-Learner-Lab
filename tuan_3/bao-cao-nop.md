@@ -42,3 +42,11 @@ Cửa sổ CloudWatch từ **21:22:11 ngày 19/12 đến 21:22:11 ngày 20/12**,
 - [Dữ liệu gốc AWS](evidence/2026-12-20-week3-aws.json)
 - [Kết quả kiểm thử cục bộ](evidence/local-tests.txt)
 - [Nhật ký và khai báo AI](worklog.md)
+
+## Phân tích bổ sung 21/12/2026
+
+Đã căn chỉnh theo Timestamp: 178/179 điểm Errors dương của Inventory và 2/2 điểm của Cost thiếu Invocations cùng mốc; không có trường hợp Errors vượt Invocations tại các mốc có đủ cả hai. Đây là kết quả phân tích JSON đã lưu, chưa xác định nguyên nhân lỗi. [Bảng phân tích và biểu đồ](monitoring-audit.md) · [Ma trận testcase](test-matrix.md).
+
+Đã chạy bổ sung trên AWS 21/12: 3/3 mốc EC2 thật 0→1→0 khớp toàn bộ luồng; truy vấn CloudWatch 60 giây giữ nguyên sai lệch Inventory/Cost, Throttles bằng 0. [Biên bản thử nghiệm bổ sung](aws-live-followup.md).
+
+CloudWatch Alarm cô lập đã đạt OK→ALARM→OK (20:52:31, 20:53:31 và 20:54:31 UTC+7). Đã xóa Lambda, alarm và log group thử. [JSON alarm](evidence/week3-alarm-live.json).

@@ -1,0 +1,45 @@
+{
+  "region": "us-east-1",
+  "mode": "real EC2; manual invocation of deployed Inventory; no Cost Explorer call",
+  "samples": [
+    {
+      "label": "baseline",
+      "utc": "2026-12-21T13:50:30.208091+00:00",
+      "actualEC2": 0,
+      "lambdaCount": 0,
+      "dynamoCount": 0,
+      "apiCount": 0,
+      "apiStatus": 200,
+      "requestId": "ed0b5922-bffa-4f56-a997-489313a146e2",
+      "snapshot": "2026-12-21T13:50:26.679Z#6aad2901-24e0-4745-bac8-39cdc4eebe78",
+      "pass": true
+    },
+    {
+      "label": "running",
+      "utc": "2026-12-21T13:50:50.447595+00:00",
+      "actualEC2": 1,
+      "lambdaCount": 1,
+      "dynamoCount": 1,
+      "apiCount": 1,
+      "apiStatus": 200,
+      "requestId": "19ac36bd-26f0-4deb-adf4-148129c09d94",
+      "snapshot": "2026-12-21T13:50:47.480Z#d0a7a705-ebce-4b9f-a0ab-c40080673658",
+      "pass": true
+    },
+    {
+      "label": "after-cleanup",
+      "utc": "2026-12-21T13:51:17.668410+00:00",
+      "actualEC2": 0,
+      "lambdaCount": 0,
+      "dynamoCount": 0,
+      "apiCount": 0,
+      "apiStatus": 200,
+      "requestId": "3fb84458-81b1-40ba-ba7e-d939b6479576",
+      "snapshot": "2026-12-21T13:51:11.694Z#6ff66b31-0b50-42ac-b951-a7a95a5b6230",
+      "pass": true
+    }
+  ],
+  "instanceId": "i-086d4978a66be55cc",
+  "cleanup": "terminated",
+  "pass": true
+}

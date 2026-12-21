@@ -1,0 +1,74 @@
+{
+  "region": "us-east-1",
+  "fromUtc": "2026-12-19T14:22:11+00:00",
+  "toUtc": "2026-12-20T14:22:11+00:00",
+  "periodSeconds": 60,
+  "functions": {
+    "Inventory": {
+      "sum": {
+        "invocations": 12.0,
+        "errors": 268.0,
+        "throttles": 0.0
+      },
+      "points": {
+        "invocations": 11,
+        "errors": 279,
+        "throttles": 279
+      },
+      "errorsPositiveMissingInvocations": 268,
+      "errorsExceedAlignedInvocations": 0,
+      "logEvents": 86,
+      "logErrorTokens": {},
+      "metricStatus": {
+        "invocations": "Complete",
+        "errors": "Complete",
+        "throttles": "Complete"
+      },
+      "truncated": false
+    },
+    "Cost": {
+      "sum": {
+        "invocations": 1.0,
+        "errors": 3.0,
+        "throttles": 0.0
+      },
+      "points": {
+        "invocations": 1,
+        "errors": 4,
+        "throttles": 4
+      },
+      "errorsPositiveMissingInvocations": 3,
+      "errorsExceedAlignedInvocations": 0,
+      "logEvents": 5,
+      "logErrorTokens": {},
+      "metricStatus": {
+        "invocations": "Complete",
+        "errors": "Complete",
+        "throttles": "Complete"
+      },
+      "truncated": false
+    },
+    "Reader": {
+      "sum": {
+        "invocations": 37.0,
+        "errors": 0.0,
+        "throttles": 0.0
+      },
+      "points": {
+        "invocations": 6,
+        "errors": 6,
+        "throttles": 6
+      },
+      "errorsPositiveMissingInvocations": 0,
+      "errorsExceedAlignedInvocations": 0,
+      "logEvents": 152,
+      "logErrorTokens": {},
+      "metricStatus": {
+        "invocations": "Complete",
+        "errors": "Complete",
+        "throttles": "Complete"
+      },
+      "truncated": false
+    }
+  }
+}
