@@ -1,0 +1,25 @@
+test_successful_empty_api_result_is_an_empty_object (__main__.AwsCliRegression.test_successful_empty_api_result_is_an_empty_object) ... ok
+test_bad_token_or_values_do_not_read_dynamo (__main__.ReaderRegression.test_bad_token_or_values_do_not_read_dynamo) ... ok
+test_fresh_empty_stale_and_missing_in_one_api_response (__main__.ReaderRegression.test_fresh_empty_stale_and_missing_in_one_api_response) ... ok
+test_history_paginates_and_filters_expired_items (__main__.ReaderRegression.test_history_paginates_and_filters_expired_items) ... ok
+test_latest_read_survives_newer_collection_failure (__main__.ReaderRegression.test_latest_read_survives_newer_collection_failure) ... ok
+test_ten_refreshes_are_dynamo_only (__main__.ReaderRegression.test_ten_refreshes_are_dynamo_only) ... ok
+test_accepts_two_distinct_complete_events_and_ignores_manual (__main__.ScheduledEvidenceRegression.test_accepts_two_distinct_complete_events_and_ignores_manual) ... ok
+test_collects_matching_dynamo_and_api_evidence_for_both_events (__main__.ScheduledEvidenceRegression.test_collects_matching_dynamo_and_api_evidence_for_both_events) ... ok
+test_rejects_bad_cadence_missing_service_or_failed_latest_event (__main__.ScheduledEvidenceRegression.test_rejects_bad_cadence_missing_service_or_failed_latest_event) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.072s
+
+OK
+✔ dashboard renders fresh, stale, empty and missing snapshots distinctly (15.3549ms)
+✔ dashboard displays HTTP 401 and restores the refresh button (1.339ms)
+✔ dashboard displays HTTP 503 and restores the refresh button (1.2861ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 221.3934

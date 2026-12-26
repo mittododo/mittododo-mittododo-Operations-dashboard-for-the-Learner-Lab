@@ -1,0 +1,58 @@
+{
+  "checkedUtc": "2026-12-22T03:28:42.208290+00:00",
+  "missingRequiredQuery": {
+    "status": 400,
+    "requestId": "55765117-9000-44cc-84f0-7d58778d93c0",
+    "elapsedMs": 23.5
+  },
+  "snapshotMode": "single_latest",
+  "snapshot": {
+    "events": [
+      {
+        "scheduledUtc": "2026-12-22T03:21:10+00:00",
+        "eventId": "ae12711a-a6ca-1b90-1dd6-ee89952db0b2",
+        "outcomes": {
+          "ec2": "EMPTY",
+          "rds": "EMPTY",
+          "sagemaker": "EMPTY",
+          "eks": "EMPTY"
+        },
+        "api": {
+          "status": 200,
+          "requestId": "661067ff-959e-468b-adb7-bd25a70ffada",
+          "elapsedMs": 716.6
+        },
+        "checks": {
+          "ec2": {
+            "observedUtc": "2026-12-22T03:21:21.490Z",
+            "dynamoMatch": true,
+            "apiMatch": true,
+            "apiTruncated": false
+          },
+          "rds": {
+            "observedUtc": "2026-12-22T03:21:22.582Z",
+            "dynamoMatch": true,
+            "apiMatch": true,
+            "apiTruncated": false
+          },
+          "sagemaker": {
+            "observedUtc": "2026-12-22T03:21:24.037Z",
+            "dynamoMatch": true,
+            "apiMatch": true,
+            "apiTruncated": false
+          },
+          "eks": {
+            "observedUtc": "2026-12-22T03:21:24.603Z",
+            "dynamoMatch": true,
+            "apiMatch": true,
+            "apiTruncated": false
+          }
+        }
+      }
+    ],
+    "pass": true
+  },
+  "stackStatus": "UPDATE_COMPLETE",
+  "projectTagMatches": true,
+  "ownerTagPresent": true
+}

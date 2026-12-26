@@ -1,0 +1,751 @@
+{
+  "mode": "AWS Learner Lab",
+  "region": "us-east-1",
+  "startUtc": "2026-12-22T03:24:36.275542+00:00",
+  "connectivity": {
+    "pass": true
+  },
+  "rules": {
+    "InventoryRule": {
+      "state": "ENABLED",
+      "expression": "rate(15 minutes)"
+    },
+    "CostRule": {
+      "state": "ENABLED",
+      "expression": "cron(30 1 * * ? *)"
+    }
+  },
+  "scheduled": {
+    "events": [
+      {
+        "scheduledUtc": "2026-12-22T03:21:10+00:00",
+        "eventId": "ae12711a-a6ca-1b90-1dd6-ee89952db0b2",
+        "outcomes": {
+          "ec2": "EMPTY",
+          "rds": "EMPTY",
+          "sagemaker": "EMPTY",
+          "eks": "EMPTY"
+        }
+      }
+    ],
+    "pass": false,
+    "reason": "NeedTwoConsecutiveComplete15MinuteEvents"
+  },
+  "refresh": {
+    "startUtc": "2026-12-22T03:24:40.680826+00:00",
+    "endUtc": "2026-12-22T03:24:45.447311+00:00",
+    "requests": [
+      {
+        "status": 200,
+        "requestId": "84838bc9-e249-4a3b-b073-c95ae8905a90",
+        "elapsedMs": 1284.3
+      },
+      {
+        "status": 200,
+        "requestId": "61debc21-05e2-4408-94b3-0224f89359aa",
+        "elapsedMs": 381.2
+      },
+      {
+        "status": 200,
+        "requestId": "cc3909d6-b14d-41c5-8e09-3a2a097819c6",
+        "elapsedMs": 400.3
+      },
+      {
+        "status": 200,
+        "requestId": "108b9b25-7e44-4181-9a07-bf2aadcc3789",
+        "elapsedMs": 379.6
+      },
+      {
+        "status": 200,
+        "requestId": "7d57278e-e5d6-4fe6-9900-45cc47c2fd5f",
+        "elapsedMs": 380.7
+      },
+      {
+        "status": 200,
+        "requestId": "6d5f4667-e128-4462-aab4-1fabcb4cf0c9",
+        "elapsedMs": 400.1
+      },
+      {
+        "status": 200,
+        "requestId": "9fbd8b8b-ee58-4383-b009-e4f129fb891b",
+        "elapsedMs": 378.1
+      },
+      {
+        "status": 200,
+        "requestId": "0c45a7d0-93f4-462e-aeb6-38970e0e68b1",
+        "elapsedMs": 379.5
+      },
+      {
+        "status": 200,
+        "requestId": "4291c803-8654-4699-8e5c-cfcc43fb5bf3",
+        "elapsedMs": 401.1
+      },
+      {
+        "status": 200,
+        "requestId": "cfd3f353-e198-46c2-9410-d0e3b428796d",
+        "elapsedMs": 379.7
+      }
+    ],
+    "badToken": {
+      "status": 401,
+      "requestId": "f16c51fe-fbe4-4fa3-b0d8-e13dc8f2dd93",
+      "elapsedMs": 31.9
+    },
+    "matchedReaderLogCount": 10,
+    "readerRequestIds": [
+      "84838bc9-e249-4a3b-b073-c95ae8905a90",
+      "61debc21-05e2-4408-94b3-0224f89359aa",
+      "cc3909d6-b14d-41c5-8e09-3a2a097819c6",
+      "108b9b25-7e44-4181-9a07-bf2aadcc3789",
+      "7d57278e-e5d6-4fe6-9900-45cc47c2fd5f",
+      "6d5f4667-e128-4462-aab4-1fabcb4cf0c9",
+      "9fbd8b8b-ee58-4383-b009-e4f129fb891b",
+      "0c45a7d0-93f4-462e-aeb6-38970e0e68b1",
+      "4291c803-8654-4699-8e5c-cfcc43fb5bf3",
+      "cfd3f353-e198-46c2-9410-d0e3b428796d"
+    ],
+    "costLogCountDuringMeasurement": 0,
+    "pass": true
+  },
+  "s3": {
+    "blockPublicAccess": {
+      "BlockPublicAcls": true,
+      "IgnorePublicAcls": true,
+      "BlockPublicPolicy": true,
+      "RestrictPublicBuckets": true
+    },
+    "signed": {
+      "status": 200,
+      "requestId": null,
+      "elapsedMs": 50.9
+    },
+    "unsigned": {
+      "status": 403,
+      "requestId": null,
+      "elapsedMs": 19.7
+    },
+    "expired": {
+      "status": 403,
+      "requestId": null,
+      "elapsedMs": 12.2
+    },
+    "pass": true
+  },
+  "sns": {
+    "inputMode": "simulated",
+    "runId": "da6c675675e84b60a4d20149adc96b48",
+    "sequence": [
+      0,
+      1,
+      2,
+      0,
+      1
+    ],
+    "flags": [
+      false,
+      true,
+      false,
+      false,
+      true
+    ],
+    "received": [
+      {
+        "position": 1,
+        "count": 1,
+        "threshold": 1
+      },
+      {
+        "position": 4,
+        "count": 1,
+        "threshold": 1
+      }
+    ],
+    "pass": true
+  },
+  "costBudget": {
+    "requestsReservedByUtcDay": {
+      "2026-12-21": null,
+      "2026-12-22": null
+    },
+    "dailyLimit": 3,
+    "pass": true
+  },
+  "monitoring": {
+    "fromUtc": "2026-12-21T03:25:35.104555+00:00",
+    "toUtc": "2026-12-22T03:25:35.104568+00:00",
+    "periodSeconds": 300,
+    "metrics": {
+      "Inventory": {
+        "Invocations": [
+          {
+            "Timestamp": "2026-12-21T13:50:00+00:00",
+            "Sum": 5.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-22T03:20:00+00:00",
+            "Sum": 1.0,
+            "Unit": "Count"
+          }
+        ],
+        "Errors": [
+          {
+            "Timestamp": "2026-12-21T03:35:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T03:50:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T04:05:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T04:20:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T04:35:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T04:50:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T05:05:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T05:20:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T05:35:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T05:50:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T06:05:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T06:20:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T06:35:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T06:50:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T07:05:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T07:20:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T07:35:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T07:50:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T08:05:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T08:20:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T08:35:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T08:50:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T09:05:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T09:20:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T09:35:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T09:50:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T10:05:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T10:20:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T10:35:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T10:50:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T11:05:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T11:20:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T11:35:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T11:50:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T12:05:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T12:20:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T12:35:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T12:50:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T13:05:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T13:20:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T13:35:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T13:50:00+00:00",
+            "Sum": 0.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T14:05:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T14:20:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T14:35:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T14:50:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T15:05:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T15:20:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T15:35:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T15:50:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T16:05:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T16:20:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T16:35:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T16:50:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T17:05:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T17:20:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T17:35:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T17:50:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T18:05:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T18:20:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T18:35:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T18:50:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T19:05:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T19:20:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T19:35:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T19:50:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T20:05:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T20:20:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T20:35:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T20:50:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T21:05:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T21:20:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T21:35:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T21:50:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T22:05:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T22:20:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T22:35:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T22:50:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T23:05:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T23:20:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T23:35:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-21T23:50:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-22T00:05:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-22T00:20:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-22T00:35:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-22T00:50:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-22T01:05:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-22T01:20:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-22T01:35:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-22T01:50:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-22T02:05:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-22T02:20:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-22T02:35:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-22T02:50:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-22T03:05:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-22T03:20:00+00:00",
+            "Sum": 0.0,
+            "Unit": "Count"
+          }
+        ],
+        "Duration": [
+          {
+            "Timestamp": "2026-12-21T13:50:00+00:00",
+            "SampleCount": 5.0,
+            "Average": 3945.982,
+            "Maximum": 5537.69,
+            "Unit": "Milliseconds"
+          },
+          {
+            "Timestamp": "2026-12-22T03:20:00+00:00",
+            "SampleCount": 1.0,
+            "Average": 5644.86,
+            "Maximum": 5644.86,
+            "Unit": "Milliseconds"
+          }
+        ]
+      },
+      "Cost": {
+        "Invocations": [],
+        "Errors": [
+          {
+            "Timestamp": "2026-12-22T01:30:00+00:00",
+            "Sum": 3.0,
+            "Unit": "Count"
+          }
+        ],
+        "Duration": []
+      },
+      "Reader": {
+        "Invocations": [
+          {
+            "Timestamp": "2026-12-21T13:50:00+00:00",
+            "Sum": 4.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-22T03:20:00+00:00",
+            "Sum": 10.0,
+            "Unit": "Count"
+          }
+        ],
+        "Errors": [
+          {
+            "Timestamp": "2026-12-21T13:50:00+00:00",
+            "Sum": 0.0,
+            "Unit": "Count"
+          },
+          {
+            "Timestamp": "2026-12-22T03:20:00+00:00",
+            "Sum": 0.0,
+            "Unit": "Count"
+          }
+        ],
+        "Duration": [
+          {
+            "Timestamp": "2026-12-21T13:50:00+00:00",
+            "SampleCount": 4.0,
+            "Average": 491.68,
+            "Maximum": 704.06,
+            "Unit": "Milliseconds"
+          },
+          {
+            "Timestamp": "2026-12-22T03:20:00+00:00",
+            "SampleCount": 11.0,
+            "Average": 359.50636363636363,
+            "Maximum": 626.76,
+            "Unit": "Milliseconds"
+          }
+        ]
+      }
+    },
+    "handledInventoryIssues": [],
+    "costErrorCodes": [],
+    "functionsWithoutInvocations": [
+      "Cost"
+    ]
+  },
+  "endUtc": "2026-12-22T03:25:46.085510+00:00"
+}

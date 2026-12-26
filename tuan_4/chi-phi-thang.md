@@ -1,0 +1,25 @@
+# Chi phí vận hành dự kiến — Tuần 4
+
+Mô hình 30 ngày tại us-east-1, lấy đơn giá và công thức từ [bảng chi phí Tuần 2](../tuan_2/chi-phi-thang.md). Tải demo giả định 300 lượt làm mới, tải cao 3.000 lượt. Mỗi tháng có 2.880 lượt Inventory và 30 lượt Cost. Giả định 0,02 GB DynamoDB, 0,01 GB S3 và 0,05/0,10 GB log ingest. Mô hình Lambda x86 128 MiB dùng 5,645 giây/lượt Inventory (một mẫu lịch), 0,360 giây/lượt Reader (11 mẫu cùng khoảng refresh) và 2 giây/lượt Cost từ giả định Tuần 2 vì cửa sổ mới thiếu mẫu Cost. Các ước tính đọc, ghi, dung lượng và log giữ theo mô hình Tuần 2. Điểm đo kiểm kê DynamoDB ghi 52.412 byte và 213 mục theo DescribeTable. Mô hình giữ dự phòng 0,02 GB cho cả tháng vì điểm đo tức thời chưa đại diện cho lưu trữ bình quân. [JSON kiểm kê](evidence/week4-inventory.json)
+
+| Dịch vụ | Demo, USD/tháng | Tải cao, USD/tháng |
+| --- | ---: | ---: |
+| Lambda | 0,034861 | 0,037423 |
+| API Gateway REST | 0,002357 | 0,023575 |
+| DynamoDB on-demand | 0,029285 | 0,032998 |
+| S3 | 0,000427 | 0,002103 |
+| EventBridge | 0 | 0 |
+| SNS và SQS | 0,000023 | 0,000233 |
+| CloudWatch Logs | 0,026500 | 0,053000 |
+| Cost Explorer, 30 trang | 0,300000 | 0,300000 |
+| **Tổng trước ưu đãi** | **0,3935** | **0,4493** |
+
+## DynamoDB trên cùng tải
+
+- **On-demand** dùng 37.620 WRU và 6.180/35.880 RRU, cộng lưu trữ. Thành tiền khoảng 0,0293/0,0330 USD mỗi tháng.
+- **Provisioned** giả định 16 WCU, 24 RCU duy trì 720 giờ, cộng cùng dung lượng. Chi phí 9,7394 USD/tháng cho riêng DynamoDB và khoảng 10,1036/10,1557 USD cho toàn stack. Đây là cấu hình so sánh, cần đo tải đỉnh trước khi chuyển.
+- **Chọn on-demand** cho tải Lab thưa. Ca đo mới khớp 10 log Reader có đọc DynamoDB và 0 lần gọi Cost Explorer từ đường refresh. Lịch Cost là mỗi ngày, với giới hạn tối đa 3 trang/ngày theo ứng dụng. Kịch bản 90 trang/tháng làm riêng dòng Cost Explorer tăng từ 0,30 lên 0,90 USD.
+
+## Quan sát chi phí thực tế
+
+Ngày 22/12/2026, giao diện Learner Lab hiển thị Used $0 of $50. Đây là giá trị toàn tài khoản theo giao diện có độ trễ. Chưa có hóa đơn tách riêng theo Project/Owner. Bộ đếm Cost trong lần đọc trả trống cho hai ngày UTC, vì vậy sử dụng một trang/ngày làm giả định dự toán. [JSON nghiệm thu](evidence/week4-acceptance.json)

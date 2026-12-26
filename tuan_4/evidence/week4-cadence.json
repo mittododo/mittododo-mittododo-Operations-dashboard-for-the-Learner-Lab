@@ -1,0 +1,88 @@
+{
+  "events": [
+    {
+      "scheduledUtc": "2026-12-22T03:21:10+00:00",
+      "eventId": "ae12711a-a6ca-1b90-1dd6-ee89952db0b2",
+      "outcomes": {
+        "ec2": "EMPTY",
+        "rds": "EMPTY",
+        "sagemaker": "EMPTY",
+        "eks": "EMPTY"
+      },
+      "api": {
+        "status": 200,
+        "requestId": "125384ba-7823-4bdb-a157-beae9a6db775",
+        "elapsedMs": 1492.1
+      },
+      "checks": {
+        "ec2": {
+          "observedUtc": "2026-12-22T03:21:21.490Z",
+          "dynamoMatch": true,
+          "apiMatch": true,
+          "apiTruncated": false
+        },
+        "rds": {
+          "observedUtc": "2026-12-22T03:21:22.582Z",
+          "dynamoMatch": true,
+          "apiMatch": true,
+          "apiTruncated": false
+        },
+        "sagemaker": {
+          "observedUtc": "2026-12-22T03:21:24.037Z",
+          "dynamoMatch": true,
+          "apiMatch": true,
+          "apiTruncated": false
+        },
+        "eks": {
+          "observedUtc": "2026-12-22T03:21:24.603Z",
+          "dynamoMatch": true,
+          "apiMatch": true,
+          "apiTruncated": false
+        }
+      }
+    },
+    {
+      "scheduledUtc": "2026-12-22T03:36:10+00:00",
+      "eventId": "99fbc94f-e1d2-08f4-e69f-b223a6dcd750",
+      "outcomes": {
+        "ec2": "EMPTY",
+        "rds": "EMPTY",
+        "sagemaker": "EMPTY",
+        "eks": "EMPTY"
+      },
+      "api": {
+        "status": 200,
+        "requestId": "125384ba-7823-4bdb-a157-beae9a6db775",
+        "elapsedMs": 1492.1
+      },
+      "checks": {
+        "ec2": {
+          "observedUtc": "2026-12-22T03:36:21.325Z",
+          "dynamoMatch": true,
+          "apiMatch": true,
+          "apiTruncated": false
+        },
+        "rds": {
+          "observedUtc": "2026-12-22T03:36:22.390Z",
+          "dynamoMatch": true,
+          "apiMatch": true,
+          "apiTruncated": false
+        },
+        "sagemaker": {
+          "observedUtc": "2026-12-22T03:36:23.831Z",
+          "dynamoMatch": true,
+          "apiMatch": true,
+          "apiTruncated": false
+        },
+        "eks": {
+          "observedUtc": "2026-12-22T03:36:24.363Z",
+          "dynamoMatch": true,
+          "apiMatch": true,
+          "apiTruncated": false
+        }
+      }
+    }
+  ],
+  "pass": true,
+  "intervalSeconds": 900.0
+}
