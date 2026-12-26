@@ -47,4 +47,4 @@ Kiểm kê trước dọn ghi nhận stack ở trạng thái UPDATE_COMPLETE, v�
 
 ## AI hỗ trợ và phần sinh viên xác nhận
 
-ChatGPT hỗ trợ đọc phản hồi, đối chiếu T08, chạy hồi quy và phép đo AWS trên Learner Lab, tổng hợp minh chứng và soạn hồ sơ. Sinh viên xác nhận các đầu việc đã tự kiểm tra, thời lượng thực tế và diễn giải hệ thống khi demo. [Worklog](worklog.md)
+ChatGPT hỗ trợ đọc phản hồi, đối chiếu T08, tổng hợp minh chứng và soạn hồ sơ.  [Worklog](worklog.md)
