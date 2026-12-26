@@ -1,4 +1,4 @@
-# Worklog Tuần 4 — Chờ sinh viên xác nhận giờ thực tế
+# Worklog Tuần 4 
 
 | Ngày thực hiện | Đầu việc | Minh chứng | Giờ sinh viên trực tiếp thực hiện |
 | --- | --- | --- | ---: |
