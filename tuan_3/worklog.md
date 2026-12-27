@@ -14,7 +14,7 @@
 ## Phần sinh viên tự kiểm tra
 
 - Đối chiếu giờ chạy của hai sự kiện EventBridge và kết quả ghép snapshot theo nguồn. Kết quả ghi trong minh chứng là hai lượt cách nhau 15 phút và đủ 8 snapshot khớp giữa log Lambda, DynamoDB và API lịch sử. [Kết quả AWS](evidence/2026-12-20-week3-aws.json)
-- Đọc lại số lượt gọi, lỗi và thời lượng của ba Lambda. Kiểm tra cách báo cáo ghi nhận các lỗi lịch sử ở Inventory và Cost. [Bảng CloudWatch](bao-cao-nop.md#giám-sát-lỗi-và-thời-lượng-lambda)
+- Đọc lại số lượt gọi, lỗi và thời lượng của ba Lambda. Kiểm tra cách báo cáo ghi nhận các lỗi lịch sử ở Inventory và Cost. [Bảng CloudWatch](bao-cao-nop.md#giám-sát-lỗi-và-thời-lượng-lambda) [Kết luận bổ sung ngày 27/12](../tuan_4/bien-ban-t08.md) xác định SCP chặn giải mã và ghi nhận các lần chạy thành công sau đó.
 - Rà ảnh dashboard và kết quả S3/SNS. Đối chiếu phần tổng hợp với log 12 ca kiểm thử local, rồi rà lại báo cáo và ảnh minh chứng. [Log kiểm thử](evidence/local-tests.txt) · [Danh mục ảnh](evidence/README.md)
 
 ## Khai báo hỗ trợ AI

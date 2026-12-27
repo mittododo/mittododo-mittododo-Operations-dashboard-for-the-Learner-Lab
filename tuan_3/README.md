@@ -9,7 +9,7 @@ Tiếp tục dùng stack Tuần 2 tại `us-east-1`.
 | EventBridge, DynamoDB và API lịch sử | Hai sự kiện cách nhau 15 phút. **8/8 snapshot** khớp bốn nguồn qua cả ba tầng. | [JSON AWS](evidence/2026-12-20-week3-aws.json) |
 | Dashboard S3 và API | Dashboard thật hiển thị bốn nguồn với dữ liệu mới và một dòng chi phí. URL ký/không ký/hết hạn trả **200/403/403**. Token sai trả **401**. | [Ảnh dashboard](evidence/2026-12-20-dashboard.jpg) |
 | Cache và cảnh báo | **10/10** lượt gọi API làm mới từ CloudShell trả 200, có log tương ứng và **0 lượt gọi Cost Explorer** trong cửa sổ đo. SNS phát đúng hai thông báo trong ca vượt ngưỡng mô phỏng. | [Ảnh CloudShell](evidence/2026-12-20-aws-verification.jpg) |
-| Giám sát Lambda | Có số lượt gọi, lỗi và thời lượng cho Inventory, Cost và Reader. Cửa sổ 24 giờ ghi nhận lỗi lịch sử của Inventory và Cost. | [Bảng CloudWatch](bao-cao-nop.md#giám-sát-lỗi-và-thời-lượng-lambda) |
+| Giám sát Lambda | Ngày 19–20/12, Inventory và Cost có lỗi giải mã. Ngày 27/12, CloudTrail xác nhận SCP chặn `kms:Decrypt`. Inventory đã chạy lại thành công, Cost ghi snapshot qua lịch thử 19:28. | [Số đo ban đầu](bao-cao-nop.md#giám-sát-lỗi-và-thời-lượng-lambda) · [Kết luận T08](../tuan_4/bien-ban-t08.md) |
 | Hồi quy và hồ sơ | **12/12** ca local đạt. Sinh viên xác nhận 8 giờ thực tế, có phân bổ theo từng đầu việc và ghi nhận phần tự kiểm tra cùng phần AI hỗ trợ. | [Kiểm thử local](evidence/local-tests.txt) · [Worklog](worklog.md) |
 
 [Báo cáo nộp Tuần 3](bao-cao-nop.md) · [Danh mục minh chứng](evidence/README.md) · [Kế hoạch đã nộp từ Tuần 2](../tuan_2/09-week3-plan.md) · [Kế hoạch Tuần 4](09-week4-plan.md)

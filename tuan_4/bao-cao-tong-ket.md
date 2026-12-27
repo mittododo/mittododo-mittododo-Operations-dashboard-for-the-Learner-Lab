@@ -47,15 +47,15 @@ Ngày 27/12, truy vấn DynamoDB với `PK = INV#us-east-1#EC2` và `SK = LATEST
 | Cảnh báo vượt ngưỡng | AWS, đầu vào mô phỏng | 0 → 1 → 2 → 0 → 1 tạo hai tin SQS, ở vị trí 1 và 4 tính từ 0. |
 | Cảnh báo email | AWS, EC2 thật, 26/12 | Đã nhận thư trong Gmail. Số EC2, ngưỡng và phiên bản snapshot khớp với lượt chạm ngưỡng lúc 16:02:05 UTC. [Đối chiếu email và log](Tuan-4-Canh-bao-email-EC2.md) |
 | Giới hạn Cost Explorer | AWS | Quy tắc chi phí đúng lịch, giới hạn cấu hình 3. Bộ đếm ngày 21–22/12 UTC không có bản ghi trong lần đọc. |
-| T08 CloudWatch | AWS, đối chiếu lịch sử | Rà từng mốc 5 phút bằng chuỗi 60 giây và log. 89 sự kiện Inventory và 1 sự kiện Cost bị loại bỏ trùng phút có Errors và thiếu Invocations. [CloudTrail](bien-ban-t08.md) ghi 271 lần SCP chặn `kms:Decrypt`, khớp 271 lỗi theo hàm và phút. |
+| T08 CloudWatch | AWS, cửa sổ 19–20/12 | 268 lỗi Inventory và 3 lỗi Cost khớp theo hàm và phút với 271 lượt SCP chặn `kms:Decrypt`. Inventory phục hồi, Cost thành công qua lịch thử ngày 27/12. [Điều tra và phòng ngừa](bien-ban-t08.md) |
 
-[JSON nghiệm thu AWS](evidence/week4-acceptance.json) · [JSON API 400](evidence/week4-snapshot.json) · [JSON hai lượt EventBridge](evidence/week4-cadence.json) · [Kết quả cục bộ](evidence/local-tests.txt) · [Biên bản T08](bien-ban-t08.md). JSON nghiệm thu ban đầu ghi ca lịch chưa đạt vì chỉ có một lượt. JSON hai lượt được thu sau và xác nhận ca đạt. Kết quả Tuần 3 giữ riêng để đối chiếu, gồm 8/8 snapshot qua ba tầng, EC2 0→1→0 và kiểm thử alarm cô lập. [Báo cáo Tuần 3](../tuan_3/bao-cao-nop.md)
+**Lịch Inventory.** [Lần đo đầu](evidence/week4-acceptance.json) chỉ thu được một lượt nên chưa đủ để tính chu kỳ. [Lần đo tiếp theo](evidence/week4-cadence.json) xác nhận hai lượt cách nhau đúng 900 giây và 8/8 snapshot khớp. [API 400](evidence/week4-snapshot.json) · [Kiểm thử ngày 22/12](evidence/local-tests.txt) · [Báo cáo Tuần 3](../tuan_3/bao-cao-nop.md)
 
-[CloudWatch ngày 20/12](van-hanh.md#đối-chiếu-lịch-cost-lúc-0830) xác nhận lịch chính kích hoạt đúng 08:30, Lambda nhận sự kiện và ghi nhận lỗi. Lúc 08:33 có một sự kiện bị loại. Trong cửa sổ giám sát 24 giờ ngày 22/12, Lambda Cost có một điểm Errors lúc 08:30 giờ Việt Nam và thiếu dữ liệu Invocations, Duration. Lần gọi thủ công ngày 27/12 thành công. Chưa có minh chứng xác nhận lượt chạy tự động lúc 08:30 khi Lab đang hoạt động.
+**Lịch Cost.** [Ngày 20/12](van-hanh.md#đối-chiếu-lịch-cost-lúc-0830), EventBridge kích hoạt đúng 08:30. Chính sách kiểm soát dịch vụ (SCP) chặn giải mã của LabRole và Lambda ghi nhận một sự kiện bị loại lúc 08:33. [Ngày 22/12](evidence/t08-kms.json) có thêm ba lần từ chối. Ngày 27/12, lịch thử 19:28 chạy thành công. Chưa có snapshot thành công từ lịch chính 08:30 trong đợt đối chiếu.
 
 ### Kiểm tra bổ sung ngày 27/12
 
-Lịch EventBridge chạy một lần lúc 19:28 giờ Việt Nam đã kích hoạt Lambda Cost. Tổng chi phí và thời điểm trên API khớp DynamoDB. Lịch chính vẫn giữ nguyên mốc 08:30. Trong ca tích hợp dùng dữ liệu mô phỏng 9,99 → 10 → 11 USD, hai sự kiện đạt ngưỡng chỉ tạo một thư tại mốc 10 USD. [Ảnh dashboard và Gmail](README.md#kiểm-thử-tích-hợp-tối-2712) · [Biên bản tích hợp](van-hanh.md#kiểm-thử-tích-hợp-tối-2712)
+[Lượt thử Cost](evidence/cost-integration-27-12.json) trả HTTP 200, khớp tổng tháng và thời gian trong DynamoDB. Với dữ liệu mô phỏng 9,99 → 10 → 11 USD, hai sự kiện đạt ngưỡng chỉ tạo một thư tại mốc 10 USD. [Ảnh dashboard và Gmail](README.md#kiểm-thử-tích-hợp-tối-2712) · [Biên bản tích hợp](van-hanh.md#kiểm-thử-tích-hợp-tối-2712)
 
 ### Xác minh trên stack hiện hữu
 

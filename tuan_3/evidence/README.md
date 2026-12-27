@@ -11,6 +11,8 @@
 
 ## Ảnh CloudShell
 
+**Cách đọc cột Errors.** Ảnh ghi số liệu trong 24 giờ ngày 19–20/12. [Đối chiếu ngày 27/12](../../tuan_4/bien-ban-t08.md) cho thấy 271 lỗi khớp các lượt SCP chặn giải mã. Inventory đã chạy lại thành công, Cost ghi snapshot qua lịch thử 19:28. Các số trong ảnh được giữ nguyên.
+
 ![Kết quả kiểm thử AWS Learner Lab](2026-12-20-aws-verification.jpg)
 
 ## Ảnh dashboard

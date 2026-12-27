@@ -68,9 +68,19 @@ def chart(all_rows, sums, begin, end):
                     y = 100 - 100 * v / maxv
                     dots.append(f'<i class="{color}" style="left:{max(0,min(100,x+shift)):.3f}%;top:{y:.3f}%" title="{html.escape(r["vn"])} {k}: {v}"></i>')
         sections.append(f'<section><h2>{name}</h2><p>Invocations: <b>{fmt(s["invocations"])}</b> · Errors: <b>{fmt(s["errors"])}</b> · Error dương thiếu điểm Invocations: <b>{s["positive_errors_without_invocation"]}</b></p><div class="graph"><span class="ymax">{fmt(maxv)}</span><span class="yzero">0</span>{"".join(dots)}</div><div class="axis"><span>{local(lo)}</span><span>{local(lo+(hi-lo)/2)}</span><span>{local(hi)}</span></div></section>')
+    note = ""
+    if (begin.startswith("2026-12-19T14:22:11") and end.startswith("2026-12-20T14:22:11")
+            and sums["Inventory"]["errors"] == 268 and sums["Cost"]["errors"] == 3):
+        note = (
+            '<p class="note"><strong>Đối chiếu ngày 27/12/2026.</strong> '
+            'CloudTrail ghi nhận SCP chặn quyền <code>kms:Decrypt</code> trong các phút có lỗi '
+            'của Inventory (268) và Cost (3). Inventory đã phục hồi. Cost tạo snapshot khớp API '
+            'qua lịch thử lúc 19:28 ngày 27/12. Chưa xác nhận lượt 08:30 thành công. '
+            'Các mốc trên biểu đồ là đầu khoảng 5 phút.</p>'
+        )
     return """<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Đối chiếu CloudWatch tuần 3</title><style>
     *{box-sizing:border-box}body{margin:0;background:#F8F7FC;color:#302840;font:16px system-ui,sans-serif}main{max-width:1050px;padding:28px;margin:auto}h1,h2{color:#7954B3}section{background:white;border:1px solid #B9A5DF;border-radius:12px;margin:18px 0;padding:20px 35px}p{line-height:1.5}.graph{position:relative;margin:24px 0 8px 20px;height:115px;border-left:1px solid #B9A5DF;border-bottom:1px solid #B9A5DF;background:repeating-linear-gradient(to top,transparent 0 24%,#E9E4F5 24% 25%)}i{position:absolute;width:5px;height:5px;border-radius:50%;transform:translate(-50%,-50%)}.inv{background:#7954B3}.err{background:#C45868}.legend{display:flex;gap:20px}.legend b{font-size:20px}.axis{display:flex;justify-content:space-between;margin-left:20px;font-size:13px}.ymax,.yzero{position:absolute;right:100%;margin-right:8px;font-size:12px}.ymax{top:0}.yzero{bottom:0}.note{background:#E9E4F5;padding:15px;border-radius:8px}
-    </style><main><h1>Đối chiếu chỉ số CloudWatch</h1><p>Biểu đồ dẫn xuất từ JSON AWS đã thu ngày 20/12/2026, không phải ảnh console hay phép đo mới. Mốc giờ UTC+7, chu kỳ 5 phút.</p><div class="legend"><span><b style="color:#7954B3">●</b> Invocations</span><span><b style="color:#C45868">●</b> Errors</span></div>""" + "".join(sections) + """<p class="note">Chỉ hiện các điểm thực tế có trong JSON; khoảng trống không được hiểu là 0. Mỗi biểu đồ có thang riêng. Không tính tỷ lệ lỗi khi dữ liệu không nhất quán. Xem CSV để đối chiếu từng mốc.</p></main></html>"""
+    </style><main><h1>Đối chiếu chỉ số CloudWatch</h1><p>Biểu đồ dẫn xuất từ JSON AWS đã thu ngày 20/12/2026, không phải ảnh console hay phép đo mới. Mốc giờ UTC+7, chu kỳ 5 phút.</p>""" + note + """<div class="legend"><span><b style="color:#7954B3">●</b> Invocations</span><span><b style="color:#C45868">●</b> Errors</span></div>""" + "".join(sections) + """<p class="note">Chỉ hiện các điểm thực tế có trong JSON; khoảng trống không được hiểu là 0. Mỗi biểu đồ có thang riêng. Không tính tỷ lệ lỗi khi dữ liệu không nhất quán. Xem CSV để đối chiếu từng mốc.</p></main></html>"""
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)

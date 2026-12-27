@@ -2,6 +2,8 @@
 
 **Nguồn:** JSON AWS ngày 20/12/2026, cửa sổ 21:22:11 19/12 – 21:22:11 20/12 (UTC+7), period 300 giây. Phân tích lại ngày 21/12. Không phải phép đo AWS mới.
 
+**Kết luận bổ sung ngày 27/12.** CloudTrail ghi nhận chính sách kiểm soát dịch vụ (SCP) từ chối `kms:Decrypt` của LabRole. 268 lỗi Inventory và 3 lỗi Cost khớp theo hàm và phút với các lần từ chối. Hai lượt Inventory sau đó thành công. Ngày 27/12, lịch thử Cost lúc 19:28 tạo snapshot khớp API. Lượt 08:30 ngày 20/12 không ghi nhận snapshot thành công. [Biên bản T08](../tuan_4/bien-ban-t08.md)
+
 ## Kết quả căn chỉnh theo Timestamp
 
 | Lambda | Tổng Invocations | Tổng Errors | Điểm Invocations | Điểm Errors | Điểm Errors > 0 nhưng thiếu Invocations | Mốc lỗi dương cuối |
@@ -13,12 +15,12 @@
 - Inventory: 178 trong 179 mốc Errors dương thiếu điểm Invocations cùng Timestamp. Tại các mốc có cả hai điểm, không phát hiện Errors > Invocations.
 - Cost: hai mốc Errors dương đều thiếu điểm Invocations.
 - Reader: 37 mẫu Duration trong khi 35 Invocations. Giữ riêng từng metric; không coi số mẫu Duration là số lượt gọi.
-- JSON đã lưu không có mã lỗi thu thập trong hai danh sách handledInventoryIssues và costErrorCodes; điều này không đủ chứng minh lỗi lịch sử chưa từng xảy ra.
+- Hai danh sách `handledInventoryIssues` và `costErrorCodes` chỉ ghi lỗi mã ứng dụng xử lý được. Cần xem thêm CloudTrail để phát hiện lỗi giải mã khi Lambda khởi tạo.
 - Hai lượt EventBridge được nghiệm thu lúc 20:51:10 và 21:06:10 nằm sau mốc lỗi dương cuối của Inventory. Đây là minh chứng phục hồi của luồng nghiệp vụ trong hai lượt, không phải xác nhận tất cả lỗi lịch sử đã được giải quyết.
 
 AWS định nghĩa Invocations bao gồm cả những lượt thực thi kết thúc bằng lỗi hàm; Errors là số lượt kết thúc bằng lỗi hàm. Không được thay điểm thiếu bằng 0 hoặc tính phần trăm lỗi từ hai tổng không tương thích. Nguồn: [AWS Lambda metric types](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-metrics-types.html).
 
-**Kết luận có bằng chứng:** Sai lệch tập trung ở mốc dữ liệu không ghép được, không phải ở những mốc cùng có hai metric. Chưa xác định nguyên nhân các điểm bị thiếu hoặc lỗi lịch sử; cần đối chiếu log runtime, Throttles, cấu hình và thời gian phiên Lab. Không suy diễn rằng Learner Lab dừng gây ra lỗi.
+**Cách đọc thời gian.** Mỗi mốc là đầu khoảng 5 phút. Mốc 08:32 của Cost chứa lần từ chối lúc 08:33:22. Mốc 19:52 của Inventory chứa lần từ chối lúc 19:54:32. [Thời điểm chi tiết](../tuan_4/evidence/t08-kms.json)
 
 ## Tệp tái lập
 
@@ -48,6 +50,6 @@ Cùng tên Lambda, region, khoảng thời gian lịch sử; chu kỳ 60 giây, 
 | Cost | 1 | 3 | 0 | 3 | 0 | 5 |
 | Reader | 37 | 0 | 0 | 0 | 0 | 152 |
 
-Lần truy vấn 60 giây cho thấy sai lệch không biến mất khi thay đổi độ phân giải. Reader trả 37 lượt thay vì 35 trong JSON cũ; ghi rõ đây là hai phép đo khác nhau. Không có Throttles được ghi trong các điểm trả về. Dò các từ khóa lỗi phổ biến trong log đã thu không cho kết quả; chưa kết luận nguyên nhân lỗi lịch sử. Không quy kết hết phiên Lab là nguyên nhân nếu không có log tương ứng.
+Lần đọc 60 giây ghi 37 lượt Reader, so với 35 ở lần đọc 300 giây. Giữ riêng hai kết quả. Không ghi nhận Throttles. Ngày 21/12, log ứng dụng chưa giải thích được lỗi. [Đối chiếu CloudTrail ngày 27/12](../tuan_4/bien-ban-t08.md) xác định SCP chặn giải mã. Chưa có dữ liệu về giờ kết thúc phiên Academy để khẳng định nguyên nhân thay đổi quyền.
 
 Dữ liệu truy vấn nguyên vẹn: [AWS JSON 60 giây](evidence/week3-monitoring-requery.json).

@@ -12,7 +12,9 @@ CloudTrail ghi nhận chính sách kiểm soát dịch vụ (SCP) của tổ ch�
 | 22/12 lúc 08:30:20, 08:31:16, 08:33:20 | Ba lượt từ chối Cost bổ sung, ngoài 271 lượt trên. |
 | 27/12 lúc 19:28:44 | Cost giải mã thành công. Snapshot ghi lúc 19:28:45.742, API trả 200 và khớp DynamoDB trong [ca chạy lịch thử](van-hanh.md#kiểm-thử-tích-hợp-tối-2712). |
 
-**Phạm vi kết luận.** Hai lần phục hồi sau đăng nhập ủng hộ giả thuyết quyền bị hạn chế ngoài phiên Lab. CloudTrail không cho biết người dùng bấm End Lab hay bộ đếm tự hết giờ. Chưa có bằng chứng người dùng dừng công việc làm hỏng mã hoặc lịch. Lượt thử thành công ngày 27/12 không thay đổi kết quả lịch sử.
+**Kết quả xử lý.** Inventory đã thu lại dữ liệu và Cost tạo snapshot thành công qua lịch thử một lần lúc 19:28 ngày 27/12. Chưa xác nhận thành công ở mốc 08:30. Tối cùng ngày, [kiểm thử trên stack hiện hữu](evidence/final-aws-27-12.json) xác nhận cả hai lịch tạm dừng lúc 22:42:55 và bật lại lúc 22:43:27. Biện pháp này giúp hạn chế lượt gọi ngoài phiên khi người vận hành chủ động tạm dừng lịch. SCP vẫn giữ nguyên.
+
+**Giới hạn bằng chứng.** Hai lần phục hồi sau đăng nhập phù hợp với giả thuyết quyền bị hạn chế ngoài phiên Lab. Chưa có dữ liệu xác nhận thời điểm End Lab hoặc hết giờ. Vì vậy không thể quy lỗi cho thao tác của người dùng.
 
 [Trích yếu và mã sự kiện](evidence/t08-kms.json) · [AWS Lambda và lỗi KMS](https://docs.aws.amazon.com/lambda/latest/api/API_Invoke.html) · [Chính sách SCP](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_evaluation.html)
 
@@ -50,7 +52,7 @@ Nếu dự án chỉ cần chạy trong phiên thực hành, trước End Lab c�
 | Số điểm FailedInvocations được trả về | 0 | 0 |
 | Số sự kiện log Lambda đọc được trong cửa sổ | 86 | 5 |
 
-Trong 180 khoảng đã báo ở Tuần 3, mỗi khoảng vẫn có ít nhất một phút có Errors dương và thiếu Invocations. Không có bản ghi Lambda trong các khoảng đó để gắn lỗi với Request ID. Không có điểm FailedInvocations được trả về. Chưa có giờ bắt đầu và kết thúc phiên Lab tương ứng. Tại thời điểm 22/12, riêng CloudWatch chưa chỉ ra nguyên nhân.
+Trong 180 khoảng thiếu mẫu đã ghi ở Tuần 3, mỗi khoảng có ít nhất một phút có Errors dương và thiếu Invocations. Không có log Lambda trong các khoảng đó để gắn với Request ID. Không có điểm FailedInvocations được trả về. Ngày 22/12, CloudWatch chỉ cho biết khi nào có lỗi. Ngày 27/12, [CloudTrail](evidence/t08-kms.json) cho thấy SCP đã chặn giải mã trong các phút này.
 
 ## Đối chiếu xử lý bất đồng bộ
 

@@ -45,6 +45,7 @@ Dashboard hiển thị EC2, RDS, SageMaker, EKS và chi phí tài khoản. Tại
 
 - Dashboard hiển thị tên, ID và loại máy EC2 đang chạy. Ngày 27/12, API và DynamoDB cùng ghi nhận số máy giảm từ 1 về 0 sau khi dừng máy demo.
 - Gmail nhận cảnh báo khi EC2 thật chạm ngưỡng 1 máy. Với ngưỡng chi phí 10 USD, hai lần gọi gửi thử cùng khóa tạo một thư. Chi phí thực tế vẫn dưới ngưỡng.
-- Cả 20 ca kiểm thử cục bộ đều đạt. Hai vùng đã kiểm kê đều có 0 EC2 đang chạy khi kết thúc phiên Lab.
+- [Điều tra T08](tuan_4/bien-ban-t08.md) ngày 27/12 xác nhận chính sách kiểm soát dịch vụ (SCP) chặn `kms:Decrypt` trong các mốc lỗi ngày 19–20/12. Inventory đã thu lại dữ liệu. Lịch thử Cost lúc 19:28 ngày 27/12 tạo snapshot khớp API. Chưa ghi nhận snapshot thành công từ lịch chính 08:30.
+- [25/25 ca kiểm thử cục bộ](tuan_4/evidence/local-tests-27-12.txt) đạt. [Cả hai lịch đã được tạm dừng rồi bật lại](tuan_4/evidence/final-aws-27-12.json). Hai vùng đã kiểm kê đều có 0 EC2 đang chạy khi kết thúc phiên Lab.
 
 [Báo cáo Tuần 4](tuan_4/bao-cao-tong-ket.md) · [Kết quả AWS ngày 27/12](tuan_4/evidence/aws-27-12.json) · [Chi phí và bàn giao](tuan_4/ban-giao.md)

@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | Kiểm kê EC2, RDS, SageMaker, EKS | 8/8 snapshot khớp qua hai chu kỳ cách nhau 900 giây. EC2 từ 1 về 0 trong lần kiểm tra cuối. | [Lịch](evidence/week4-cadence.json) · [AWS 27/12](evidence/final-aws-27-12.json) |
 | Trạng thái dữ liệu | Đã thử mới, cũ, thiếu, rỗng và giữ kết quả tốt khi lần đọc sau lỗi. | [Kiểm thử cục bộ](evidence/local-tests-27-12.txt) · [Đợt đầu](evidence/local-tests.txt) |
-| Chi phí | Cost tự chạy bằng lịch thử lúc 19:28, số tiền và thời gian khớp API. Lịch chính 08:30 có lỗi lịch sử được phân tích riêng. | [Cost](evidence/cost-integration-27-12.json) · [T08](bien-ban-t08.md) |
+| Chi phí | SCP chặn giải mã lúc 08:30 ngày 20 và 22/12. Lịch thử lúc 19:28 ngày 27/12 tạo snapshot khớp API. Chưa xác nhận thành công lúc 08:30. | [Cost](evidence/cost-integration-27-12.json) · [T08](bien-ban-t08.md) |
 | Làm mới | 10/10 HTTP 200 trong 430–461 ms. Bộ đếm Cost Explorer trước và sau đều là 2. | [Lần cuối](evidence/final-aws-27-12.json) |
 | API và truy cập riêng tư | Thiếu tham số trả 400, sai token trả 401. HTML khớp nguồn, URL ký trả 200, không ký trả 403. | [API và S3](evidence/final-aws-27-12.json) · [Kiểm tra Gateway](evidence/week4-snapshot.json) |
 | Cảnh báo | Chuỗi mô phỏng EC2 tạo hai tin SQS. Thư EC2 thật ngày 26/12. Dữ liệu thử 9,99 → 10 → 11 USD chỉ gửi một thư. | [SNS/SQS](evidence/week4-acceptance.json) · [EC2](Tuan-4-Canh-bao-email-EC2.md) · [Cost](evidence/email-cost-10usd.jpg) |
@@ -41,7 +41,7 @@ Hai stack cập nhật thành công. Lambda, DynamoDB và API đồng nhất tr�
 
 ### Kiểm thử tích hợp tối 27/12
 
-EventBridge đã tự gọi Lambda Cost lúc 19:28 giờ Việt Nam bằng một lịch thử chạy một lần. API trả HTTP 200 và khớp với DynamoDB. Lịch chính đã kích hoạt đúng 08:30 ngày 20/12. Lambda ghi nhận lỗi trong cùng khoảng thời gian. [Đối chiếu CloudWatch](van-hanh.md#đối-chiếu-lịch-cost-lúc-0830) · [Kết quả và cách kiểm tra](van-hanh.md#kiểm-thử-tích-hợp-tối-2712) · [Dữ liệu đối chiếu](evidence/cost-integration-27-12.json)
+Lịch chính kích hoạt đúng 08:30 ngày 20/12, nhưng SCP chặn `kms:Decrypt`. Ngày 27/12, EventBridge tự gọi Lambda Cost lúc 19:28 qua lịch thử một lần. API trả HTTP 200, khớp snapshot trong DynamoDB. Lịch chính vẫn đặt lúc 08:30. [Đối chiếu lịch chính](van-hanh.md#đối-chiếu-lịch-cost-lúc-0830) · [Kết quả thử](evidence/cost-integration-27-12.json)
 
 **Dashboard thật** hiển thị một máy EC2 đang chạy và chi phí gần 0 USD tại thời điểm kiểm tra. Giá trị âm rất nhỏ hiển thị thành `-0.0000 USD` do làm tròn.
 
@@ -63,7 +63,7 @@ Tại **06:25**, [thư đã nhận](evidence/email-ec2.png) ghi nhận lượt k
 
 | Đầu việc theo nhận xét Tuần 3 | Kết quả Tuần 4 |
 | --- | --- |
-| 1. Đối chiếu T08 | Đã rà 178/178 mốc Inventory và 2/2 mốc Cost. CloudWatch ghi 89 sự kiện Inventory và 1 sự kiện Cost bị loại bỏ trong các phút có Errors và thiếu Invocations. [CloudTrail](bien-ban-t08.md) ghi 271 lần SCP chặn `kms:Decrypt`, khớp 271 lỗi theo hàm và phút. |
+| 1. Đối chiếu T08 | [CloudTrail](bien-ban-t08.md) xác nhận 271 lượt SCP chặn giải mã trong cửa sổ 19–20/12. Inventory phục hồi, Cost trả dữ liệu qua lịch thử. Đã kiểm tra tạm dừng và bật lại cả hai lịch để vận hành theo phiên. |
 | 2. Kiểm thử hệ thống | Ngày 22/12 đạt 12/12 ca cục bộ. Ngày 27/12 đạt 25/25 ca, bao gồm 5 ca quản lý lịch theo phiên. Trên AWS, 8/8 snapshot khớp với hai lượt EventBridge cách nhau 900 giây. |
 | 3. Chi phí | Dự toán sau nâng cấp khoảng 1,1944 USD/tháng gồm ổ gp3 và 10 giờ chạy máy demo kèm IPv4. AWS Academy hiển thị mức sử dụng 0 USD ngày 22/12 và 0,10 USD ngày 27/12 trên hạn mức 50 USD. |
 | 4. Báo cáo và demo | Đã hoàn thành video, sơ đồ, báo cáo và minh chứng email. [Nhật ký Tuần 4](worklog.md) ghi nhận 10 giờ 45 phút trong hai ngày 22/12 và 27/12. |

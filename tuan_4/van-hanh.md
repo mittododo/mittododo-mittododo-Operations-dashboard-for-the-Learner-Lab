@@ -66,13 +66,13 @@ Inventory phát SNS FIFO cho SQS và ghi alert_publish. Cost ghi cost_threshold.
 | 11:40:44.490 | Sau khi dừng máy demo, running 0 và 0 dòng, API 200 khớp LATEST. |
 | 11:41 | Gọi publish_once hai lần cùng khóa TEST riêng trên CloudShell, dùng DynamoDB và SNS thật. Một Message ID và một kết quả rỗng. Gmail trường hiển thị một thư [TEST] lúc 18:41 giờ Việt Nam. |
 
-Ở lượt 18:41 giờ Việt Nam, thư [TEST] xác nhận khâu gửi và chống lặp trên AWS. Lượt 19:26 bên dưới kiểm tra thêm điều kiện 10 USD bằng dữ liệu mô phỏng trên AWS, tách riêng khỏi bảng thật. Chi phí thực tế của tài khoản vẫn dưới ngưỡng. [T08](bien-ban-t08.md) xác nhận SCP chặn giải mã. Thời điểm kết thúc phiên lịch sử chưa xác định.
+Ở lượt 18:41 giờ Việt Nam, thư [TEST] xác nhận khâu gửi và chống lặp trên AWS. Lượt 19:26 bên dưới kiểm tra thêm điều kiện 10 USD bằng dữ liệu mô phỏng trên AWS, tách riêng khỏi bảng thật. Chi phí thực tế của tài khoản vẫn dưới ngưỡng.
 
 Để kiểm tra lịch khi Lab đang hoạt động, xem log Cost sau 08:30, lọc cost_complete có trigger aws.events. So versionKey trong log với SNAP# cùng phiên bản ở PK COST#LAB_ACCOUNT#YYYY-MM. Kiểm tra Invocations, Errors và AsyncEventsDropped trong cùng phút. Nếu không có log thành công, ghi thiếu bằng chứng và xem quyền LabRole, trạng thái phiên, lịch và target trước khi kết luận.
 
 ## Quản lý lịch theo phiên Lab
 
-Áp dụng khi chỉ cần thu thập trong giờ thực hành. [T08](bien-ban-t08.md) ghi nhận SCP chặn giải mã. Tạm dừng lịch giúp hạn chế lượt gọi ngoài phiên. Công cụ không thay đổi SCP, không bắt sự kiện End Lab và không xử lý được trường hợp Lab hết giờ trước khi chạy lệnh.
+Áp dụng khi chỉ cần thu thập trong giờ thực hành. Sau sự cố [T08](bien-ban-t08.md) do SCP chặn giải mã, cả hai lịch đã được thử tạm dừng và bật lại trên AWS. Công cụ giúp hạn chế lượt gọi ngoài phiên. Công cụ không thay đổi SCP, không bắt sự kiện End Lab và không tự dừng lịch khi Lab hết giờ.
 
 Trong CloudShell, từ thư mục gốc dự án, kiểm tra hai lịch của stack `learner-lab-ops-week2` tại `us-east-1`.
 
@@ -105,16 +105,20 @@ Lệnh áp dụng dùng lại mẫu CloudFormation hiện có và giữ các tha
 
 ## Đối chiếu lịch Cost lúc 08:30
 
-| Giờ Việt Nam ngày 20/12 | Chỉ số CloudWatch | Kết quả |
+**Sự cố ngày 20/12, giờ Việt Nam.** EventBridge kích hoạt đúng lịch. CloudTrail ghi nhận chính sách kiểm soát dịch vụ (SCP) của tổ chức chặn quyền `kms:Decrypt` của `LabRole`. Lambda Cost không tạo được snapshot cho lượt này.
+
+**Kết quả kiểm tra lại ngày 27/12.** Lúc 19:28, [lịch thử chạy một lần](evidence/cost-integration-27-12.json) tự gọi đúng hàm Cost. API trả 200, khớp thời gian và số tiền trong DynamoDB. Lúc 22:43, [cả hai lịch đã bật lại](evidence/final-aws-27-12.json) sau khi thử tạm dừng theo phiên. Chưa có bằng chứng một lượt 08:30 hoàn tất thành công.
+
+| Ngày 20/12 (UTC+7) | Chỉ số CloudWatch | Đối chiếu với CloudTrail |
 | --- | --- | --- |
 | 08:30 | EventBridge TriggeredRules = 1, Invocations = 1 | Lịch chính kích hoạt đúng giờ. |
 | 08:30 | Lambda Cost AsyncEventsReceived = 1 | Lambda nhận một sự kiện bất đồng bộ. |
-| 08:30, 08:31, 08:33 | Lambda Cost Errors = 1 mỗi phút | Có lỗi trong cả ba phút. |
-| 08:33 | Lambda Cost AsyncEventsDropped = 1 | Một sự kiện bị loại. |
+| 08:30, 08:31, 08:33 | Lambda Cost Errors = 1 mỗi phút | SCP chặn giải mã lúc 08:30:20, 08:31:13 và 08:33:22. |
+| 08:33 | Lambda Cost AsyncEventsDropped = 1 | Lambda loại một sự kiện sau các mốc lỗi trên. |
 
 [Chỉ số theo rule và Lambda](evidence/week4-t08-live.json) · [Chỉ số bất đồng bộ](evidence/week4-t08-async.json) · [Phân tích T08](bien-ban-t08.md)
 
-Các chỉ số theo phút xác nhận thời điểm kích hoạt. Thiếu mã liên kết để quy từng lỗi cho cùng một sự kiện và thiếu snapshot thành công của lượt 08:30. Lệnh `python tuan_4/verify_project.py` đối chiếu lại các mốc trên với cấu hình CloudFormation. Kết quả PASS của phép đối chiếu cho biết dữ liệu lịch sử nhất quán, kể cả các lỗi đã ghi nhận.
+Ngày 22/12, CloudTrail ghi thêm ba lượt từ chối tương tự, ngoài cửa sổ 19–20/12. [Mã sự kiện và thời điểm](evidence/t08-kms.json). Các chỉ số khớp theo phút, thiếu Request ID chung để xác định từng lượt thử lại. Kết quả PASS của `verify_project.py` xác nhận các tệp minh chứng nhất quán.
 
 ## Kiểm thử tích hợp tối 27/12
 

@@ -42,6 +42,6 @@ Giữ hai stack, bucket riêng tư, lịch Inventory 15 phút và Cost 01:30 UTC
 
 AWS Academy hiển thị 0,10/50 USD trước khi End Lab. Đã xác nhận Lab terminated, đồng hồ 00:00. Khi Start Lab lại, máy từng dừng có thể tự khởi động. Kiểm tra EC2 trước buổi demo. [Số liệu đối chiếu](evidence/aws-27-12.json)
 
-**Kiểm tra cuối ngày 27/12.** Đã khôi phục hai rule theo cấu hình ban đầu, giữ Inventory 15 phút và Cost 08:30 giờ Việt Nam. Lúc 22:44:39, API khớp DynamoDB với 0 máy và 0 dòng chi tiết. Hai vùng đều không có EC2 đang chạy. Academy xác nhận Terminated. Giữ lịch bật có thể phát sinh lại lỗi quyền ngoài phiên như T08. [Kết quả cuối](evidence/final-aws-27-12.json)
+**Kiểm tra cuối ngày 27/12.** Sau khi xác định [SCP chặn giải mã trong các phút lỗi T08](bien-ban-t08.md), đã kiểm thử tạm dừng và bật lại cả hai lịch. Inventory giữ chu kỳ 15 phút, Cost giữ mốc 08:30 giờ Việt Nam. Lúc 22:44:39, API khớp DynamoDB với 0 máy và 0 dòng chi tiết. Hai vùng đều không có EC2 đang chạy. Academy xác nhận Terminated. Các lịch đang bật có thể tiếp tục gặp giới hạn quyền ngoài phiên. [Kết quả cuối](evidence/final-aws-27-12.json)
 
 Lần bàn giao tiếp theo có thể chạy [quy trình kiểm tra và dừng máy](van-hanh.md). Không xóa stack hoặc bucket khi còn cần tra cứu minh chứng.

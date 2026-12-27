@@ -2,6 +2,8 @@
 
 Mục tiêu là chốt kết quả kiểm thử trên AWS Learner Lab tại `us-east-1`, cập nhật chi phí vận hành, hoàn thiện báo cáo và video demo, rồi dọn tài nguyên của đề tài. Dùng [kết quả Tuần 3](bao-cao-nop.md) làm mốc đối chiếu.
 
+**Kết quả đối chiếu ngày 27/12.** [T08](../tuan_4/bien-ban-t08.md) xác nhận SCP chặn giải mã. Inventory đã phục hồi, lịch thử Cost tạo snapshot lúc 19:28. Bảng dưới giữ nguyên kế hoạch ban đầu.
+
 | Thứ tự | Đầu việc | Giờ dự kiến | Kết quả cần lưu |
 | --- | --- | ---: | --- |
 | 1 | Rà lỗi lịch sử Inventory và Cost. Đối chiếu từng mốc `Errors` với log Lambda, lịch EventBridge và giờ mở hoặc kết thúc Lab. Dùng [kết quả thử CloudWatch Alarm cô lập Tuần 3](aws-live-followup.md#cloudwatch-alarm--lỗi-thật-trên-lambda-cô-lập) làm minh chứng giám sát. | 1,5 | Bảng thời điểm, metric và log để đối chiếu. Ghi rõ nguyên nhân đã xác minh hoặc bằng chứng còn thiếu. |

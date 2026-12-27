@@ -17,6 +17,9 @@ Một instance t3.micro Amazon Linux 2023 được gắn tag Project/Owner, khô
 ## CloudWatch
 
 Đã truy vấn lại metric lịch sử bằng GetMetricData 60 giây và đối chiếu log. Xem [phân tích chi tiết](monitoring-audit.md).
+
+**Phân biệt hai ca.** [T08](../tuan_4/bien-ban-t08.md) là sự cố quyền giải mã của Inventory và Cost trong cửa sổ 19–20/12. Hai hàm đã có lượt chạy thành công sau đó. Lỗi ngày 21/12 dưới đây được tạo có chủ đích trên Lambda riêng để kiểm tra alarm trở về OK.
+
 ## CloudWatch Alarm — lỗi thật trên Lambda cô lập
 
 Một Lambda riêng sử dụng LabRole và một alarm riêng, namespace AWS/Lambda, metric Errors, statistic Sum, period 60 giây, ngưỡng >=1, 1/1 datapoint, missing data notBreaching; không bật alarm actions, vì mục tiêu là xác minh trạng thái giám sát. Kiểm thử SNS của dashboard là ca độc lập đã có trong hồ sơ trước.
