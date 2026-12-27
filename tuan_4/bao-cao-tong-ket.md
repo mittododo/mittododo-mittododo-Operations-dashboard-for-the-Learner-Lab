@@ -31,7 +31,6 @@ flowchart TD
 
 Ngày 26/12, dashboard ghi nhận 0 → 1 → 0 EC2 đang chạy tại các mốc 16:37:27, 16:42:20 và 16:52:50 UTC. Lượt giữa hiển thị cảnh báo. Khi dừng máy và kiểm kê lại, dashboard trở về dưới ngưỡng. [Ảnh theo mốc video](README.md#video-demo)
 
-Trong bản quay gốc, so sánh bằng với tiền tố `SNAP#` trả về 0 dòng. Bản dựng cuối bổ sung hướng dẫn và kết quả đọc thật ngày 27/12. Với PK `INV#us-east-1#EC2`, dùng SK bắt đầu bằng `SNAP#` để xem lịch sử hoặc SK bằng `LATEST` để xem bản mới nhất. Minh chứng đối chiếu 8/8 snapshot bên dưới thuộc hai lượt ngày 22/12.
 
 ## Nghiệm thu
 
