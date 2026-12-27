@@ -1,8 +1,8 @@
 # Operations dashboard for the Learner Lab — Báo cáo Tuần 4
 
-**Đề tài 655 · AWS Learner Lab · us-east-1 · 22/12/2026**
+**Đề tài 655 · AWS Learner Lab · us-east-1 · Cập nhật 27/12/2026**
 
-Dashboard hiển thị số tài nguyên EC2, RDS, SageMaker, EKS đang hoạt động, chi phí ước tính và cảnh báo khi số EC2 đang chạy vượt ngưỡng. Mã và CloudFormation cho bản triển khai nằm ở [Tuần 2](../tuan_2/README.md). Mã cục bộ tại commit `862ec0a` là mốc chạy hồi quy.
+Dashboard hiển thị trạng thái EC2, RDS, SageMaker, EKS và chi phí ước tính theo ngày. Hệ thống phát cảnh báo khi số EC2 đang chạy chuyển từ dưới ngưỡng sang đạt hoặc vượt ngưỡng. Ngưỡng demo là 1 máy. Mã và CloudFormation của stack chính nằm ở [Tuần 2](../tuan_2/README.md). Mã cục bộ tại commit `862ec0a` là mốc chạy hồi quy.
 
 ## Kiến trúc
 
@@ -17,10 +17,19 @@ flowchart LR
     I --> N["SNS FIFO"] --> Q["SQS xác minh"]
     S["S3 riêng tư · URL ký trước"] --> U["Dashboard trình duyệt"]
     U --> G["API Gateway · kiểm tra tham số"] --> R["Lambda Reader · xác thực token"] --> D
-    I -. log .-> W["CloudWatch"]
+    I -. log .-> W["CloudWatch Logs"]
+    W -->|alert_publish EC2 thật| L["Lambda chuyển tiếp"]
+    L -->|Đọc đúng phiên bản| D
+    L --> T["SNS Standard"] --> M["Email đã xác nhận"]
     C -. log .-> W
     R -. log .-> W
 ```
+
+## Demo và đối chiếu
+
+Ngày 26/12, dashboard ghi nhận 0 → 1 → 0 EC2 đang chạy tại các mốc 16:37:27, 16:42:20 và 16:52:50 UTC. Lượt giữa hiển thị cảnh báo. Khi dừng máy và kiểm kê lại, dashboard trở về dưới ngưỡng. [Ảnh theo mốc video](README.md#video-demo)
+
+Cảnh truy vấn DynamoDB ở phút 05:37 dùng phép so sánh bằng với tiền tố `SNAP#` và trả về 0 dòng. Minh chứng đối chiếu 8/8 snapshot bên dưới thuộc hai lượt chạy ngày 22/12. Để tìm bản ghi lịch sử, dùng PK `INV#us-east-1#EC2` và SK bắt đầu bằng `SNAP#`. Để xem bản mới nhất, dùng SK bằng `LATEST`.
 
 ## Nghiệm thu
 
@@ -32,6 +41,7 @@ flowchart LR
 | S3 riêng tư | AWS | URL ký còn hạn, không ký và hết hạn lần lượt trả 200, 403, 403. |
 | Làm mới dashboard và cache | AWS | 10/10 trả 200, từ 378,1 đến 1.284,3 ms. Đủ 10 log Reader khớp request ID. Không ghi nhận lượt gọi Cost Explorer trong cửa sổ 4,77 giây. |
 | Cảnh báo vượt ngưỡng | AWS, đầu vào mô phỏng | 0 → 1 → 2 → 0 → 1 tạo hai tin SQS, ở vị trí 1 và 4 tính từ 0. |
+| Cảnh báo email | AWS, EC2 thật, 26/12 | Đã nhận thư trong Gmail. Số EC2, ngưỡng và phiên bản snapshot khớp với lượt chạm ngưỡng lúc 16:02:05 UTC. [Đối chiếu email và log](Tuan-4-Canh-bao-email-EC2.md) |
 | Giới hạn Cost Explorer | AWS | Quy tắc chi phí đúng lịch, giới hạn cấu hình 3. Bộ đếm ngày 21–22/12 UTC không có bản ghi trong lần đọc. |
 | T08 CloudWatch | AWS, đối chiếu lịch sử | Rà từng mốc 5 phút bằng chuỗi 60 giây và log. 89 sự kiện Inventory và 1 sự kiện Cost bị loại bỏ trùng phút có Errors và thiếu Invocations. Nguyên nhân loại bỏ còn mở. |
 
