@@ -14,7 +14,7 @@
 
 - Nếu bucket hiện có vẫn dùng được, dùng lại bucket đó. Nếu cần tạo bucket mới bằng IaC, chọn vùng `us-east-1` và tải mẫu lên CloudFormation trong Learner Lab đã cấp quyền. Rà soát thay đổi trước khi thực thi.
 - Nếu stack được tạo, lấy tên bucket từ **Outputs** rồi đối chiếu phần chặn truy cập công khai, quyền sở hữu, mã hóa và tag trong S3. Nếu bị từ chối quyền, ghi lại sự kiện lỗi của stack.
-- Mẫu đặt `Retain` cho bucket khi xóa stack hoặc thay thế tài nguyên. Nếu từng tạo bucket thử nghiệm, theo dõi bucket còn lại và dọn riêng khi bạn đã xác nhận không cần dữ liệu trong đó.
+- Mẫu đặt `Retain` cho bucket khi xóa stack hoặc thay thế tài nguyên. Nếu từng tạo bucket thử nghiệm, theo dõi bucket còn lại và dọn riêng sau khi xác nhận dữ liệu trong bucket không còn cần thiết.
 
 Mẫu mới được rà soát trên máy. Chưa có lần chạy CloudFormation cho mẫu này trong Learner Lab.
 

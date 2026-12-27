@@ -2,7 +2,7 @@
 
 **Đề tài 655 · AWS Learner Lab · us-east-1 · Cập nhật 27/12/2026**
 
-Dashboard hiển thị trạng thái EC2, RDS, SageMaker, EKS và chi phí ước tính theo ngày. Hệ thống phát cảnh báo khi số EC2 đang chạy chuyển từ dưới ngưỡng sang đạt hoặc vượt ngưỡng. Ngưỡng demo là 1 máy. Mã và CloudFormation của stack chính nằm ở [Tuần 2](../tuan_2/README.md). Mã cục bộ tại commit `862ec0a` là mốc chạy hồi quy.
+Dashboard hiển thị trạng thái EC2, RDS, SageMaker, EKS và chi phí ước tính theo ngày. Hệ thống phát cảnh báo khi số EC2 đang chạy chuyển từ dưới ngưỡng sang đạt hoặc vượt ngưỡng. Ngưỡng demo là 1 máy. Mã và CloudFormation của stack chính nằm ở [Tuần 2](../tuan_2/README.md). Đợt kiểm thử ngày 22/12 sử dụng mã tại commit `862ec0a`.
 
 **Cập nhật 27/12.** Ngoài cảnh báo số máy, Lambda Cost kiểm tra tổng chi phí tháng UTC với ngưỡng 10 USD. Dashboard bổ sung danh sách EC2 đang chạy. [Đối chiếu bản triển khai](van-hanh.md)
 
@@ -31,13 +31,16 @@ flowchart TD
 
 Ngày 26/12, dashboard ghi nhận 0 → 1 → 0 EC2 đang chạy tại các mốc 16:37:27, 16:42:20 và 16:52:50 UTC. Lượt giữa hiển thị cảnh báo. Khi dừng máy và kiểm kê lại, dashboard trở về dưới ngưỡng. [Ảnh theo mốc video](README.md#video-demo)
 
+Ngày 27/12, truy vấn DynamoDB với `PK = INV#us-east-1#EC2` và `SK = LATEST` cho kết quả khớp với API cả về thời điểm và số máy đang chạy. Lúc 11:39:15 UTC có 1 máy. Sau khi dừng máy, lúc 11:40:44 UTC số máy về 0. [Kết quả đối chiếu](evidence/aws-27-12.json)
 
 ## Nghiệm thu
 
 | Ca | Môi trường | Kết quả |
 | --- | --- | --- |
 | Snapshot mới và API lịch sử | AWS, 22/12 | Hai lượt 10:21:10 và 10:36:10 giờ Việt Nam cách nhau 900 giây. Cả 8/8 snapshot khớp giữa log Lambda, DynamoDB và API lịch sử. |
-| Snapshot mới, cũ, thiếu, rỗng | Cục bộ, fixture | Python và JavaScript phân biệt được bốn trạng thái. Tổng hồi quy 12/12. |
+| Snapshot mới, cũ, thiếu, rỗng | Cục bộ, 22/12 | 12/12 ca đạt, bao gồm phân biệt bốn trạng thái dữ liệu. |
+| Kiểm thử sau nâng cấp | Cục bộ, 27/12 | 20/20 ca đạt, gồm 9 ca hồi quy Python, 4 ca giao diện và 7 ca kiểm tra thu thập dữ liệu và cảnh báo. [Bộ kiểm thử](verify_project.py) |
+| Cảnh báo chi phí 10 USD | Mô phỏng và AWS, 27/12 | Kiểm tra điều kiện chạm ngưỡng bằng dữ liệu mô phỏng. Trên AWS, hai lần gọi gửi thử cùng khóa tạo một Message ID và một thư trong Gmail. Chi phí thực tế dưới ngưỡng. |
 | API thiếu tham số, token sai | Cục bộ và AWS | API Gateway trả 400 khi thiếu tham số bắt buộc. Token sai trả 401. |
 | S3 riêng tư | AWS | URL ký còn hạn, không ký và hết hạn lần lượt trả 200, 403, 403. |
 | Làm mới dashboard và cache | AWS | 10/10 trả 200, từ 378,1 đến 1.284,3 ms. Đủ 10 log Reader khớp request ID. Không ghi nhận lượt gọi Cost Explorer trong cửa sổ 4,77 giây. |
@@ -48,13 +51,13 @@ Ngày 26/12, dashboard ghi nhận 0 → 1 → 0 EC2 đang chạy tại các mố
 
 [JSON nghiệm thu AWS](evidence/week4-acceptance.json) · [JSON API 400](evidence/week4-snapshot.json) · [JSON hai lượt EventBridge](evidence/week4-cadence.json) · [Kết quả cục bộ](evidence/local-tests.txt) · [Biên bản T08](bien-ban-t08.md). JSON nghiệm thu ban đầu ghi ca lịch chưa đạt vì chỉ có một lượt. JSON hai lượt được thu sau và xác nhận ca đạt. Kết quả Tuần 3 giữ riêng để đối chiếu, gồm 8/8 snapshot qua ba tầng, EC2 0→1→0 và kiểm thử alarm cô lập. [Báo cáo Tuần 3](../tuan_3/bao-cao-nop.md)
 
-Trong cửa sổ giám sát 24 giờ của lượt nghiệm thu mới, Cost không có điểm Invocations hoặc Duration. Một điểm Errors xuất hiện lúc 08:30 giờ Việt Nam. Giữ ca lịch Cost ở trạng thái cần kiểm tra qua mốc chạy khi Lab hoạt động. Kết quả cache khi làm mới đã được kiểm tra riêng.
+Trong cửa sổ giám sát 24 giờ ngày 22/12, Lambda Cost có một điểm Errors lúc 08:30 giờ Việt Nam và thiếu dữ liệu Invocations, Duration. Lần gọi thủ công ngày 27/12 thành công. Chưa có minh chứng xác nhận lượt chạy tự động lúc 08:30 khi Lab đang hoạt động.
 
 ## Chi phí và bàn giao
 
-DynamoDB on-demand phù hợp với tải kiểm kê định kỳ và lượt làm mới thưa. Ước tính toàn stack khoảng **0,40 USD/tháng** ở tải demo theo đơn giá tham chiếu của hồ sơ Tuần 2. Chi phí API Cost Explorer chiếm khoảng **0,30 USD/tháng** theo giả định một trang/ngày. Màn hình Learner Lab quan sát mức **0 USD/50 USD** cho toàn tài khoản, có độ trễ cập nhật. [Chi phí tháng](chi-phi-thang.md)
+DynamoDB on-demand phù hợp với tải kiểm kê định kỳ và lượt làm mới thưa. Ước tính theo mô hình gốc, chưa tính ổ gp3, khoảng **0,40 USD/tháng** ở tải demo theo đơn giá tham chiếu của hồ sơ Tuần 2. Chi phí API Cost Explorer chiếm khoảng **0,30 USD/tháng** theo giả định một trang/ngày. AWS Academy hiển thị mức sử dụng toàn tài khoản **0 USD ngày 22/12** và **0,10 USD ngày 27/12** trên hạn mức 50 USD. [Chi phí tháng](chi-phi-thang.md)
 
-Kiểm kê trước dọn ghi nhận stack ở trạng thái UPDATE_COMPLETE, với 15 tài nguyên có đủ Project/Owner tại us-east-1. DynamoDB đang dùng PAY_PER_REQUEST. Các lịch và tài nguyên phục vụ demo được giữ để bảo toàn khả năng trình diễn. [Bàn giao và dọn tài nguyên](ban-giao.md)
+Số tài nguyên có đủ hai tag Project và Owner tại us-east-1 tăng từ 15 ngày 22/12 lên 19 ngày 27/12. Khi kết thúc phiên Lab, hai vùng đã kiểm kê đều có 0 EC2 chạy. Hai stack và ổ gp3 8 GiB được giữ lại để phục vụ buổi bảo vệ. [Bàn giao và dọn tài nguyên](ban-giao.md)
 
 ## AI hỗ trợ và phần sinh viên xác nhận
 

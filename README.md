@@ -7,7 +7,7 @@
 
 Dashboard hiển thị EC2, RDS, SageMaker, EKS và chi phí tài khoản. Tại `us-east-1`, người dùng có thể xem tên, ID, loại EC2 đang chạy và nhận email khi số máy chạm ngưỡng hoặc chi phí lũy kế tháng đạt 10 USD.
 
-[Chạy và kiểm tra dự án](tuan_4/van-hanh.md) · [Video và minh chứng](tuan_4/README.md) · [Sơ đồ kiến trúc](tuan_4/bao-cao-tong-ket.md#kiến-trúc)
+[Chạy và kiểm tra dự án](tuan_4/van-hanh.md) · [Minh chứng demo](tuan_4/README.md#video-demo) · [Sơ đồ kiến trúc](tuan_4/bao-cao-tong-ket.md#kiến-trúc)
 
 | Tài liệu | Nội dung |
 | --- | --- |
@@ -40,3 +40,11 @@ Dashboard hiển thị EC2, RDS, SageMaker, EKS và chi phí tài khoản. Tại
 - Đã ghi số lượt gọi, lỗi và thời lượng ba Lambda trong CloudWatch. 12/12 kiểm thử cục bộ đạt.
 
 [Báo cáo Tuần 3](tuan_3/bao-cao-nop.md) · [Ảnh và dữ liệu AWS](tuan_3/evidence/README.md) · [Worklog Tuần 3](tuan_3/worklog.md)
+
+## Kết quả Tuần 4
+
+- Dashboard hiển thị tên, ID và loại máy EC2 đang chạy. Ngày 27/12, API và DynamoDB cùng ghi nhận số máy giảm từ 1 về 0 sau khi dừng máy demo.
+- Gmail nhận cảnh báo khi EC2 thật chạm ngưỡng 1 máy. Với ngưỡng chi phí 10 USD, hai lần gọi gửi thử cùng khóa tạo một thư. Chi phí thực tế vẫn dưới ngưỡng.
+- Cả 20 ca kiểm thử cục bộ đều đạt. Hai vùng đã kiểm kê đều có 0 EC2 đang chạy khi kết thúc phiên Lab.
+
+[Báo cáo Tuần 4](tuan_4/bao-cao-tong-ket.md) · [Kết quả AWS ngày 27/12](tuan_4/evidence/aws-27-12.json) · [Chi phí và bàn giao](tuan_4/ban-giao.md)

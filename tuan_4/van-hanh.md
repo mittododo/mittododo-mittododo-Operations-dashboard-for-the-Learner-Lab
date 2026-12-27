@@ -9,22 +9,40 @@
 
 ## Các bước tái triển khai
 
-1. Start Lab, vào CloudShell tại us-east-1. Dùng LabRole và bucket riêng theo [nền tảng Tuần 1](../tuan_1/huong-dan-kiem-tra-nen-tang.md). Bucket cần tag Project bằng learner-lab-ops-dashboard, tag Owner và cả bốn cờ Block Public Access. Tải thư mục tuan_2 lên CloudShell, giữ tệp .sh ở định dạng LF.
-2. Trong thư mục tuan_2, giữ nguyên .demo-token của stack hiện hữu. Phiên kiểm tra dùng thư mục ~/lab655-v10 với liên kết đến ~/learner-lab-week2/.demo-token. Nếu triển khai mới, deploy.sh tự tạo token. Không gửi tệp này lên Git hoặc đính kèm trong ZIP.
-3. Giữ email đã đăng ký khi cập nhật. Chỉ đặt ALERT_EMAIL khi tạo đăng ký hoặc chủ động thay địa chỉ.
+Trong AWS Academy, chọn **Start Lab** và mở CloudShell tại `us-east-1`. Dùng LabRole và bucket riêng tư theo [hướng dẫn Tuần 1](../tuan_1/huong-dan-kiem-tra-nen-tang.md). Bucket cần tag `Project=learner-lab-ops-dashboard`, tag `Owner` và cả bốn cờ Block Public Access.
+
+Chạy các lệnh trong thư mục `tuan_2` với tệp shell ở định dạng LF. Khi cập nhật stack hiện hữu, dùng lại tệp `.demo-token` của lần triển khai trước. Khi triển khai mới, `deploy.sh` tự tạo token. Giữ token ngoài Git và gói ZIP.
+
+**Cấu hình chung**
 
 ```bash
 export AWS_DEFAULT_REGION=us-east-1
 export DASHBOARD_BUCKET=learner-lab-ops-dashboard-w1-2b7e1a
 export EC2_THRESHOLD=1 COST_THRESHOLD_USD=10
-# Khi chưa có stack email, bỏ dấu # ở hai lệnh sau và nhập email của mình
-# read -r -p "Email " ALERT_EMAIL
-# export ALERT_EMAIL
-bash deploy.sh
+```
+
+**Đăng ký email**
+
+Chỉ chạy hai lệnh sau khi tạo stack email lần đầu hoặc thay đổi địa chỉ nhận cảnh báo. Khi cập nhật với địa chỉ hiện có, giữ biến `ALERT_EMAIL` ở trạng thái chưa đặt.
+
+```bash
+read -r -p "Email nhận cảnh báo " ALERT_EMAIL
+export ALERT_EMAIL
+```
+
+**Triển khai và kiểm tra**
+
+Chạy `bash deploy.sh`. Với địa chỉ mới, xác nhận đăng ký qua thư SNS trước khi kiểm tra. Script yêu cầu đúng một đăng ký email đã xác nhận.
+
+```bash
 python3 check_lab.py --inventory --cost
 ```
 
-Nếu tạo mới, xác nhận thư SNS trước khi chạy kiểm tra. Script kiểm tra yêu cầu một thuê bao email đã xác nhận. Lệnh --cost dùng hạn mức truy vấn thật. Chạy lại `python3 check_lab.py` để chỉ đọc kết quả. Để mở dashboard, tạo URL 15 phút trong phiên riêng bằng lệnh sau, rồi nhập token vào ô mật khẩu khi đã tắt quay màn hình.
+Tùy chọn `--cost` sử dụng hạn mức truy vấn Cost Explorer. Để chỉ đọc kết quả đã lưu, chạy `python3 check_lab.py`.
+
+**Truy cập dashboard**
+
+Tạo URL có hiệu lực 15 phút bằng lệnh dưới đây. Mở URL và nhập token vào ô mật khẩu. Giữ kín cả URL đã ký và token truy cập.
 
 ```bash
 aws s3 presign "s3://$DASHBOARD_BUCKET/dashboard/index.html" --region us-east-1 --expires-in 900

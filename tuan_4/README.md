@@ -12,8 +12,6 @@ Hai stack cập nhật thành công. Lambda, DynamoDB và API đồng nhất tr�
 
 ## Video demo
 
-
-
 | 04:04 · Trước khi bật | 05:53 · Chạm ngưỡng | 08:25 · Sau lệnh dừng |
 | --- | --- | --- |
 | ![EC2 đang chạy bằng 0](evidence/ec2-truoc.png) | ![EC2 đang chạy bằng 1](evidence/ec2-cham-nguong.png) | ![EC2 đang chạy trở về 0](evidence/ec2-sau.png) |
@@ -25,8 +23,8 @@ Tại **06:25**, [thư đã nhận](evidence/email-ec2.png) ghi nhận lượt k
 | Đầu việc theo nhận xét Tuần 3 | Kết quả Tuần 4 |
 | --- | --- |
 | 1. Đối chiếu T08 | Đã rà 178/178 mốc Inventory và 2/2 mốc Cost. CloudWatch ghi 89 sự kiện Inventory và 1 sự kiện Cost bị loại bỏ trong các phút có Errors và thiếu Invocations. Nguyên nhân còn mở. |
-| 2. Kiểm thử hệ thống | 12/12 ca cục bộ đạt. AWS đạt refresh, HTTP 400/401, S3, SNS và khớp 8/8 snapshot của hai lượt EventBridge cách nhau 900 giây. |
-| 3. Chi phí | Ước tính khoảng 0,40 USD/tháng ở tải demo. Mốc giao diện Lab hiển thị 0 USD đã dùng trên hạn mức 50 USD. |
+| 2. Kiểm thử hệ thống | Ngày 22/12 đạt 12/12 ca cục bộ. Ngày 27/12 đạt 20/20 ca sau khi mở rộng bộ kiểm thử. Trên AWS, 8/8 snapshot khớp với hai lượt EventBridge cách nhau 900 giây. |
+| 3. Chi phí | Mô hình gốc ước tính 0,40 USD/tháng ở tải demo, chưa tính ổ gp3. AWS Academy hiển thị mức sử dụng 0 USD ngày 22/12 và 0,10 USD ngày 27/12 trên hạn mức 50 USD. |
 | 4. Báo cáo và demo | Đã hoàn thành video, sơ đồ, báo cáo và minh chứng email. Worklog đã ghi 8 giờ 15 phút. |
 | 5. Kiểm kê và dọn | Đã đối chiếu hai vùng ngày 27/12, dừng máy demo và kết thúc Lab. Giữ hai stack và ổ gp3 8 GiB để bảo vệ. [Bàn giao](ban-giao.md) |
 
@@ -38,7 +36,7 @@ Tại **06:25**, [thư đã nhận](evidence/email-ec2.png) ghi nhận lượt k
 
 ## Chạy lại kiểm thử
 
-Tại thư mục gốc, chạy `python tuan_3/test_local.py` và `node --test tuan_3/test_dashboard.mjs`. Trong CloudShell của phiên Lab và trên cùng stack, dùng bộ kiểm thử đã có:
+Từ thư mục gốc, chạy `python tuan_4/verify_project.py` để kiểm tra toàn bộ dự án ngoại tuyến. Để đối chiếu hai lượt EventBridge trên AWS, chạy lệnh sau trong CloudShell của phiên Lab.
 
 ```bash
 python3 tuan_3/verify_aws.py \
@@ -47,4 +45,4 @@ python3 tuan_3/verify_aws.py \
   --wait-minutes 35 --sns --output week4-acceptance.json
 ```
 
-Dùng tệp token đúng phiên triển khai. Tùy chọn `--sns` phát thử hai thông báo trong đường kiểm tra cô lập. Kiểm tra JSON trước khi đưa vào Git.
+Dùng tệp token đúng phiên triển khai. Tùy chọn `--sns` phát thử hai thông báo trong đường kiểm tra cô lập.

@@ -11,7 +11,7 @@
 | Cảnh báo SNS | Chuỗi ngưỡng mô phỏng tạo đúng 2 thông báo qua SNS. SQS nhận cả hai thông báo khớp ID lượt thử. | [Kết quả theo ID lượt thử](evidence/2026-12-15-aws-followup.json) |
 | 10 lượt làm mới | 10/10 trả `200` và khớp từng request ID với CloudWatch. Có 0 lượt gọi Cost Explorer trong cửa sổ đo 4,331 giây. | [Bảng đối chiếu 10 lượt](evidence/2026-12-15-aws-10-refresh.md) |
 | Ước tính chi phí | Hai kịch bản dùng 37.620 WRU/tháng. Đã so sánh DynamoDB on-demand và provisioned trên cùng tải, trước ưu đãi Learner Lab. | [Bảng giá và giả định](chi-phi-thang.md) |
-| Worklog | Đã ghi mốc thực nghiệm và thời lượng dự kiến theo đầu việc. Giờ cá nhân còn chưa xác định. | [Worklog Tuần 2](worklog.md) |
+| Worklog | Nhật ký triển khai ngày 15/12, kết quả đo và thời lượng kế hoạch theo nhóm công việc. | [Worklog Tuần 2](worklog.md) |
 
 [Kế hoạch Tuần 3](09-week3-plan.md)
 

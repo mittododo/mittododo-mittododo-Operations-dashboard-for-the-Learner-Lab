@@ -10,7 +10,7 @@
 
 Trong phiên Learner Lab khoảng 19:40 ngày 08/12/2026 (UTC+07), đã kiểm tra trust policy của `LabRole` và tạo bucket S3 riêng tư tại `us-east-1`, có đủ bốn tùy chọn Block Public Access và tag `Project`, `Owner`. [Biên bản kiểm tra](https://github.com/mittododo/mittododo-mittododo-Operations-dashboard-for-the-Learner-Lab/blob/main/tuan_1/kiem-tra-learner-lab.md) ghi phạm vi và kết quả của phiên này. Phiên kiểm tra lại cùng ngày đã đối chiếu trust policy, vùng bucket, cấu hình chặn truy cập công khai và tag. Ngày 09/12/2026 bổ sung ảnh S3 thể hiện ngày tạo bucket, giá trị tag Project và bốn tùy chọn chặn truy cập công khai. Xem [ảnh minh chứng](https://github.com/mittododo/mittododo-mittododo-Operations-dashboard-for-the-Learner-Lab/blob/ba6382c049f3e12593f36cd07e028ecc609f85ca/tuan_1/evidence/README.md). Lúc 00:01 ngày 11/12/2026 (UTC+07), AWS Console hiển thị một VPC mặc định ở `us-east-1` với trạng thái `Available`. Thiết kế bản đầu dự kiến dùng mạng do Lambda quản lý vì luồng thu thập gọi API quản lý AWS. CloudShell kiểm tra bổ sung từ **00:54:09 đến 00:54:14 (UTC+07) ngày 11/12/2026**, xác nhận VPC mặc định, chủ và vùng bucket, bốn cờ chặn truy cập cùng hai khóa tag. Quyền gọi từng API qua `LabRole` sẽ được xác minh khi triển khai. [Minh chứng CLI](https://github.com/mittododo/mittododo-mittododo-Operations-dashboard-for-the-Learner-Lab/blob/main/tuan_1/evidence/2026-12-11-vpc-s3-cli.md).
 
-**Tổng thời lượng đã xác nhận** — 8 giờ 06 phút. Nhật ký ghi thêm các mốc ngày 10 và 11/12 đang chờ xác nhận thời lượng.
+**Tổng thời lượng đã xác nhận** — 8 giờ 06 phút cho ngày 08–09/12. Nhật ký ghi riêng các công việc ngày 10–11/12.
 
 **Hỗ trợ AI** — AI hỗ trợ lập kế hoạch và rà soát lỗi.
 
@@ -37,5 +37,3 @@ Bản demo chốt phân phối một tệp HTML từ bucket S3 riêng tư qua UR
 ## Kế hoạch tuần 2
 
 Xác minh quyền của từng nguồn, chạy thu thập và lưu snapshot, làm REST API đọc dữ liệu có request validator, xác thực bearer token và dựng giao diện tối thiểu. Sau đó kiểm thử làm mới liên tục, cảnh báo SNS và lập bảng ước tính chi phí tháng, gồm so sánh hai chế độ dung lượng DynamoDB.
-
-
