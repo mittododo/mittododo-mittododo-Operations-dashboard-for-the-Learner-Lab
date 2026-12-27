@@ -12,7 +12,7 @@ Hai stack cập nhật thành công. Lambda, DynamoDB và API đồng nhất tr�
 
 ## Video demo
 
-Bản nộp đề xuất `AWS-655-final.mp4` dài 8 phút 47 giây, lưu riêng ngoài Git. Bản này giữ âm thanh và phụ đề của `AWS-150pct.mp4`, bổ sung đối chiếu DynamoDB ở 05:31 và kết quả kiểm tra ngày 27/12 ở 08:33. Các mốc dưới đây tính từ đầu video.
+
 
 | 04:04 · Trước khi bật | 05:53 · Chạm ngưỡng | 08:25 · Sau lệnh dừng |
 | --- | --- | --- |
