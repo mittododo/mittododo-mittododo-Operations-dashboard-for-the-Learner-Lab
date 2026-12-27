@@ -37,8 +37,8 @@ res["VerificationSubscription"] = resource("AWS::SNS::Subscription", Protocol="s
 res["VerificationSubscription"]["DependsOn"] = "QueuePolicy"
 
 for name, handler, env in (
-    ("Inventory", "collector.inventory", {"TOPIC_ARN": ref("Alerts")}),
-    ("Cost", "collector.cost", {}),
+    ("Inventory", "collector.inventory", {"TOPIC_ARN": ref("Alerts"), "RESOURCE_THRESHOLD": ref("Ec2Threshold")}),
+    ("Cost", "collector.cost", {"COST_THRESHOLD_USD": ref("CostThresholdUsd")}),
     ("Reader", "reader.handler", {"TOKEN_HASH": ref("TokenHash"), "UI_ORIGIN": ref("UiOrigin")}),
 ):
     res[name] = resource("AWS::Lambda::Function", Runtime="python3.12", Handler=handler,
@@ -79,7 +79,7 @@ body = {"swagger": "2.0", "info": {"title": "Learner Lab Week 2"},
                         "responses": {"default": {"statusCode": "204", "responseParameters": cors_method_map}}}}
         }}}
 res["Gateway"] = resource("AWS::ApiGateway::RestApi", Body=body, EndpointConfiguration={"Types": ["REGIONAL"]}, Tags=tags)
-deployment = "ApiDeployment" + sys.argv[1][:12]
+deployment = "ApiDeployment" + (sys.argv[1][:12] if __name__ == "__main__" else "Preview")
 res[deployment] = resource("AWS::ApiGateway::Deployment", RestApiId=ref("Gateway"))
 res["Stage"] = resource("AWS::ApiGateway::Stage", RestApiId=ref("Gateway"), DeploymentId=ref(deployment),
                         StageName="week2", Tags=tags, MethodSettings=[{"ResourcePath": "/*", "HttpMethod": "*",
@@ -90,6 +90,9 @@ res["AllowGateway"] = resource("AWS::Lambda::Permission", Action="lambda:InvokeF
     SourceArn=sub("arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${Gateway}/week2/GET/summary"))
 
 parameters = {k: {"Type": "String"} for k in ("ArtifactBucket", "CodeKey", "Owner", "UiOrigin")}
+parameters["Ec2Threshold"] = {"Type": "String", "Default": "1", "AllowedPattern": "[1-9][0-9]*"}
+parameters["CostThresholdUsd"] = {"Type": "String", "Default": "10",
+    "AllowedPattern": r"(?:[1-9][0-9]*(?:\.[0-9]{1,2})?|0\.(?:[1-9][0-9]?|0[1-9]))"}
 parameters["TokenHash"] = {"Type": "String", "NoEcho": True, "AllowedPattern": "[a-f0-9]{64}"}
 parameters["InventoryRate"] = {"Type": "String", "Default": "rate(15 minutes)",
                                "AllowedValues": ["rate(1 minute)", "rate(15 minutes)"]}
@@ -98,4 +101,5 @@ for k in ("ScheduleState", "CostScheduleState"):
 
 outputs = {k: {"Value": ref(k)} for k in ("Snapshots", "Alerts", "VerificationQueue", "Inventory", "Cost", "Reader", "InventoryRule", "CostRule")}
 outputs["ApiUrl"] = {"Value": sub("https://${Gateway}.execute-api.${AWS::Region}.${AWS::URLSuffix}/week2/summary")}
-json.dump({"AWSTemplateFormatVersion": "2010-09-09", "Parameters": parameters, "Resources": res, "Outputs": outputs}, sys.stdout)
+if __name__ == "__main__":
+    json.dump({"AWSTemplateFormatVersion": "2010-09-09", "Parameters": parameters, "Resources": res, "Outputs": outputs}, sys.stdout)

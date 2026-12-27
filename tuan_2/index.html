@@ -12,6 +12,14 @@ input,button{padding:10px;border:1px solid #526b83;border-radius:7px;font:inheri
 button:disabled{opacity:.6}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 article{padding:15px;background:white;border:1px solid #c7d5df;border-radius:10px}article h3{margin:0 0 8px}article p{margin:5px 0}
 table{border-collapse:collapse;width:100%;background:white}th,td{padding:8px;text-align:left;border-bottom:1px solid #d7e2ed}
+.detail{margin:16px 0;overflow:auto;padding:16px;background:white;border:1px solid #B9A5DF;border-radius:10px}
+.detail h3{margin:0 0 8px;color:#644098}
+.detail th{background:#E9E4F5;color:#302840}
+.detail td{overflow-wrap:anywhere;min-width:120px}
+.detail td:nth-child(2){font-family:monospace;white-space:nowrap}
+.budget{padding:12px 16px;border-left:4px solid #7954B3;background:#E9E4F5;color:#302840}
+.reached{background:#fff0ee;border-color:#b63a45;color:#81232b}
+progress{accent-color:#7954B3}
 </style>
 <main>
 <h1>Vận hành AWS Learner Lab</h1>
@@ -21,6 +29,7 @@ table{border-collapse:collapse;width:100%;background:white}th,td{padding:8px;tex
 <button type="submit">Làm mới</button></form>
 <p id="status" role="status"></p>
 <h2>Tài nguyên theo nguồn</h2><section class="grid" id="inventory"></section>
+<section id="machines" aria-live="polite"></section>
 <h2>Chi phí ước tính theo ngày</h2><div id="cost"></div>
 </main>
 <script>
@@ -30,7 +39,31 @@ const make = (tag,text) => { const el=document.createElement(tag); el.textConten
 const today=new Date(), yesterday=new Date(today); yesterday.setUTCDate(today.getUTCDate()-1);
 by('start').value=yesterday.toISOString().slice(0,10); by('end').value=today.toISOString().slice(0,10);
 const state={OK:'Đã cập nhật',EMPTY:'Không có tài nguyên',STALE:'Dữ liệu cũ',NO_DATA:'Chưa có snapshot',ERROR:'Lỗi nguồn',PARTIAL:'Dữ liệu chưa đầy đủ'};
+function showMachines(item, region) {
+  const section = by('machines');
+  section.replaceChildren();
+  if (!item?.data || Number(item.data.running) === 0) return;
+  if (!item.instances?.length) {
+    section.append(make('p','Snapshot này chỉ có số lượng EC2. Chờ lượt kiểm kê mới để xem chi tiết.'));
+    return;
+  }
+  const panel = make('div','');
+  panel.className = 'detail';
+  panel.append(make('h3','EC2 đang chạy tại thời điểm kiểm kê · '+region));
+  panel.append(make('p',state[item.status]+' · '+item.observedAt+' · Hiển thị '+item.instances.length+'/'+item.data.running+' máy'));
+  const table = make('table','');
+  const header = table.createTHead().insertRow();
+  for (const title of ['Tên máy','Instance ID','Loại máy','Trạng thái']) header.append(make('th',title));
+  const body = table.createTBody();
+  for (const vm of item.instances) {
+    const row = body.insertRow();
+    for (const field of [vm.name || 'Chưa đặt tên', vm.id, vm.type, 'Running']) row.append(make('td',field));
+  }
+  panel.append(table);
+  section.append(panel);
+}
 function show(data) {
+  showMachines(data.inventory.EC2, data.region);
   by('inventory').replaceChildren();
   for (const [name,item] of Object.entries(data.inventory)) {
     const card=make('article',''); card.append(make('h3',name),make('p',state[item.status] || item.status));
@@ -47,6 +80,13 @@ function show(data) {
   by('cost').replaceChildren(make('p','Phạm vi chi phí · tài khoản Learner Lab'));
   for(const [month,item] of Object.entries(data.cost)){
     by('cost').append(make('h3',month),make('p',(state[item.status]||item.status)+(item.observedAt?' · '+item.observedAt:'')));
+    if(item.monthUsd != null){
+      const notice = make('p','Lũy kế từ đầu tháng đến lần cập nhật · '+
+        Number(item.monthUsd).toFixed(4)+' USD / '+item.thresholdUsd+' USD · '+
+        (item.reached?'Đã chạm ngưỡng':'Dưới ngưỡng'));
+      notice.className = item.reached ? 'budget reached' : 'budget';
+      by('cost').append(notice);
+    }
     if(!item.days.length) continue;
     const table=make('table',''); const head=table.createTHead().insertRow(); for(const h of ['Ngày UTC','Chi phí','Dữ liệu'])head.append(make('th',h));
     const body=table.createTBody(); for(const row of item.days){const tr=body.insertRow();for(const v of [row.day,row.amount+' '+row.unit,row.estimated?'Ước tính':'Ghi nhận'])tr.append(make('td',v));}
@@ -60,7 +100,9 @@ by('query').addEventListener('submit',async event=>{
     const response=await fetch(endpoint+'?'+qs,{headers:{Authorization:'Bearer '+by('token').value},cache:'no-store'});
     if(!response.ok) throw new Error('API phản hồi HTTP '+response.status);
     show(await response.json()); by('status').textContent='Đã tải dữ liệu.';
-  }catch(error){ by('status').textContent=error.message; }finally{button.disabled=false;}
+  }catch(error){
+    for (const id of ['inventory','machines','cost']) by(id).replaceChildren();
+    by('status').textContent=error.message;
+  }finally{button.disabled=false;}
 });
 </script>
-</main>

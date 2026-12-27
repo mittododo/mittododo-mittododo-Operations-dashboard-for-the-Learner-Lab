@@ -4,6 +4,8 @@
 
 ## Triển khai
 
+**Bổ sung 27/12.** Mã dựng stack hiện có trong [email_stack.py](../tuan_2/email_stack.py), mã gửi trong [email_relay.py](../tuan_2/email_relay.py). Stack giữ nguyên đăng ký email và thêm luồng chi phí. [Cách thử và phạm vi đã xác minh](van-hanh.md)
+
 Cảnh báo kích hoạt khi số EC2 đang chạy chuyển từ dưới ngưỡng sang đạt hoặc vượt ngưỡng. Bản demo cấu hình ngưỡng **1 EC2**. Nếu lần kiểm kê tiếp theo vẫn ở trên ngưỡng, hệ thống không tạo sự kiện cảnh báo mới.
 
 Stack **learner-lab-ops-ec2-email** theo dõi log **alert_publish** cho EC2 thật trong CloudWatch. Lambda chuyển tiếp đọc snapshot DynamoDB theo phiên bản ghi trong sự kiện, rồi phát thông báo tới SNS Standard để chuyển vào email đã xác nhận. SNS FIFO tiếp tục đưa cảnh báo tới hàng đợi SQS của luồng nghiệm thu ban đầu.

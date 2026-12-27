@@ -3,10 +3,15 @@
 **Sinh viên** — Trần Hữu Thành Đô  
 **Nhóm đề tài** — Monitoring & Operations
 
-Dashboard theo dõi tài nguyên đang hoạt động, chi phí ước tính trong tháng và cảnh báo ngưỡng EC2 trong AWS Academy Learner Lab. Bản Tuần 2 đã được triển khai và kiểm thử tại `us-east-1`.
+**Đề tài 655 · Operations dashboard for the Learner Lab**
+
+Dashboard hiển thị EC2, RDS, SageMaker, EKS và chi phí tài khoản. Tại `us-east-1`, người dùng có thể xem tên, ID, loại EC2 đang chạy và nhận email khi số máy chạm ngưỡng hoặc chi phí lũy kế tháng đạt 10 USD.
+
+[Chạy và kiểm tra dự án](tuan_4/van-hanh.md) · [Video và minh chứng](tuan_4/README.md) · [Sơ đồ kiến trúc](tuan_4/bao-cao-tong-ket.md#kiến-trúc)
 
 | Tài liệu | Nội dung |
 | --- | --- |
+| [Nghiệm thu Tuần 4](tuan_4/README.md) | Dashboard, email, minh chứng kiểm thử và bàn giao. |
 | [Hồ sơ tuần 1](tuan_1/README.md) | Kết quả đã ghi nhận, kiến trúc dự kiến và các mốc Git. |
 | [Hồ sơ Tuần 2](tuan_2/README.md) | Bảng nghiệm thu, hướng dẫn triển khai và kết quả kiểm thử AWS. |
 | [Hồ sơ Tuần 3](tuan_3/README.md) | Kiểm thử hồi quy, giám sát Lambda và đối chiếu hai lượt EventBridge. |

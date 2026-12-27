@@ -38,6 +38,8 @@ def source_view(pk, hours):
     alert = load(pk, "ALERT#COUNT") if pk.endswith("#EC2") else None
     view = {"status": "NO_DATA", "lastAttempt": attempt, "alert": alert}
     if latest:
+        if pk.endswith("#EC2") and "details" in latest:
+            view["instances"] = latest["details"]
         at = datetime.fromisoformat(latest["observedAt"].replace("Z", "+00:00"))
         newer_failure = attempt and attempt["versionKey"] > latest["versionKey"] and attempt["outcome"] in ("ERROR", "PARTIAL")
         view.update(data=latest["payload"], observedAt=latest["observedAt"],
@@ -97,7 +99,11 @@ def handler(event, context):
         while cursor < end:
             month = cursor.strftime("%Y-%m")
             result = source_view(f"COST#LAB_ACCOUNT#{month}", 48)
-            rows = result.pop("data", {}).get("days", [])
+            cache = result.pop("data", {})
+            rows = cache.get("days", [])
+            if "monthUsd" in cache:
+                result.update(monthUsd=cache["monthUsd"], thresholdUsd=cache["thresholdUsd"],
+                              reached=cache["monthUsd"] >= cache["thresholdUsd"])
             result["days"] = [x for x in rows if start.isoformat() <= x["day"] < end.isoformat()]
             periods[month] = result
             cursor = (cursor + timedelta(days=32)).replace(day=1)

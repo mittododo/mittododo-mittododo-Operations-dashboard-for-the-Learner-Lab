@@ -4,9 +4,15 @@
 
 **Trần Hữu Thành Đô · MSSV 24110012** · [Báo cáo tổng kết](bao-cao-tong-ket.md) · [Cảnh báo qua email](Tuan-4-Canh-bao-email-EC2.md) · [Bàn giao](ban-giao.md)
 
+## Nâng cấp và kiểm tra ngày 27/12
+
+[Cách triển khai và kiểm tra](van-hanh.md) · [Số liệu AWS sau cập nhật](evidence/aws-27-12.json) · [Kiểm tra ngoại tuyến](verify_project.py)
+
+Hai stack cập nhật thành công. Lambda, DynamoDB và API đồng nhất trước và sau khi dừng máy. Gmail trường nhận một thư thử 10 USD. Chi phí thật dưới ngưỡng. Kết quả này bổ sung cho đợt nghiệm thu 22/12 và video quay ngày 26/12.
+
 ## Video demo
 
-Bản có phụ đề tiếng Việt `AWS-150pct.mp4` dài 8 phút 47 giây. File video được lưu riêng. Các mốc dưới đây tính từ đầu video.
+Bản nộp đề xuất `AWS-655-final.mp4` dài 8 phút 47 giây, lưu riêng ngoài Git. Bản này giữ âm thanh và phụ đề của `AWS-150pct.mp4`, bổ sung đối chiếu DynamoDB ở 05:31 và kết quả kiểm tra ngày 27/12 ở 08:33. Các mốc dưới đây tính từ đầu video.
 
 | 04:04 · Trước khi bật | 05:53 · Chạm ngưỡng | 08:25 · Sau lệnh dừng |
 | --- | --- | --- |
@@ -22,7 +28,7 @@ Tại **06:25**, [thư đã nhận](evidence/email-ec2.png) ghi nhận lượt k
 | 2. Kiểm thử hệ thống | 12/12 ca cục bộ đạt. AWS đạt refresh, HTTP 400/401, S3, SNS và khớp 8/8 snapshot của hai lượt EventBridge cách nhau 900 giây. |
 | 3. Chi phí | Ước tính khoảng 0,40 USD/tháng ở tải demo. Mốc giao diện Lab hiển thị 0 USD đã dùng trên hạn mức 50 USD. |
 | 4. Báo cáo và demo | Đã hoàn thành video, sơ đồ, báo cáo và minh chứng email. Worklog đã ghi 8 giờ 15 phút. |
-| 5. Kiểm kê và dọn | Đã kiểm kê ban đầu tại hai vùng. Sau lệnh dừng EC2, dashboard ghi nhận 0 máy chạy. Cần xác minh các tài nguyên còn lại và ngân sách cuối phiên. |
+| 5. Kiểm kê và dọn | Đã đối chiếu hai vùng ngày 27/12, dừng máy demo và kết thúc Lab. Giữ hai stack và ổ gp3 8 GiB để bảo vệ. [Bàn giao](ban-giao.md) |
 
 - [Báo cáo tổng kết](bao-cao-tong-ket.md)
 - [Biên bản T08](bien-ban-t08.md) · [CSV đối chiếu từng mốc](evidence/Tuan_4_T08_ket_qua.csv) · [JSON CloudWatch](evidence/week4-t08-live.json) · [Metric bất đồng bộ](evidence/week4-t08-async.json)

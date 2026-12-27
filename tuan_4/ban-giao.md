@@ -32,6 +32,12 @@ Video đã được kiểm tra ngày 27/12. [Ba ảnh dashboard](README.md#video
 | 16:42:20.497 | 1 | Chạm ngưỡng sau khi bật máy |
 | 16:52:50.882 | 0 | Dưới ngưỡng sau lệnh dừng và kiểm kê lại |
 
-Mốc cuối xác nhận chỉ số EC2 đang chạy đã về 0. Cần kiểm kê lại các stack, lịch, ổ đĩa và tài nguyên theo tag ở hai vùng để chốt phạm vi giữ hoặc dọn. Mức ngân sách cuối phiên và thời điểm kết thúc Lab chưa được xác minh.
+## Chốt phiên 27/12/2026
 
-Lưu kết quả `describe-stack-resources` trước và sau dọn. Đối chiếu thêm bằng Tag Editor, CloudWatch Logs và S3 vì phạm vi hỗ trợ tag thay đổi theo dịch vụ. Khi đóng Lab, lưu mốc thời gian theo UTC+7. Trước khi kết thúc, lưu ảnh chi phí đang hiển thị và xác nhận lịch nào còn bật qua `aws events describe-rule`. Dùng [hướng dẫn triển khai Tuần 2](../tuan_2/README.md) nếu cần phục hồi cho buổi bảo vệ.
+Máy demo t3.micro chuyển sang Stopped. API và DynamoDB ghi nhận 0 máy lúc 11:40:44 UTC. Hai vùng us-east-1 và us-west-2 đều có 0 EC2 chạy, 0 ổ ở trạng thái available và 0 Elastic IP chưa liên kết. Ổ gp3 8 GiB vẫn gắn với máy demo và có thể tiếp tục phát sinh phí lưu trữ.
+
+Giữ hai stack, bucket riêng tư, lịch Inventory 15 phút và Cost 01:30 UTC để bảo vệ. Kiểm kê theo hai tag cho kết quả 19 tài nguyên tại us-east-1 và 0 tại us-west-2. Đây là số tài nguyên API tag trả về, không phải tổng tài nguyên trong tài khoản.
+
+AWS Academy hiển thị 0,10/50 USD trước khi End Lab. Đã xác nhận Lab terminated, đồng hồ 00:00. Khi Start Lab lại, máy từng dừng có thể tự khởi động. Kiểm tra EC2 trước buổi demo. [Số liệu đối chiếu](evidence/aws-27-12.json)
+
+Lần bàn giao tiếp theo có thể chạy [quy trình kiểm tra và dừng máy](van-hanh.md). Không xóa stack hoặc bucket khi còn cần tra cứu minh chứng.

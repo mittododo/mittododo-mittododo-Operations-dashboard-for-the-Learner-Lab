@@ -22,4 +22,10 @@ Mô hình 30 ngày tại us-east-1, lấy đơn giá và công thức từ [bả
 
 ## Quan sát chi phí thực tế
 
+Ngày 27/12, AWS Academy hiển thị **0,10/50 USD**. Lambda Cost đọc UnblendedCost lũy kế tháng UTC, tổng thô `-2.4E-9 USD`, xấp xỉ 0 USD. Hai màn hình dùng nguồn và thời điểm khác nhau. Không dùng tổng này để suy ra số dư Lab. Cảnh báo ở mốc **10 USD** chỉ gửi thông báo, không chặn chi tiêu. [Kết quả kiểm tra](evidence/aws-27-12.json)
+
+**Chi phí ngoài mô hình gốc.** Ổ gp3 8 GiB vẫn được cấp phát dù máy demo đã dừng. Với đơn giá minh họa [AWS EBS](https://aws.amazon.com/ebs/pricing/) 0,08 USD/GB-tháng, giữ trọn tháng thêm khoảng 0,64 USD. Cộng với 0,3935 USD của mô hình gốc là 1,0335 USD, chưa tính giờ chạy EC2, IPv4, thư SNS, Lambda relay và phần tăng kích thước snapshot. Cần kiểm tra giá theo vùng và ưu đãi của Lab trước khi dùng làm dự toán.
+
+Bộ lọc Cost sử dụng lần thu thập hiện có. Không có truy vấn Cost Explorer bổ sung trên đường gửi thư. Nếu tháng 30 ngày chạm ngưỡng từ ngày đầu và mỗi ngày có một kết quả đạt ngưỡng, relay có thể nhận 30 sự kiện chi phí, dự kiến một lần publish thành công và 29 lần phát hiện trùng. Tính thêm hai thao tác ghi cho lượt giữ khóa và lưu Message ID thành công, cùng thao tác đọc snapshot trên mỗi sự kiện và đọc khóa khi phát hiện trùng.
+
 Ngày 22/12/2026, giao diện Learner Lab hiển thị Used $0 of $50. Đây là giá trị toàn tài khoản theo giao diện có độ trễ. Chưa có hóa đơn tách riêng theo Project/Owner. Bộ đếm Cost trong lần đọc trả trống cho hai ngày UTC, vì vậy sử dụng một trang/ngày làm giả định dự toán. [JSON nghiệm thu](evidence/week4-acceptance.json)

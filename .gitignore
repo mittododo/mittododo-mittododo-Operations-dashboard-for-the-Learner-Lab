@@ -3,3 +3,7 @@
 .env
 .env.local
 .aws/
+.demo-token
+__pycache__/
+*.mp4
+*.pem

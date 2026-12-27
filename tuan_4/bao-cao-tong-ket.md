@@ -4,10 +4,12 @@
 
 Dashboard hiển thị trạng thái EC2, RDS, SageMaker, EKS và chi phí ước tính theo ngày. Hệ thống phát cảnh báo khi số EC2 đang chạy chuyển từ dưới ngưỡng sang đạt hoặc vượt ngưỡng. Ngưỡng demo là 1 máy. Mã và CloudFormation của stack chính nằm ở [Tuần 2](../tuan_2/README.md). Mã cục bộ tại commit `862ec0a` là mốc chạy hồi quy.
 
+**Cập nhật 27/12.** Ngoài cảnh báo số máy, Lambda Cost kiểm tra tổng chi phí tháng UTC với ngưỡng 10 USD. Dashboard bổ sung danh sách EC2 đang chạy. [Đối chiếu bản triển khai](van-hanh.md)
+
 ## Kiến trúc
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["EventBridge · 15 phút"] --> I["Lambda Inventory"]
     B["EventBridge · mỗi ngày"] --> C["Lambda Cost"]
     V["EC2 · RDS · SageMaker · EKS"] --> I
@@ -18,9 +20,9 @@ flowchart LR
     S["S3 riêng tư · URL ký trước"] --> U["Dashboard trình duyệt"]
     U --> G["API Gateway · kiểm tra tham số"] --> R["Lambda Reader · xác thực token"] --> D
     I -. log .-> W["CloudWatch Logs"]
-    W -->|alert_publish EC2 thật| L["Lambda chuyển tiếp"]
+    W -->|alert_publish hoặc cost_threshold| L["Lambda chuyển tiếp"]
     L -->|Đọc đúng phiên bản| D
-    L --> T["SNS Standard"] --> M["Email đã xác nhận"]
+    L -->|Kiểm tra khóa chống lặp| T["SNS Standard"] --> M["Email đã xác nhận"]
     C -. log .-> W
     R -. log .-> W
 ```
@@ -29,7 +31,7 @@ flowchart LR
 
 Ngày 26/12, dashboard ghi nhận 0 → 1 → 0 EC2 đang chạy tại các mốc 16:37:27, 16:42:20 và 16:52:50 UTC. Lượt giữa hiển thị cảnh báo. Khi dừng máy và kiểm kê lại, dashboard trở về dưới ngưỡng. [Ảnh theo mốc video](README.md#video-demo)
 
-Cảnh truy vấn DynamoDB ở phút 05:37 dùng phép so sánh bằng với tiền tố `SNAP#` và trả về 0 dòng. Minh chứng đối chiếu 8/8 snapshot bên dưới thuộc hai lượt chạy ngày 22/12. Để tìm bản ghi lịch sử, dùng PK `INV#us-east-1#EC2` và SK bắt đầu bằng `SNAP#`. Để xem bản mới nhất, dùng SK bằng `LATEST`.
+Trong bản quay gốc, so sánh bằng với tiền tố `SNAP#` trả về 0 dòng. Bản dựng cuối bổ sung hướng dẫn và kết quả đọc thật ngày 27/12. Với PK `INV#us-east-1#EC2`, dùng SK bắt đầu bằng `SNAP#` để xem lịch sử hoặc SK bằng `LATEST` để xem bản mới nhất. Minh chứng đối chiếu 8/8 snapshot bên dưới thuộc hai lượt ngày 22/12.
 
 ## Nghiệm thu
 
@@ -57,4 +59,4 @@ Kiểm kê trước dọn ghi nhận stack ở trạng thái UPDATE_COMPLETE, v�
 
 ## AI hỗ trợ và phần sinh viên xác nhận
 
-ChatGPT hỗ trợ đọc phản hồi, đối chiếu T08, tổng hợp minh chứng và soạn hồ sơ.  [Worklog](worklog.md)
+ChatGPT hỗ trợ đọc phản hồi, đối chiếu T08, tổng hợp minh chứng và soạn hồ sơ. Ngày 27/12, Codex hỗ trợ viết mã, cập nhật hai stack và kiểm tra dữ liệu, thư thử cùng video. Sinh viên chọn ngưỡng chi phí 10 USD. [Worklog](worklog.md)

@@ -40,14 +40,19 @@ def conditional_put(item, **kwargs):
         return False
 
 
-def save(pk, run, outcome, values=None, code=None):
+def save(pk, run, outcome, values=None, code=None, *, details=None):
     now = timestamp()
     key = {"PK": pk, "versionKey": run, "observedAt": now}
     if values is not None:
         snap = {**key, "SK": "SNAP#" + run, "payload": values, "outcome": outcome,
                 "expiresAt": int((datetime.now(UTC) + timedelta(days=30)).timestamp())}
+        if details is not None:
+            snap["details"] = details
         if not conditional_put(snap, ConditionExpression="attribute_not_exists(PK)"):
             snap = TABLE.get_item(Key={"PK": pk, "SK": snap["SK"]}, ConsistentRead=True)["Item"]
+            # A retried event must use the original snapshot for alerts as well.
+            values.clear()
+            values.update(snap["payload"])
         last = {k: v for k, v in snap.items() if k != "expiresAt"}
         last["SK"] = "LATEST"
         conditional_put(last, ConditionExpression="attribute_not_exists(versionKey) OR versionKey < :v",
@@ -67,12 +72,29 @@ def save(pk, run, outcome, values=None, code=None):
     return attempt
 
 
+def ec2_inventory(client):
+    instances = {}
+    seen = set()
+    for page in client.get_paginator("describe_instances").paginate():
+        for reservation in page["Reservations"]:
+            for vm in reservation["Instances"]:
+                if vm["State"]["Name"] != "running":
+                    continue
+                identifier = vm["InstanceId"]
+                seen.add(identifier)
+                # Bound item size even with long UTF-8 tags. Keep the exact total.
+                if len(instances) < 100:
+                    name = next((tag["Value"] for tag in vm.get("Tags", [])
+                                 if tag["Key"] == "Name"), "")
+                    instances[identifier] = {"id": identifier, "name": name,
+                                             "type": vm["InstanceType"]}
+    return {"running": len(seen)}, [instances[k] for k in sorted(instances)]
+
+
 def collect(service):
     client = boto3.client(service, region_name=REGION)
     if service == "ec2":
-        return {"running": sum(x["State"]["Name"] == "running"
-                               for p in client.get_paginator("describe_instances").paginate()
-                               for r in p["Reservations"] for x in r["Instances"])}
+        return ec2_inventory(client)
     if service == "rds":
         return {"available": sum(x["DBInstanceStatus"] == "available"
                                 for p in client.get_paginator("describe_db_instances").paginate()
@@ -101,7 +123,7 @@ def alert(pk, run, count, threshold):
             TopicArn=os.environ["TOPIC_ARN"], MessageGroupId=pk.replace("#", "-"),
             MessageDeduplicationId=ident,
             Message=json.dumps({"pk": pk, "versionKey": run, "count": count, "threshold": threshold}))
-        log("alert_publish", pk=pk, version=run, messageId=msg["MessageId"])
+        log("alert_publish", pk=pk, version=run, threshold=threshold, messageId=msg["MessageId"])
     conditional_put({**key, "versionKey": run, "aboveThreshold": above, "count": count, "threshold": threshold},
                     ConditionExpression="attribute_not_exists(versionKey) OR versionKey < :v",
                     ExpressionAttributeValues={":v": run})
@@ -118,11 +140,13 @@ def inventory(event, context):
     for service in SOURCES:
         pk = f"INV#{REGION}#{service.upper()}"
         try:
-            counts = collect(service)
+            result = collect(service)
+            counts, details = result if service == "ec2" else (result, None)
         except ClientError as exc:
             results[service] = save(pk, run, "ERROR", code=exc.response["Error"]["Code"])
         else:
-            results[service] = save(pk, run, "OK" if any(counts.values()) else "EMPTY", counts)
+            results[service] = save(pk, run, "OK" if any(counts.values()) else "EMPTY",
+                                    counts, details=details)
             results[service]["counts"] = counts
             if service == "ec2":
                 alert(pk, run, counts["running"], int(os.environ.get("RESOURCE_THRESHOLD", "1")))
@@ -143,6 +167,19 @@ def reserve_cost(day):
         if exc.response["Error"]["Code"] != CONDITIONAL:
             raise
         return False
+
+
+def cost_snapshot(pk, run, rows):
+    payload = {"days": rows}
+    threshold = Decimal(os.environ.get("COST_THRESHOLD_USD", "10"))
+    if rows and all(row["unit"] == "USD" for row in rows):
+        payload["monthUsd"] = sum(row["amount"] for row in rows)
+        payload["thresholdUsd"] = threshold
+    attempt = save(pk, run, "OK" if rows else "EMPTY", payload)
+    if "monthUsd" in payload and payload["monthUsd"] >= payload["thresholdUsd"]:
+        # The relay deduplicates repeated days above the limit by billing month.
+        log("cost_threshold", pk=pk, version=run)
+    return attempt
 
 
 def cost(event, context):
@@ -169,5 +206,7 @@ def cost(event, context):
             rows.append({"day": entry["TimePeriod"]["Start"], "amount": Decimal(total["Amount"]),
                          "unit": total["Unit"], "estimated": entry["Estimated"]})
         if not reply.get("NextPageToken"):
-            return save(pk, run, "OK" if rows else "EMPTY", {"days": rows})
+            result = cost_snapshot(pk, run, rows)
+            log("cost_complete", trigger=event.get("source", "manual"), result=result)
+            return result
         params["NextPageToken"] = reply["NextPageToken"]

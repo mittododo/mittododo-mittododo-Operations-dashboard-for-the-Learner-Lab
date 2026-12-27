@@ -27,7 +27,7 @@ class Element {
 }
 
 function setup(reply) {
-  const ids = Object.fromEntries(['query', 'start', 'end', 'status', 'token', 'inventory', 'cost']
+  const ids = Object.fromEntries(['query', 'start', 'end', 'status', 'token', 'inventory', 'machines', 'cost']
     .map(id => [id, new Element(id)]));
   const requests = [];
   const button = new Element('button');
@@ -71,6 +71,24 @@ test('dashboard renders fresh, stale, empty and missing snapshots distinctly', a
   assert.equal(state.ids.status.textContent, 'Đã tải dữ liệu.');
   assert.equal(state.button.disabled, false);
   assert.equal(state.requests[0].options.headers.Authorization, 'Bearer local-fixture');
+});
+
+test('running EC2, monthly total independent of date filter, stale and cleared views', async () => {
+  const vm = {id:'i-demo', name:'<lab>', type:'t3.micro'};
+  const ec2 = {status:'STALE', data:{running:1}, instances:[vm], observedAt:'2026-12-26'};
+  const month = {days:[], monthUsd:'10.2', thresholdUsd:'10', reached:true, status:'OK'};
+  const reply = {ok:true, json:async()=>({region:'us-east-1', inventory:{EC2:ec2}, cost:{'2026-12':month}})};
+  const page = setup(reply);
+  await page.refresh();
+  assert.match(page.ids.machines.text(), /Dữ liệu cũ.*<lab> i-demo t3.micro Running/);
+  assert.match(page.ids.cost.text(), /10.2000 USD \/ 10 USD · Đã chạm ngưỡng/);
+  ec2.data.running = 0;
+  await page.refresh();
+  assert.equal(page.ids.machines.text(), '');
+  reply.ok = false;
+  reply.status = 401;
+  await page.refresh();
+  assert.equal(page.ids.cost.text(), '');
 });
 
 for (const status of [401, 503]) {

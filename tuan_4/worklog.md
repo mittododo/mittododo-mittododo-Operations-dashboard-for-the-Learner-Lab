@@ -8,4 +8,8 @@
 | 22/12/2026 | Hoàn thiện báo cáo, sơ đồ và demo | [Báo cáo](bao-cao-tong-ket.md) | 2 giờ 30 phút |
 | 22/12/2026 | Kiểm kê và bàn giao | [Bàn giao](ban-giao.md) | 1 giờ 15 phút |
 
+## Bổ sung ngày 27/12
+
+Đã cập nhật mã và triển khai hai stack, đối chiếu EC2, Cost, API và DynamoDB, kiểm tra thư thử và trạng thái sau dừng máy. [Biên bản](van-hanh.md) · [Minh chứng](evidence/aws-27-12.json). Thời gian tự động hóa không cộng vào giờ sinh viên trực tiếp thực hiện.
+
 

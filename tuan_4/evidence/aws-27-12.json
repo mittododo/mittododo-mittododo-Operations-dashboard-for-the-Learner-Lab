@@ -1,0 +1,108 @@
+{
+  "source": "Manual transcription of CloudShell check_lab.py output, CloudWatch Logs, EC2, Gmail and AWS Academy UI. UTC unless specified.",
+  "date": "2026-12-27",
+  "region": "us-east-1",
+  "stacks": {
+    "learner-lab-ops-week2": "UPDATE_COMPLETE",
+    "learner-lab-ops-ec2-email": "UPDATE_COMPLETE"
+  },
+  "s3": {
+    "publicAccessBlocks": 4,
+    "dashboardBytes": 6709
+  },
+  "subscriptions": {
+    "confirmedEmail": 1,
+    "inventoryFilter": true,
+    "costFilter": true
+  },
+  "rules": {
+    "Inventory": [
+      "ENABLED",
+      "rate(15 minutes)"
+    ],
+    "Cost": [
+      "ENABLED",
+      "cron(30 1 * * ? *)"
+    ]
+  },
+  "manualInventory": [
+    {
+      "versionKey": "2026-12-27T11:39:13.059Z#b8f4c27f-999a-4927-aee2-8adebf89aa2d",
+      "observedAt": "2026-12-27T11:39:15.589Z",
+      "outcome": "OK",
+      "running": 1,
+      "details": 1,
+      "api": 200,
+      "latestTimeAndDetailsMatch": true
+    },
+    {
+      "versionKey": "2026-12-27T11:40:43.868Z#1e3ce351-5529-4a38-8757-8cc98548e8b6",
+      "observedAt": "2026-12-27T11:40:44.490Z",
+      "outcome": "EMPTY",
+      "running": 0,
+      "details": 0,
+      "api": 200,
+      "latestTimeAndDetailsMatch": true
+    }
+  ],
+  "manualCost": {
+    "versionKey": "2026-12-27T11:39:19.558Z#49a92582-8b94-4758-bd47-27ea7087a6af",
+    "observedAt": "2026-12-27T11:39:20.536Z",
+    "outcome": "OK",
+    "monthUsd": "-2.4E-9",
+    "thresholdUsd": 10,
+    "reached": false,
+    "latestTimeAndTotalMatch": true,
+    "scheduledSuccessVerified": false
+  },
+  "ec2EmailBeforeUpdate": {
+    "versionKey": "2026-12-27T09:51:10.000Z#a42c00bd-5d14-c602-1d2c-4354dd0272f6",
+    "messageId": "8092d7b0-dd5e-50a5-a30f-b41a3cba1f48"
+  },
+  "costEmailTest": {
+    "mode": "CloudShell publish_once, test message and isolated TEST partition, live DynamoDB and SNS, no real cost crossing",
+    "calls": 2,
+    "results": [
+      "b128963e-f093-5256-b029-f5940b010e1e",
+      null
+    ],
+    "gmailReceivedLocal": "18:41 UTC+7",
+    "subject": "[TEST] AWS Learner Lab - Thu canh bao 10 USD"
+  },
+  "afterStop": {
+    "us-east-1": {
+      "running": 0,
+      "availableVolumes": 0,
+      "unassociatedEIP": 0,
+      "projectOwnerTags": {
+        "sqs": 1,
+        "logs": 4,
+        "lambda": 4,
+        "sns": 2,
+        "cloudformation": 2,
+        "events": 2,
+        "apigateway": 2,
+        "dynamodb": 1,
+        "s3": 1
+      }
+    },
+    "us-west-2": {
+      "running": 0,
+      "availableVolumes": 0,
+      "unassociatedEIP": 0,
+      "projectOwnerTags": {}
+    },
+    "demo": {
+      "name": "demo-dashboard-ec2",
+      "type": "t3.micro",
+      "state": "stopped",
+      "attachedVolume": "gp3 8 GiB"
+    }
+  },
+  "academy": {
+    "usedUsd": 0.1,
+    "limitUsd": 50,
+    "endLab": "Lab terminated",
+    "timer": "00:00"
+  }
+}
