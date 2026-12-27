@@ -1,0 +1,39 @@
+{
+  "source": "Sanitized transcription of AWS CloudShell checks on 2026-12-27. Times in UTC.",
+  "region": "us-east-1",
+  "scope": "Existing stacks only. Applied both schedule parameters, no clean install.",
+  "templatesValidatedAndMatched": ["learner-lab-ops-week2", "learner-lab-ops-ec2-email"],
+  "lambdaSourcesMatched": ["Inventory", "Reader", "Cost", "RelayName"],
+  "schedules": {
+    "started": "15:42:23",
+    "disabledConfirmedBy": "15:42:55",
+    "enabledConfirmedBy": "15:43:27",
+    "statesForBothRules": ["ENABLED", "DISABLED", "ENABLED"],
+    "Inventory": "rate(15 minutes)",
+    "Cost": "cron(30 1 * * ? *)",
+    "targetsVerified": true,
+    "concurrentCheck": "At 15:42:24 the first check overlapped pause. Expected ENABLED assertion failed. Repeated after resume."
+  },
+  "relay": {
+    "kind": "ec2_email_published",
+    "version": "2026-12-27T15:42:25.623Z#808bbac3-a5c2-4ccc-bc32-21ab161b5f4d",
+    "hasMessageId": true,
+    "confirmedSubscriptions": 1,
+    "inboxCheckedThisRun": false
+  },
+  "s3": {"blockPublicAccessFlags": 4, "signed": 200, "unsigned": 403, "htmlMatches": true},
+  "api": {
+    "missingParams": 400,
+    "invalidToken": 401,
+    "http200Ms": [430, 460, 461, 459, 460, 461, 461, 458, 459, 461],
+    "costPagesBefore": 2,
+    "costPagesAfter": 2,
+    "finished": "15:43:47.847839"
+  },
+  "snapshots": [
+    {"observedAt":"2026-12-27T15:43:36.296Z", "running":1, "details":1, "apiMatches":true},
+    {"observedAt":"2026-12-27T15:44:39.980Z", "running":0, "details":0, "apiMatches":true}
+  ],
+  "cost": {"observedAt":"2026-12-27T12:28:45.742Z","usd":"-2.4E-9","limit":10,"apiMatches":true,"newCall":false},
+  "cleanup": {"running":{"us-east-1":0,"us-west-2":0},"academy":"Terminated","stacksRetained":2}
+}

@@ -1,0 +1,41 @@
+{
+  "source": "Transcribed from CloudShell output, dashboard and Gmail. UTC unless specified.",
+  "region": "us-east-1",
+  "probe": "lab655-proof-bb7044a0",
+  "schedule": {
+    "dailyCronBeforeAndAfter": "cron(30 1 * * ? *)",
+    "daily0830VietnamVerified": false,
+    "oneTimeCron": "cron(28 12 27 12 ? 2026)",
+    "trigger": "aws.events",
+    "logKind": "cost_complete",
+    "versionKey": "2026-12-27T12:28:00.000Z#3e93de27-6f42-9434-c25d-8937db904aa2",
+    "observedAt": "2026-12-27T12:28:45.742Z",
+    "apiStatus": 200,
+    "monthUsd": "-2.4E-9",
+    "thresholdUsd": 10,
+    "snapshotAndLatestVersionMatch": true,
+    "apiTimeAndAmountMatch": true
+  },
+  "integration": {
+    "input": "Synthetic monthly totals passed to cost_snapshot on isolated AWS resources",
+    "samples": [
+      {"usd": "9.99", "version": "2026-12-27T12:26:20.911Z#c56c2133-380b-4fa6-bf1b-29704d48e81b", "result": "no threshold event"},
+      {"usd": "10", "version": "2026-12-27T12:26:26.358Z#aa0281f1-49f8-4091-a7df-93bd974f3951", "result": "cost_email_published"},
+      {"usd": "11", "version": "2026-12-27T12:26:37.491Z#0008d5ea-4570-46bb-a9f9-8047b1503f00", "result": "cost_email_duplicate"}
+    ],
+    "thresholdEvents": 2,
+    "monthlyLockMessageId": "0fe05ef0-f629-5491-b84b-3d5bf01d838c",
+    "gmailLocalTime": "19:26 UTC+7",
+    "evidence": ["email-cost-10usd.jpg", "dashboard-ec2-cost.jpg"]
+  },
+  "cleanup": {
+    "temporaryTableDeleted": true,
+    "remainingProbeRules": 0,
+    "remainingProbeFunctions": 0,
+    "remainingProbeLogGroups": 0,
+    "afterStopObservedAt": "2026-12-27T12:31:42.907Z",
+    "running": {"us-east-1": 0, "us-west-2": 0},
+    "academyAfterEndLab": "Shutting down",
+    "academyLastObserved": "Terminated"
+  }
+}

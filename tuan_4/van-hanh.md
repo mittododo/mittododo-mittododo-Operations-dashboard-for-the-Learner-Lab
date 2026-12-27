@@ -66,9 +66,73 @@ Inventory phát SNS FIFO cho SQS và ghi alert_publish. Cost ghi cost_threshold.
 | 11:40:44.490 | Sau khi dừng máy demo, running 0 và 0 dòng, API 200 khớp LATEST. |
 | 11:41 | Gọi publish_once hai lần cùng khóa TEST riêng trên CloudShell, dùng DynamoDB và SNS thật. Một Message ID và một kết quả rỗng. Gmail trường hiển thị một thư [TEST] lúc 18:41 giờ Việt Nam. |
 
-Mốc 10 USD được kiểm thử bằng số liệu mô phỏng cục bộ. Thư thử xác nhận đoạn gửi và chống lặp trên AWS. Không ghi chi phí giả vào bảng dữ liệu thật. Chưa quan sát luồng tự động trọn vẹn khi chi phí thật chạm ngưỡng. Lịch Cost bật với cron(30 1 * * ? *). Lần gọi thủ công không chứng minh ca chạy tự động lúc 08:30 giờ Việt Nam. [T08](bien-ban-t08.md) còn mở.
+Ở lượt 18:41 giờ Việt Nam, thư [TEST] xác nhận khâu gửi và chống lặp trên AWS. Lượt 19:26 bên dưới kiểm tra thêm điều kiện 10 USD bằng dữ liệu mô phỏng trên AWS, tách riêng khỏi bảng thật. Chi phí thực tế của tài khoản vẫn dưới ngưỡng. [T08](bien-ban-t08.md) xác nhận SCP chặn giải mã. Thời điểm kết thúc phiên lịch sử chưa xác định.
 
 Để kiểm tra lịch khi Lab đang hoạt động, xem log Cost sau 08:30, lọc cost_complete có trigger aws.events. So versionKey trong log với SNAP# cùng phiên bản ở PK COST#LAB_ACCOUNT#YYYY-MM. Kiểm tra Invocations, Errors và AsyncEventsDropped trong cùng phút. Nếu không có log thành công, ghi thiếu bằng chứng và xem quyền LabRole, trạng thái phiên, lịch và target trước khi kết luận.
+
+## Quản lý lịch theo phiên Lab
+
+Áp dụng khi chỉ cần thu thập trong giờ thực hành. [T08](bien-ban-t08.md) ghi nhận SCP chặn giải mã. Tạm dừng lịch giúp hạn chế lượt gọi ngoài phiên. Công cụ không thay đổi SCP, không bắt sự kiện End Lab và không xử lý được trường hợp Lab hết giờ trước khi chạy lệnh.
+
+Trong CloudShell, từ thư mục gốc dự án, kiểm tra hai lịch của stack `learner-lab-ops-week2` tại `us-east-1`.
+
+```bash
+python3 tuan_4/lab_schedules.py status
+```
+
+**Trước End Lab**, dành đủ thời gian để CloudFormation cập nhật. Xem trước bằng lệnh đầu, chỉ chạy lệnh thứ hai nếu muốn tạm ngừng cả hai lịch.
+
+```bash
+python3 tuan_4/lab_schedules.py pause
+python3 tuan_4/lab_schedules.py pause --apply
+```
+
+Đợi `Verified DISABLED` hoặc `Already DISABLED`. Kiểm tra các lượt Lambda đang xử lý, dừng EC2 demo rồi chọn End Lab. Việc tắt lịch không hủy sự kiện đã gửi.
+
+**Sau Start Lab**, chờ Ready, mở lại CloudShell tại thư mục gốc và chạy lần lượt.
+
+```bash
+python3 tuan_4/lab_schedules.py resume
+python3 tuan_4/lab_schedules.py resume --apply
+python3 tuan_4/lab_schedules.py status
+```
+
+Kiểm tra cả hai lịch `ENABLED` và giờ snapshot sau lượt chạy kế tiếp. Khoảng tạm dừng thiếu snapshot và cảnh báo mới. Nếu lỡ mốc 08:30, bật lại lịch không tự thu bù. Với yêu cầu giám sát liên tục, giữ lịch bật và chuyển mã sự kiện T08 cho quản trị viên AWS Academy.
+
+Lệnh áp dụng dùng lại mẫu CloudFormation hiện có và giữ các tham số ngoài `ScheduleState`, `CostScheduleState`. Nếu hai lịch khác trạng thái, target sai hoặc cập nhật lỗi, xem CloudFormation → Events và EventBridge → Targets trước khi thử lại. Chạy lại `tuan_2/deploy.sh` sẽ bật cả hai lịch.
+
+**Phạm vi kiểm thử.** [Năm ca ngoại tuyến](test_lab_schedules.py) kiểm tra chế độ chỉ đọc, tạm dừng và bật lại, trạng thái không đồng nhất, sai target và cập nhật chưa có hiệu lực. Ngày 27/12 đã chạy `pause --apply` và `resume --apply` trên stack thật. Xác nhận cả hai lịch DISABLED lúc 22:42:55 và ENABLED lúc 22:43:27 giờ Việt Nam. Mỗi lần kiểm tra đối chiếu cả target lẫn biểu thức lịch. [Minh chứng](evidence/final-aws-27-12.json)
+
+## Đối chiếu lịch Cost lúc 08:30
+
+| Giờ Việt Nam ngày 20/12 | Chỉ số CloudWatch | Kết quả |
+| --- | --- | --- |
+| 08:30 | EventBridge TriggeredRules = 1, Invocations = 1 | Lịch chính kích hoạt đúng giờ. |
+| 08:30 | Lambda Cost AsyncEventsReceived = 1 | Lambda nhận một sự kiện bất đồng bộ. |
+| 08:30, 08:31, 08:33 | Lambda Cost Errors = 1 mỗi phút | Có lỗi trong cả ba phút. |
+| 08:33 | Lambda Cost AsyncEventsDropped = 1 | Một sự kiện bị loại. |
+
+[Chỉ số theo rule và Lambda](evidence/week4-t08-live.json) · [Chỉ số bất đồng bộ](evidence/week4-t08-async.json) · [Phân tích T08](bien-ban-t08.md)
+
+Các chỉ số theo phút xác nhận thời điểm kích hoạt. Thiếu mã liên kết để quy từng lỗi cho cùng một sự kiện và thiếu snapshot thành công của lượt 08:30. Lệnh `python tuan_4/verify_project.py` đối chiếu lại các mốc trên với cấu hình CloudFormation. Kết quả PASS của phép đối chiếu cho biết dữ liệu lịch sử nhất quán, kể cả các lỗi đã ghi nhận.
+
+## Kiểm thử tích hợp tối 27/12
+
+Ngày 27/12/2026, lịch EventBridge chạy một lần lúc 12:28 UTC gọi hàm Cost thật. CloudWatch ghi `cost_complete` với `trigger=aws.events`. Bản ghi SNAP# và LATEST khớp phiên bản. API trả 200 và khớp tổng chi phí tháng cùng thời điểm 12:28:45.742 UTC. Lịch chính vẫn là `cron(30 1 * * ? *)`. Kết quả này chỉ xác minh luồng tự động ở giờ thử.
+
+Trong ca tích hợp riêng, hai Lambda và một bảng DynamoDB tạm sử dụng mã thu thập và chuyển tiếp của dự án. Dữ liệu lũy kế mô phỏng đi vào hàm `cost_snapshot` thay cho kết quả Cost Explorer. CloudWatch Logs chuyển hai sự kiện đạt ngưỡng cho Lambda relay. Khóa tháng lưu Message ID ở mốc 10 USD. Lượt 11 USD ghi `cost_email_duplicate`. Gmail nhận đúng thư thử mang phiên bản của mốc 10 USD. [Dữ liệu và mã đối chiếu](evidence/cost-integration-27-12.json)
+
+Để chạy lại trong thư mục `tuan_2` trên CloudShell, dùng [verify_cost_live.py](../tuan_2/verify_cost_live.py) cùng các tệp nguồn và token hiện hữu. Cần đặt ALERT_EMAIL đúng địa chỉ duy nhất đã xác nhận trên topic. Lệnh dưới đây tạo lịch tạm, sử dụng hạn mức Cost Explorer thật và gửi một thư thử.
+
+```bash
+read -r -p "Email đã xác nhận " ALERT_EMAIL
+export ALERT_EMAIL
+python3 -u verify_cost_live.py --schedule --integration
+```
+
+Tùy chọn `--schedule` kiểm tra lịch một lần. Tùy chọn `--integration` kiểm tra đường gửi thư cô lập. Giữ phiên đến khi có `TEST_CLEAN` và `RULE_CLEAN` nếu chạy cả hai. Nếu phiên bị ngắt, kiểm kê tài nguyên theo tên `lab655-proof-…` của lượt thử. Sau ca tối 27/12, AWS trả về 0 rule, 0 Lambda và 0 log group theo tiền tố thử, bảng tạm đã được xóa. Sau khi dừng máy demo, API và DynamoDB cùng ghi nhận 0 máy lúc 12:31:42.907 UTC.
+
+Sau End Lab, AWS Academy chuyển từ `Shutting down` sang `Terminated`. Trạng thái này xác nhận phiên Lab đã kết thúc. Hai stack vẫn được giữ cho buổi bảo vệ.
 
 ## Thử lại thư trong CloudShell
 
@@ -76,9 +140,31 @@ Trong tuan_2 của bản mã đầy đủ, chạy `python3 test_email_aws.py` đ
 
 ## Kiểm tra cục bộ và dọn máy
 
-Từ gốc repo, chạy `python tuan_4/verify_project.py` với Python 3.11 trở lên, Node.js 22 trở lên và Git. Lệnh gọi smoke Tuần 2, 9 kiểm thử hồi quy, 4 kiểm thử giao diện, 7 kiểm thử thông báo, sinh hai mẫu CloudFormation và rà mẫu bí mật trong văn bản. Quét mẫu không đọc nội dung hình ảnh, video hay kho nén. CI dùng cùng lệnh, không cần AWS credentials.
+Từ gốc repo, chạy `python tuan_4/verify_project.py` với Python 3.11 trở lên, Node.js 22 trở lên và Git. Lệnh chạy kiểm tra nhanh Tuần 2, 9 kiểm thử hồi quy, 4 kiểm thử giao diện, 7 kiểm thử thông báo và 5 kiểm thử quản lý lịch. Lệnh cũng sinh hai mẫu CloudFormation, đối chiếu biên bản ngày 27/12 với cấu hình, kiểm tra sự hiện diện và định dạng hai ảnh JPEG, rồi rà mẫu bí mật trong văn bản. Quét mẫu không đọc nội dung hình ảnh, video hay kho nén. CI dùng cùng lệnh, không cần AWS credentials.
 
 Trong CloudShell ở thư mục tuan_2, chạy `python3 cleanup_demo.py` để chỉ kiểm kê. Muốn dừng máy, dùng `python3 cleanup_demo.py --stop ID_MAY_DEMO` với ID vừa kiểm tra. Script yêu cầu đúng một máy demo-dashboard-ec2 ở us-east-1 và không xóa ổ đĩa. Sau dừng, chạy `python3 check_lab.py --inventory`, xác nhận running 0, sau đó End Lab. Không dùng Reset Lab.
+
+## Checklist cho một phiên thực hành
+
+| Mốc | Thao tác | Điều kiện hoàn tất |
+| --- | --- | --- |
+| Trước khi thao tác | Start Lab, đợi Ready, mở CloudShell tại us-east-1. Kiểm tra EC2 vì máy có thể tự bật lại. | Đúng tài khoản Lab, đúng máy demo, còn đủ thời gian phiên. |
+| Sau khi mở | Chạy `python3 tuan_4/lab_schedules.py status` từ gốc dự án. Khôi phục nếu đã tạm dừng. | Hai rule ENABLED, đúng chu kỳ và đích. |
+| Trong phiên | Chạy `python3 tuan_2/check_lab.py --inventory`. Mở dashboard qua URL ký và làm mới. | So thời gian UTC, số máy và bảng chi tiết với API. Kiểm tra nhãn dữ liệu cũ. |
+| Trước khi kết thúc | Dừng đúng máy demo, đợi stopped, kiểm kê lại khi lịch còn bật. Nếu vận hành theo phiên, tạm dừng lịch sau khi đối chiếu. | EC2 về 0, đã lưu kết quả, đã ghi rõ trạng thái hai lịch. |
+| Sau khi kết thúc | End Lab, kiểm tra trạng thái trên Academy. | Terminated. Giữ tài nguyên theo [biên bản bàn giao](ban-giao.md). |
+
+## Xử lý sự cố
+
+| Dấu hiệu | Kiểm tra | Cách xử lý |
+| --- | --- | --- |
+| Dashboard trả 403 khi mở | URL S3 có chữ ký còn hiệu lực không | Tạo URL mới trong phiên đang mở. Giữ Block Public Access. |
+| API trả 400 hoặc 401 | Tham số vùng, thứ tự ngày, token đang dùng | Sửa tham số hoặc dùng lại token đúng của stack. Không ghi token vào log. |
+| Dashboard vẫn hiện số cũ | So observedAt UTC và LATEST, kiểm tra trạng thái rule | Đợi chu kỳ kế tiếp hoặc kiểm kê chủ động. Nút Làm mới chỉ đọc bản đã lưu. |
+| Thiếu log Lambda, có Errors | Tra CloudTrail Decrypt và LabRole theo [T08](bien-ban-t08.md) | Kiểm tra phiên Ready. Nếu vẫn có SCP deny, lưu Event ID và báo quản trị Lab. |
+| Không có thư | Kiểm tra đăng ký SNS, log relay, chuyển ngưỡng EC2 và khóa tháng Cost | Phân biệt gửi trùng bị chặn với lỗi giao thư. Kiểm tra thư rác và phiên bản snapshot. |
+| Kiểm tra báo lỗi ENABLED | Xem CloudFormation Events và `lab_schedules.py status` | Đợi thao tác resume hoàn tất rồi chạy lại. Không chạy kiểm tra yêu cầu ENABLED trong lúc pause. |
+| Chi phí cũ hoặc gần 0 | So ngày UTC, trạng thái API, bộ đếm trang và thời gian Cost | Nếu đã đủ 3 trang/ngày, giữ bản tốt và chờ kỳ kế tiếp. Tách số liệu Cost khỏi ngân sách Academy. |
 
 ## Khi cần khôi phục
 

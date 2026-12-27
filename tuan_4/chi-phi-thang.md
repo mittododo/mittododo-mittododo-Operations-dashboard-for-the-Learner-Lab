@@ -24,7 +24,24 @@ Mô hình 30 ngày tại us-east-1, lấy đơn giá và công thức từ [bả
 
 Ngày 27/12, AWS Academy hiển thị **0,10/50 USD**. Lambda Cost đọc UnblendedCost lũy kế tháng UTC, tổng thô `-2.4E-9 USD`, xấp xỉ 0 USD. Hai màn hình dùng nguồn và thời điểm khác nhau. Không dùng tổng này để suy ra số dư Lab. Cảnh báo ở mốc **10 USD** chỉ gửi thông báo, không chặn chi tiêu. [Kết quả kiểm tra](evidence/aws-27-12.json)
 
-**Chi phí ngoài mô hình gốc.** Ổ gp3 8 GiB vẫn được cấp phát dù máy demo đã dừng. Với đơn giá minh họa [AWS EBS](https://aws.amazon.com/ebs/pricing/) 0,08 USD/GB-tháng, giữ trọn tháng thêm khoảng 0,64 USD. Cộng với 0,3935 USD của mô hình gốc là 1,0335 USD, chưa tính giờ chạy EC2, IPv4, thư SNS, Lambda relay và phần tăng kích thước snapshot. Cần kiểm tra giá theo vùng và ưu đãi của Lab trước khi dùng làm dự toán.
+## So sánh trước và sau nâng cấp
+
+Cùng tải demo 300 lượt làm mới trong 30 ngày, giá tham chiếu trước ưu đãi. Cột tăng thêm là kịch bản dự toán. Giả định một t3.micro Linux On-Demand chạy 10 giờ kèm một IPv4 công cộng trong 10 giờ, giữ ổ gp3 cả tháng. Giả định 9 cảnh báo EC2 và một cảnh báo chi phí gửi thành công, mỗi thư một người nhận. Đây là giả định tải, không phải số thư đã quan sát.
+
+| Khoản mục | Cách tính | USD/tháng |
+| --- | --- | ---: |
+| Dashboard gốc | Bảng trên, chưa tính máy demo | 0,393500 |
+| [Ổ gp3](https://aws.amazon.com/ebs/pricing/) | 8 GiB × 0,08, kể cả khi dừng máy | 0,640000 |
+| [EC2 t3.micro](https://aws.amazon.com/ec2/instance-types/t3/) | 10 giờ × 0,0104 | 0,104000 |
+| [IPv4](https://aws.amazon.com/vpc/pricing/) | 10 giờ × 0,005 | 0,050000 |
+| **Trước nâng cấp, gồm máy demo** | Cùng thời lượng và ổ đĩa | **1,187500** |
+| [SNS Standard](https://aws.amazon.com/sns/faqs/) | 10 yêu cầu × 0,50/triệu + 10 thư × 2/100.000 | 0,000205 |
+| [Lambda relay](https://aws.amazon.com/lambda/pricing/) | 10 lượt × (0,20/triệu + 0,125 GB × 0,5 giây × 0,0000166667) | 0,000012 |
+| [DynamoDB](https://aws.amazon.com/dynamodb/pricing/) | Dự phòng thêm 1 WRU cho mỗi bản ghi SNAP# và LATEST ở 2.880 lượt EC2, 20 WRU và 30 RRU cho relay, 0,01 GB lưu trữ | 0,006116 |
+| [CloudWatch Logs](https://aws.amazon.com/cloudwatch/pricing/) | Thêm 0,001 GB tiếp nhận và lưu trữ × (0,50 + 0,03) | 0,000530 |
+| **Sau nâng cấp, gồm máy demo** | Tăng khoảng 0,0069 USD với cùng giả định | **1,1944** |
+
+**Kết luận.** Với các giả định trên, phần lớn chi phí đến từ ổ đĩa và truy vấn Cost Explorer. Nếu giữ máy ở trạng thái dừng cả tháng và không giữ IPv4, trừ 0,154 USD cho hai dòng theo giờ. Mỗi trang Cost Explorer ngoài dự toán tăng 0,01 USD. Mô hình không tính tín dụng Lab, thuế, CPU credit vượt mức, truyền dữ liệu phát sinh ngoài tải gốc hoặc thử lại do lỗi. Không cộng thêm 0,10 USD đã quan sát vào dự toán. [Minh chứng kiểm tra bộ đếm](evidence/final-aws-27-12.json)
 
 Bộ lọc Cost sử dụng lần thu thập hiện có. Không có truy vấn Cost Explorer bổ sung trên đường gửi thư. Nếu tháng 30 ngày chạm ngưỡng từ ngày đầu và mỗi ngày có một kết quả đạt ngưỡng, relay có thể nhận 30 sự kiện chi phí, dự kiến một lần publish thành công và 29 lần phát hiện trùng. Tính thêm hai thao tác ghi cho lượt giữ khóa và lưu Message ID thành công, cùng thao tác đọc snapshot trên mỗi sự kiện và đọc khóa khi phát hiện trùng.
 

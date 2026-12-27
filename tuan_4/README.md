@@ -4,11 +4,52 @@
 
 **Trần Hữu Thành Đô · MSSV 24110012** · [Báo cáo tổng kết](bao-cao-tong-ket.md) · [Cảnh báo qua email](Tuan-4-Canh-bao-email-EC2.md) · [Bàn giao](ban-giao.md)
 
+## Nghiệm thu toàn dự án
+
+Đối chiếu [yêu cầu ban đầu](../tuan_1/yeu-cau-va-tieu-chi.md) với các kiểm tra bên dưới. Các mốc trong bảng dùng giờ Việt Nam. [Sơ đồ hệ thống](bao-cao-tong-ket.md#kiến-trúc) · [Vận hành và xử lý sự cố](van-hanh.md#xử-lý-sự-cố)
+
+| Yêu cầu | Kết quả quan sát | Minh chứng |
+| --- | --- | --- |
+| Kiểm kê EC2, RDS, SageMaker, EKS | 8/8 snapshot khớp qua hai chu kỳ cách nhau 900 giây. EC2 từ 1 về 0 trong lần kiểm tra cuối. | [Lịch](evidence/week4-cadence.json) · [AWS 27/12](evidence/final-aws-27-12.json) |
+| Trạng thái dữ liệu | Đã thử mới, cũ, thiếu, rỗng và giữ kết quả tốt khi lần đọc sau lỗi. | [Kiểm thử cục bộ](evidence/local-tests-27-12.txt) · [Đợt đầu](evidence/local-tests.txt) |
+| Chi phí | Cost tự chạy bằng lịch thử lúc 19:28, số tiền và thời gian khớp API. Lịch chính 08:30 có lỗi lịch sử được phân tích riêng. | [Cost](evidence/cost-integration-27-12.json) · [T08](bien-ban-t08.md) |
+| Làm mới | 10/10 HTTP 200 trong 430–461 ms. Bộ đếm Cost Explorer trước và sau đều là 2. | [Lần cuối](evidence/final-aws-27-12.json) |
+| API và truy cập riêng tư | Thiếu tham số trả 400, sai token trả 401. HTML khớp nguồn, URL ký trả 200, không ký trả 403. | [API và S3](evidence/final-aws-27-12.json) · [Kiểm tra Gateway](evidence/week4-snapshot.json) |
+| Cảnh báo | Chuỗi mô phỏng EC2 tạo hai tin SQS. Thư EC2 thật ngày 26/12. Dữ liệu thử 9,99 → 10 → 11 USD chỉ gửi một thư. | [SNS/SQS](evidence/week4-acceptance.json) · [EC2](Tuan-4-Canh-bao-email-EC2.md) · [Cost](evidence/email-cost-10usd.jpg) |
+| Quyền và bàn giao | Dùng LabRole, kiểm kê tag, S3 chặn công khai 4/4. Đã dừng máy và kết thúc Lab. | [Kiểm kê](ban-giao.md) · [T08](evidence/t08-kms.json) |
+| Dự toán | So sánh DynamoDB trên cùng tải và tách chi phí máy demo khỏi chi phí chức năng mới. | [Chi phí tháng](chi-phi-thang.md) |
+| Triển khai | Hai mẫu hợp lệ và khớp stack. Bốn hàm khớp mã. Đã tắt và bật lại cả hai lịch trên stack hiện hữu. | [Hướng dẫn](van-hanh.md) · [Kết quả](evidence/final-aws-27-12.json) |
+
+### Danh sách kiểm tra bàn giao
+
+- [x] Mã và mẫu triển khai đã đối chiếu trên AWS, 25/25 ca ngoại tuyến đạt.
+- [x] Đã kiểm tra liên kết nội bộ, minh chứng, quyền S3 và mẫu bí mật trong văn bản.
+- [x] Hai lịch đã khôi phục. Hai vùng không còn máy chạy tại lần kiểm tra cuối, phiên Lab kết thúc.
+- [x] Đã ghi phạm vi thử nghiệm và tài nguyên giữ lại cho buổi bảo vệ.
+
+Video được nộp riêng. Phạm vi nghiệm thu là hai stack hiện hữu, không bao gồm dựng tài khoản trống hay tạo chi phí thật 10 USD.
+
 ## Nâng cấp và kiểm tra ngày 27/12
 
 [Cách triển khai và kiểm tra](van-hanh.md) · [Số liệu AWS sau cập nhật](evidence/aws-27-12.json) · [Kiểm tra ngoại tuyến](verify_project.py)
 
 Hai stack cập nhật thành công. Lambda, DynamoDB và API đồng nhất trước và sau khi dừng máy. Gmail trường nhận một thư thử 10 USD. Chi phí thật dưới ngưỡng. Kết quả này bổ sung cho đợt nghiệm thu 22/12 và video quay ngày 26/12.
+
+### Lịch chạy theo phiên Learner Lab
+
+[Điều tra T08](bien-ban-t08.md) ghi nhận 271 lỗi Lambda trùng hàm và phút với 271 lần SCP chặn giải mã. [Công cụ quản lý lịch](lab_schedules.py) cho phép tạm dừng Inventory và Cost trước End Lab, sau đó bật lại khi Lab sẵn sàng. Công cụ chạy theo yêu cầu, đã qua 5 ca ngoại tuyến và [một vòng tạm dừng, khôi phục trên AWS](evidence/final-aws-27-12.json). [Hướng dẫn và giới hạn](van-hanh.md#quản-lý-lịch-theo-phiên-lab)
+
+### Kiểm thử tích hợp tối 27/12
+
+EventBridge đã tự gọi Lambda Cost lúc 19:28 giờ Việt Nam bằng một lịch thử chạy một lần. API trả HTTP 200 và khớp với DynamoDB. Lịch chính đã kích hoạt đúng 08:30 ngày 20/12. Lambda ghi nhận lỗi trong cùng khoảng thời gian. [Đối chiếu CloudWatch](van-hanh.md#đối-chiếu-lịch-cost-lúc-0830) · [Kết quả và cách kiểm tra](van-hanh.md#kiểm-thử-tích-hợp-tối-2712) · [Dữ liệu đối chiếu](evidence/cost-integration-27-12.json)
+
+**Dashboard thật** hiển thị một máy EC2 đang chạy và chi phí gần 0 USD tại thời điểm kiểm tra. Giá trị âm rất nhỏ hiển thị thành `-0.0000 USD` do làm tròn.
+
+![Bảng EC2, thời gian thu thập và ngưỡng 10 USD](evidence/dashboard-ec2-cost.jpg)
+
+**Thư thử nghiệm** sử dụng dữ liệu mô phỏng trên hạ tầng AWS riêng. Mốc 9,99 USD không tạo sự kiện, 10 USD gửi một thư và 11 USD bị chặn gửi trùng trong cùng tháng.
+
+![Thư Gmail và phiên bản snapshot thử tại ngưỡng 10 USD](evidence/email-cost-10usd.jpg)
 
 ## Video demo
 
@@ -22,15 +63,15 @@ Tại **06:25**, [thư đã nhận](evidence/email-ec2.png) ghi nhận lượt k
 
 | Đầu việc theo nhận xét Tuần 3 | Kết quả Tuần 4 |
 | --- | --- |
-| 1. Đối chiếu T08 | Đã rà 178/178 mốc Inventory và 2/2 mốc Cost. CloudWatch ghi 89 sự kiện Inventory và 1 sự kiện Cost bị loại bỏ trong các phút có Errors và thiếu Invocations. Nguyên nhân còn mở. |
-| 2. Kiểm thử hệ thống | Ngày 22/12 đạt 12/12 ca cục bộ. Ngày 27/12 đạt 20/20 ca sau khi mở rộng bộ kiểm thử. Trên AWS, 8/8 snapshot khớp với hai lượt EventBridge cách nhau 900 giây. |
-| 3. Chi phí | Mô hình gốc ước tính 0,40 USD/tháng ở tải demo, chưa tính ổ gp3. AWS Academy hiển thị mức sử dụng 0 USD ngày 22/12 và 0,10 USD ngày 27/12 trên hạn mức 50 USD. |
-| 4. Báo cáo và demo | Đã hoàn thành video, sơ đồ, báo cáo và minh chứng email. Worklog đã ghi 8 giờ 15 phút. |
+| 1. Đối chiếu T08 | Đã rà 178/178 mốc Inventory và 2/2 mốc Cost. CloudWatch ghi 89 sự kiện Inventory và 1 sự kiện Cost bị loại bỏ trong các phút có Errors và thiếu Invocations. [CloudTrail](bien-ban-t08.md) ghi 271 lần SCP chặn `kms:Decrypt`, khớp 271 lỗi theo hàm và phút. |
+| 2. Kiểm thử hệ thống | Ngày 22/12 đạt 12/12 ca cục bộ. Ngày 27/12 đạt 25/25 ca, bao gồm 5 ca quản lý lịch theo phiên. Trên AWS, 8/8 snapshot khớp với hai lượt EventBridge cách nhau 900 giây. |
+| 3. Chi phí | Dự toán sau nâng cấp khoảng 1,1944 USD/tháng gồm ổ gp3 và 10 giờ chạy máy demo kèm IPv4. AWS Academy hiển thị mức sử dụng 0 USD ngày 22/12 và 0,10 USD ngày 27/12 trên hạn mức 50 USD. |
+| 4. Báo cáo và demo | Đã hoàn thành video, sơ đồ, báo cáo và minh chứng email. [Nhật ký Tuần 4](worklog.md) ghi nhận 10 giờ 45 phút trong hai ngày 22/12 và 27/12. |
 | 5. Kiểm kê và dọn | Đã đối chiếu hai vùng ngày 27/12, dừng máy demo và kết thúc Lab. Giữ hai stack và ổ gp3 8 GiB để bảo vệ. [Bàn giao](ban-giao.md) |
 
 - [Báo cáo tổng kết](bao-cao-tong-ket.md)
 - [Biên bản T08](bien-ban-t08.md) · [CSV đối chiếu từng mốc](evidence/Tuan_4_T08_ket_qua.csv) · [JSON CloudWatch](evidence/week4-t08-live.json) · [Metric bất đồng bộ](evidence/week4-t08-async.json)
-- [JSON nghiệm thu AWS](evidence/week4-acceptance.json) · [JSON API 400](evidence/week4-snapshot.json) · [JSON hai lượt EventBridge](evidence/week4-cadence.json) · [Log hồi quy](evidence/local-tests.txt)
+- [JSON nghiệm thu AWS](evidence/week4-acceptance.json) · [JSON API 400](evidence/week4-snapshot.json) · [JSON hai lượt EventBridge](evidence/week4-cadence.json) · [Log 22/12](evidence/local-tests.txt) · [Log 25 ca ngày 27/12](evidence/local-tests-27-12.txt)
 - [Ước tính chi phí](chi-phi-thang.md) · [Kiểm kê và bàn giao](ban-giao.md) · [Worklog](worklog.md)
 - [Kế hoạch đã nộp](../tuan_3/09-week4-plan.md)
 

@@ -1,0 +1,29 @@
+{
+  "source": "Sanitized transcription of CloudTrail LookupEvents and CloudWatch GetMetricStatistics, 2026-12-27, us-east-1. Timestamps UTC.",
+  "window": ["2026-12-19T14:22:11Z", "2026-12-20T14:22:11Z"],
+  "role": "LabRole",
+  "action": "kms:Decrypt",
+  "error": "AccessDenied",
+  "reason": "explicit deny in a service control policy",
+  "counts": {
+    "Inventory": {"errors": 268, "scpDenials": 268, "sameMinute": 268},
+    "Cost": {"errors": 3, "scpDenials": 3, "sameMinute": 3}
+  },
+  "costDenialsByEventId": {
+    "47bc34f4-d467-41b6-aa2c-4775bdd2d882": "2026-12-20T01:30:20Z",
+    "71c7e208-655b-4ad7-8409-455684ef0df4": "2026-12-20T01:31:13Z",
+    "bd1a3b09-aa26-42da-9df3-83fc1fc99726": "2026-12-20T01:33:22Z",
+    "d2517537-bc16-4185-8183-878c78e3c1b1": "2026-12-22T01:30:20Z",
+    "7c87cb37-6e85-4b34-aaf7-ed55d84c7786": "2026-12-22T01:31:16Z",
+    "38a58d88-7721-4a49-851d-a2af0baa2f8e": "2026-12-22T01:33:20Z"
+  },
+  "inventoryExamples": [
+    {"denied":"2026-12-20T10:37:13Z","consoleLogin":"2026-12-20T10:38:47Z","decryptOk":"2026-12-20T10:39:11Z"},
+    {"denied":"2026-12-20T12:54:32Z","consoleLogin":"2026-12-20T12:56:15Z","decryptOk":"2026-12-20T12:58:36Z"}
+  ],
+  "costDecryptOkByEventId": {
+    "3dfe771c-1f56-4bfa-9a2b-9abd305dba5f": "2026-12-20T13:00:14Z",
+    "ea777c20-25af-42da-b6dd-7162ae50cc2c": "2026-12-27T12:28:44Z"
+  },
+  "limits": "Minute-level correlation, not request IDs. ConsoleLogin does not establish Academy start, end or timeout."
+}

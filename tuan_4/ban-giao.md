@@ -1,5 +1,7 @@
 # Kiểm kê và bàn giao AWS
 
+**Vận hành theo phiên** · [Kiểm tra, tạm dừng và bật lại lịch Inventory, Cost](van-hanh.md#quản-lý-lịch-theo-phiên-lab). Nếu cần thu thập liên tục, giữ hai lịch bật và theo dõi [giới hạn SCP của Learner Lab](bien-ban-t08.md).
+
 **Mốc kiểm kê trước dọn:** 22/12/2026 03:24:13 UTC (10:24:13 giờ Việt Nam). Region us-east-1. Stack `learner-lab-ops-week2` ở trạng thái UPDATE_COMPLETE. Số lượng từ CloudFormation describe-stack-resources. Lần đọc lúc 03:31:05 UTC tìm thấy 15 tài nguyên có đủ Project/Owner tại us-east-1, gồm 1 bucket S3 và 1 stack CloudFormation, và 0 tài nguyên mang tag dự án tại us-west-2. API kiểm kê tag và CloudFormation có phạm vi khác nhau. [JSON kiểm kê tag](evidence/week4-inventory.json)
 
 | Tài nguyên | Trước dọn | Lý do giữ trong lúc chờ demo |
@@ -39,5 +41,7 @@ Máy demo t3.micro chuyển sang Stopped. API và DynamoDB ghi nhận 0 máy lú
 Giữ hai stack, bucket riêng tư, lịch Inventory 15 phút và Cost 01:30 UTC để bảo vệ. Kiểm kê theo hai tag cho kết quả 19 tài nguyên tại us-east-1 và 0 tại us-west-2. Đây là số tài nguyên API tag trả về, không phải tổng tài nguyên trong tài khoản.
 
 AWS Academy hiển thị 0,10/50 USD trước khi End Lab. Đã xác nhận Lab terminated, đồng hồ 00:00. Khi Start Lab lại, máy từng dừng có thể tự khởi động. Kiểm tra EC2 trước buổi demo. [Số liệu đối chiếu](evidence/aws-27-12.json)
+
+**Kiểm tra cuối ngày 27/12.** Đã khôi phục hai rule theo cấu hình ban đầu, giữ Inventory 15 phút và Cost 08:30 giờ Việt Nam. Lúc 22:44:39, API khớp DynamoDB với 0 máy và 0 dòng chi tiết. Hai vùng đều không có EC2 đang chạy. Academy xác nhận Terminated. Giữ lịch bật có thể phát sinh lại lỗi quyền ngoài phiên như T08. [Kết quả cuối](evidence/final-aws-27-12.json)
 
 Lần bàn giao tiếp theo có thể chạy [quy trình kiểm tra và dừng máy](van-hanh.md). Không xóa stack hoặc bucket khi còn cần tra cứu minh chứng.
