@@ -58,4 +58,4 @@ Kiểm kê trước dọn ghi nhận stack ở trạng thái UPDATE_COMPLETE, v�
 
 ## AI hỗ trợ và phần sinh viên xác nhận
 
-ChatGPT hỗ trợ đọc phản hồi, đối chiếu T08, tổng hợp minh chứng và soạn hồ sơ. Ngày 27/12, Codex hỗ trợ viết mã, cập nhật hai stack và kiểm tra dữ liệu, thư thử cùng video. Sinh viên chọn ngưỡng chi phí 10 USD. [Worklog](worklog.md)
+ChatGPT hỗ trợ đọc phản hồi, đối chiếu T08, tổng hợp minh chứng và soạn hồ sơ. Chấm bài làm và nhận xét, nêu các điểm chưa đạt, góp ý bài làm [Worklog](worklog.md)
