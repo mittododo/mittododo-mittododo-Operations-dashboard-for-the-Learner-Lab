@@ -46,7 +46,7 @@ for name, handler, env in (
         Code={"S3Bucket": ref("ArtifactBucket"), "S3Key": ref("CodeKey")}, Timeout=30, MemorySize=128,
         Environment={"Variables": {"TABLE_NAME": ref("Snapshots"), **env}}, Tags=tags)
     res[name+"Log"] = resource("AWS::Logs::LogGroup", LogGroupName=sub("/aws/lambda/${"+name+"}"), RetentionInDays=7)
-for name, rate in (("Inventory", ref("InventoryRate")), ("Cost", "cron(30 1 * * ? *)")):
+for name, rate in (("Inventory", ref("InventoryRate")), ("Cost", "cron(0 5 * * ? *)")):
     res[name+"Rule"] = resource("AWS::Events::Rule", ScheduleExpression=rate,
         State=ref("ScheduleState" if name=="Inventory" else "CostScheduleState"), Targets=[{"Arn": attr(name), "Id": name}])
     res[name+"Rule"]["DependsOn"] = name + "Log"

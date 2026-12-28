@@ -27,13 +27,14 @@ class Element {
 }
 
 function setup(reply) {
-  const ids = Object.fromEntries(['query', 'start', 'end', 'status', 'token', 'inventory', 'machines', 'cost']
+  const ids = Object.fromEntries(['query', 'start', 'end', 'status', 'token', 'inventory', 'machines', 'cost','overview','spending','metric','timeline','note','load','more']
     .map(id => [id, new Element(id)]));
+  ids.metric.value='EC2.running';
   const requests = [];
   const button = new Element('button');
   ids.token.value = 'local-fixture';
   runInNewContext(script, {
-    document: { getElementById: id => ids[id], createElement: name => new Element(name) },
+    document: { createElementNS: (_,name)=>new Element(name), getElementById: id => ids[id], createElement: name => new Element(name) },
     URLSearchParams,
     fetch: async (url, options) => {
       requests.push({ url, options });
@@ -100,3 +101,31 @@ for (const status of [401, 503]) {
     assert.equal(state.button.disabled, false);
   });
 }
+
+test('charts distinguish zero, missing dates and credits', async () => {
+  const page=setup({ok:true,json:async()=>({inventory:{EC2:{status:'EMPTY',data:{running:0}}},
+    cost:{dec:{status:'STALE',days:[{day:'2026-12-01',amount:'-2.4e-9',unit:'USD'},{day:'2026-12-03',amount:'0',unit:'USD'}]}}})});
+  page.ids.start.value='2026-12-01';
+  page.ids.end.value='2026-12-04';
+  await page.refresh();
+  assert.match(page.ids.overview.text(),/EC2 · 0/);
+  assert.match(page.ids.spending.text(),/-2.4e-9.*12-02.*—.*12-03/);
+  assert.equal(page.requests.length,1);
+});
+
+test('history follows cursor, breaks gaps and clears on token change', async () => {
+  const point=t=>({scheduledAt:'2026-12-01T'+t+':00.000Z',counts:{running:1}});
+  let data={snapshots:[point('13:15'),point('13:00')],before:'key#1',truncated:true};
+  const page=setup({ok:true,json:async()=>({inventoryHistory:{EC2:data}})});
+  await page.ids.load.click();
+  assert.equal(page.ids.more.hidden,false);
+  data={snapshots:[point('00:00')],truncated:false};
+  await page.ids.more.click();
+  assert.match(page.requests[1].url,/source=EC2&before=key%231/);
+  assert.equal(page.ids.more.hidden,true);
+  const marks=page.ids.timeline.children[0].children;
+  assert.equal(marks.filter(m=>m.name==='circle').length,3);
+  assert.equal(marks.filter(m=>m.name==='line' && m.attributes.stroke==='#7954b3').length,1);
+  page.ids.token.input();
+  assert.equal(page.ids.timeline.text(),'');
+});

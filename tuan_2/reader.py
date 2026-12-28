@@ -50,12 +50,16 @@ def source_view(pk, hours):
     return view
 
 
-def history_view(pk, start, end):
+def history_view(pk, start, end, newest=False, before=None):
     low = "SNAP#" + start.isoformat() + "T00:00:00.000Z"
     high = "SNAP#" + end.isoformat() + "T00:00:00.000Z"
     query = {"KeyConditionExpression": "PK = :pk AND SK BETWEEN :low AND :high",
              "ExpressionAttributeValues": {":pk": pk, ":low": low, ":high": high}}
     now = int(datetime.now(timezone.utc).timestamp())
+    if newest:
+        query["ScanIndexForward"] = False
+    if before:
+        query["ExclusiveStartKey"] = {"PK": pk, "SK": "SNAP#" + before}
     result = []
     limit = 100
     while len(result) < limit:
@@ -66,7 +70,10 @@ def history_view(pk, start, end):
         if not cursor:
             break
         query["ExclusiveStartKey"] = cursor
-    return {"snapshots": result, "truncated": bool(cursor)}
+    result_view = {"snapshots": result, "truncated": bool(cursor)}
+    if newest and cursor:
+        result_view["before"] = cursor["SK"].removeprefix("SNAP#")
+    return result_view
 
 
 def handler(event, context):
@@ -89,10 +96,21 @@ def handler(event, context):
         start, end = valid_day(args.get("startDate")), valid_day(args.get("endDate"))
         if args.get("region") != REGION or not 0 < (end-start).days <= 31:
             raise ValueError()
+        source, before = args.get("source"), args.get("before")
+        if source is not None and (args.get("history") != "1" or source not in SOURCES):
+            raise ValueError()
+        if before is not None and not (
+            source and re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z#[\w-]{1,128}", before)
+            and start <= valid_day(before[:10]) < end
+        ):
+            raise ValueError()
     except ValueError:
         return finish(400, {"error": "Invalid region or UTC date range (1–31 days)"})
     try:
         read = True
+        if source:
+            page = history_view(f"INV#{REGION}#{source}", start, end, newest=True, before=before)
+            return finish(200, {"region": REGION, "inventoryHistory": {source: page}})
         inventory = {src: source_view(f"INV#{REGION}#{src}", 1) for src in SOURCES}
         periods = {}
         cursor = start.replace(day=1)

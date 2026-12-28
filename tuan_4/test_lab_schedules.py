@@ -12,7 +12,7 @@ class Schedules(unittest.TestCase):
         self.cf.describe_stacks.side_effect = self.describe
         self.events.describe_rule.side_effect = lambda Name: {
             "State": self.states[Name],
-            "ScheduleExpression": "rate(15 minutes)" if Name == "Inventory" else "cron(30 1 * * ? *)"}
+            "ScheduleExpression": "rate(15 minutes)" if Name == "Inventory" else "cron(0 5 * * ? *)"}
         self.events.list_targets_by_rule.side_effect = lambda Rule: {
             "Targets": [{"Arn": "arn:aws:lambda:us-east-1:123:function:" + Rule}]}
 
@@ -62,6 +62,22 @@ class Schedules(unittest.TestCase):
     def test_no_false_success(self):
         with self.assertRaisesRegex(RuntimeError, "not confirmed"):
             manage(self.cf, self.events, "pause", True)
+
+
+class CostProof(unittest.TestCase):
+    def test_requires_automatic_cost_at_the_correct_minute_and_matching_values(self):
+        from datetime import datetime, timezone
+        from check_cost_schedule import matches
+        start = datetime(2026, 12, 28, 5, 0, tzinfo=timezone.utc)
+        result = {"versionKey": "2026-12-28T05:00:12.000Z#evt", "observedAt": "2026-12-28T05:00:15Z", "outcome": "OK"}
+        record = {"kind": "cost_complete", "trigger": "aws.events", "result": result}
+        latest = {**result, "payload": {"monthUsd": 1}}
+        api = {"observedAt": result["observedAt"], "status": "OK", "monthUsd": "1.00"}
+        self.assertTrue(matches(start, record, latest, api))
+        self.assertFalse(matches(start, {**record, "trigger": "manual"}, latest, api))
+        self.assertFalse(matches(start.replace(hour=1, minute=30), record, latest, api))
+        self.assertFalse(matches(start, record, {**latest, "versionKey": "other"}, api))
+        self.assertFalse(matches(start, record, latest, {**api, "monthUsd": "0"}))
 
 
 if __name__ == "__main__":

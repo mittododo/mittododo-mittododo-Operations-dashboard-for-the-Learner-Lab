@@ -46,3 +46,7 @@ Cùng tải demo 300 lượt làm mới trong 30 ngày, giá tham chiếu trư�
 Bộ lọc Cost sử dụng lần thu thập hiện có. Không có truy vấn Cost Explorer bổ sung trên đường gửi thư. Nếu tháng 30 ngày chạm ngưỡng từ ngày đầu và mỗi ngày có một kết quả đạt ngưỡng, relay có thể nhận 30 sự kiện chi phí, dự kiến một lần publish thành công và 29 lần phát hiện trùng. Tính thêm hai thao tác ghi cho lượt giữ khóa và lưu Message ID thành công, cùng thao tác đọc snapshot trên mỗi sự kiện và đọc khóa khi phát hiện trùng.
 
 Ngày 22/12/2026, giao diện Learner Lab hiển thị Used $0 of $50. Đây là giá trị toàn tài khoản theo giao diện có độ trễ. Chưa có hóa đơn tách riêng theo Project/Owner. Bộ đếm Cost trong lần đọc trả trống cho hai ngày UTC, vì vậy sử dụng một trang/ngày làm giả định dự toán. [JSON nghiệm thu](evidence/week4-acceptance.json)
+
+## Đối chiếu ngày 28/12/2026
+
+Cuối phiên, Academy hiển thị 0,20/50 USD cho toàn Lab. Cost trong phiên trả −3,9 × 10⁻⁹ USD, xấp xỉ 0 USD. Đây là hai nguồn có thời điểm và phạm vi ghi nhận riêng. Dự toán ban đầu chưa gồm thao tác xem lịch sử tùy chọn. Mỗi trang bổ sung một yêu cầu API, một lượt Reader và truy vấn DynamoDB theo một nguồn, tối đa 100 snapshot còn hạn. Số lượt đọc tính phí phụ thuộc kích thước và cả các mục hết hạn đã đọc. Không gọi thêm Cost Explorer khi tải trang. [Minh chứng AWS](nghiem-thu-28-12.md)

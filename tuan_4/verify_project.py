@@ -27,7 +27,8 @@ def check_cost_evidence(main):
     data = json.loads((folder / "cost-integration-27-12.json").read_text(encoding="utf-8"))
     schedule = data["schedule"]
     rule = main["Resources"]["CostRule"]["Properties"]
-    assert rule["ScheduleExpression"] == schedule["dailyCronBeforeAndAfter"] == "cron(30 1 * * ? *)"
+    assert rule["ScheduleExpression"] == "cron(0 5 * * ? *)"
+    assert schedule["dailyCronBeforeAndAfter"] == "cron(30 1 * * ? *)"
     assert schedule["daily0830VietnamVerified"] is False
     live = json.loads((folder / "week4-t08-live.json").read_text(encoding="utf-8"))
     history = live["evidence"]["Cost"]
@@ -46,7 +47,7 @@ def check_cost_evidence(main):
                for r in async_rows if r["StatusCode"] == "Complete"}
     start = datetime.fromisoformat("2026-12-20T08:30:00+07:00").astimezone(timezone.utc)
     stamps = [(start + timedelta(minutes=m)).isoformat() for m in (0, 1, 3)]
-    assert history["rule"] == {"state": "ENABLED", "schedule": rule["ScheduleExpression"]}
+    assert history["rule"] == {"state": "ENABLED", "schedule": schedule["dailyCronBeforeAndAfter"]}
     for metric in ("TriggeredRules", "Invocations"):
         assert history["rule_series"][metric][stamps[0]] == 1
     assert metrics["Cost.AsyncEventsReceived"][stamps[0]] == 1
@@ -127,12 +128,33 @@ def check_final():
     print("PASS archived AWS checks and 25-test transcript")
 
 
+def check_charts():
+    folder = ROOT / "tuan_4" / "evidence"
+    data = json.loads((folder / "api-28-12.json").read_bytes())
+    assert data["verified"]["region"] == data["region"] == "us-east-1"
+    assert set(data["inventoryHistory"]) == {"EC2", "RDS", "SAGEMAKER", "EKS"}
+    for source, page in data["inventoryHistory"].items():
+        assert page["count"] == 94 and not page["truncated"]
+        assert page["last"]["counts"] == data["inventory"][source]["data"]
+        assert page["last"]["observedAt"] == data["inventory"][source]["observedAt"]
+    assert len(data["inventory"]["EC2"]["instances"]) == 1
+    assert data["cost"]["2026-12"]["thresholdUsd"] == "10"
+    for name in ("aws28", "cleanup28", "cost28", "dashboard28", "end28", "gmail28",
+                 "metrics28", "page143", "trail28"):
+        assert (folder / (name + ".png")).read_bytes().startswith(b"\x89PNG")
+    log = (folder / "local-tests-28-12.txt").read_text(encoding="utf-8")
+    assert re.findall(r"Ran (\d+) tests", log) == ["10", "7", "6"]
+    assert log.splitlines().count("OK") == 3 and "pass 6" in log and "fail 0" in log
+    assert (folder / "cost-noon-28-12.png").read_bytes().startswith(b"\x89PNG")
+    print("PASS chart samples, archived images and 29-test transcript")
+
+
 if __name__ == "__main__":
     run("week 2 smoke + refresh x10", PY, "tuan_2/test_local.py")
     run("week 3 regression", PY, "tuan_3/test_local.py")
     run("dashboard", "node", "--test", "tuan_3/test_dashboard.mjs")
     run("notifications", PY, "tuan_4/test_notifications.py")
-    run("Lab schedule controls (5 offline tests)", PY, "tuan_4/test_lab_schedules.py")
+    run("Lab schedule controls (6 offline tests)", PY, "tuan_4/test_lab_schedules.py")
     run("email smoke defaults to dry run", PY, "tuan_2/test_email_aws.py")
     main = json.loads(run("main template", PY, "tuan_2/stack.py", "abcdef123456"))
     mail = json.loads(run("mail template", PY, "tuan_2/email_stack.py"))
@@ -154,5 +176,6 @@ if __name__ == "__main__":
     print("PASS stack parameters, filters, retry policy and source syntax")
     check_cost_evidence(main)
     check_final()
+    check_charts()
     check_links()
     print(run("text secret patterns", PY, "tuan_4/check_secrets.py").decode().strip())

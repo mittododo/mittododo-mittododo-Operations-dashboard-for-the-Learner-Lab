@@ -220,7 +220,7 @@ def cost_budget(outputs, config):
                    "--consistent-read", "--key", json.dumps(key)).get("Item", {})
         counter = item.get("calls", {}).get("N")
         counters[day] = int(counter) if counter is not None else None
-    expected_rule = {"state": "ENABLED", "expression": "cron(30 1 * * ? *)"}
+    expected_rule = {"state": "ENABLED", "expression": "cron(0 5 * * ? *)"}
     return {"requestsReservedByUtcDay": counters, "dailyLimit": 3,
             "pass": config.get("CostRule") == expected_rule
             and all(value is None or 0 <= value <= 3 for value in counters.values())}

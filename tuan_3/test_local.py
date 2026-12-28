@@ -135,6 +135,23 @@ class ReaderRegression(unittest.TestCase):
         self.assertEqual(history["snapshots"][0]["observedAt"], snapshot["observedAt"])
         self.assertFalse(history["truncated"])
 
+    def test_source_cursor_continues_after_100_and_rejects_bad_keys(self):
+        pk = "INV#us-east-1#EC2"
+        args = {**self.args, "history": "1", "source": "EC2"}
+        for change in ({"source": "BAD"}, {"before": "other"}, {"before": "2025-12-31T23:59:59.000Z#old"}):
+            self.assertEqual(self.call(args={**args, **change})[0], 400)
+        snap = self.snapshot("EC2", 15)
+        key = {"PK": pk, "SK": "SNAP#" + snap["versionKey"]}
+        self.query_pages = [(None, {"Items": [snap]*100, "LastEvaluatedKey": key}), (key, {"Items": [snap]})]
+        code, data, _ = self.call(args=args)
+        self.assertEqual(code, 200)
+        first = data["inventoryHistory"]["EC2"]
+        self.assertEqual(len(first["snapshots"]), 100)
+        last = self.call(args={**args, "before": first["before"]})[1]["inventoryHistory"]["EC2"]
+        self.assertFalse(last["truncated"])
+        self.assertEqual(len(last["snapshots"]), 1)
+        self.assertEqual(self.reads, [])
+
     def test_ten_refreshes_are_dynamo_only(self):
         self.snapshot("EC2", 5)
         records = [self.call(number) for number in range(1, 11)]

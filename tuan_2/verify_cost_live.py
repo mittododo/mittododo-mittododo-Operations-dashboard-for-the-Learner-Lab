@@ -40,7 +40,7 @@ def schedule(out, prefix):
     daily = events.describe_rule(Name=out["CostRule"])
     arn = lam.get_function_configuration(FunctionName=cost)["FunctionArn"]
     targets = events.list_targets_by_rule(Rule=out["CostRule"])["Targets"]
-    if (daily["State"] != "ENABLED" or daily["ScheduleExpression"] != "cron(30 1 * * ? *)"
+    if (daily["State"] != "ENABLED" or daily["ScheduleExpression"] != "cron(0 5 * * ? *)"
             or not any(t["Arn"] == arn for t in targets)):
         raise RuntimeError("Unexpected Cost rule or target")
     month = now.strftime("%Y-%m")
@@ -48,11 +48,11 @@ def schedule(out, prefix):
     history = store.query(KeyConditionExpression="PK = :pk AND begins_with(SK, :p)",
                           ExpressionAttributeValues={":pk": pk, ":p": "SNAP#"},
                           ProjectionExpression="versionKey, observedAt")
-    print("HISTORY_0130", [r["versionKey"] for r in history["Items"] if "T01:30:" in r["versionKey"]])
+    print("HISTORY_0500", [r["versionKey"] for r in history["Items"] if "T05:00:" in r["versionKey"]])
     calls = store.get_item(Key={"PK":"COST#BUDGET","SK":now.date().isoformat()},
                            ConsistentRead=True).get("Item", {}).get("calls", 0)
     due = (now + timedelta(minutes=3)).replace(second=0, microsecond=0)
-    if calls >= 3 or due.date() != now.date() or (due.hour == 1 and due.minute == 30):
+    if calls >= 3 or due.date() != now.date() or (due.hour == 5 and due.minute == 0):
         raise RuntimeError("No safe slot for the probe")
     cron = due.strftime("cron(%M %H %d %m ? %Y)")
     print("ONCE", prefix, cron, "daily", daily["ScheduleExpression"], "callsBefore", calls)

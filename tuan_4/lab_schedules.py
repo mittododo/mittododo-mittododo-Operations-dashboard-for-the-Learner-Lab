@@ -17,7 +17,7 @@ def inspect(cf, events, stack_id=STACK):
         rule_name = outputs[name + "Rule"]
         rule = events.describe_rule(Name=rule_name)
         targets = events.list_targets_by_rule(Rule=rule_name)
-        expected = params["InventoryRate"] if name == "Inventory" else "cron(30 1 * * ? *)"
+        expected = params["InventoryRate"] if name == "Inventory" else "cron(0 5 * * ? *)"
         print(name, rule["State"], rule["ScheduleExpression"])
         if (rule["State"] != params[key] or rule["ScheduleExpression"] != expected
                 or targets.get("NextToken") or len(targets["Targets"]) != 1

@@ -1,0 +1,89 @@
+$ python tuan_3/test_local.py
+test_successful_empty_api_result_is_an_empty_object (__main__.AwsCliRegression.test_successful_empty_api_result_is_an_empty_object) ... ok
+test_bad_token_or_values_do_not_read_dynamo (__main__.ReaderRegression.test_bad_token_or_values_do_not_read_dynamo) ... ok
+test_fresh_empty_stale_and_missing_in_one_api_response (__main__.ReaderRegression.test_fresh_empty_stale_and_missing_in_one_api_response) ... ok
+test_history_paginates_and_filters_expired_items (__main__.ReaderRegression.test_history_paginates_and_filters_expired_items) ... ok
+test_latest_read_survives_newer_collection_failure (__main__.ReaderRegression.test_latest_read_survives_newer_collection_failure) ... ok
+test_source_cursor_continues_after_100_and_rejects_bad_keys (__main__.ReaderRegression.test_source_cursor_continues_after_100_and_rejects_bad_keys) ... ok
+test_ten_refreshes_are_dynamo_only (__main__.ReaderRegression.test_ten_refreshes_are_dynamo_only) ... ok
+test_accepts_two_distinct_complete_events_and_ignores_manual (__main__.ScheduledEvidenceRegression.test_accepts_two_distinct_complete_events_and_ignores_manual) ... ok
+test_collects_matching_dynamo_and_api_evidence_for_both_events (__main__.ScheduledEvidenceRegression.test_collects_matching_dynamo_and_api_evidence_for_both_events) ... ok
+test_rejects_bad_cadence_missing_service_or_failed_latest_event (__main__.ScheduledEvidenceRegression.test_rejects_bad_cadence_missing_service_or_failed_latest_event) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.035s
+
+OK
+
+$ node --test tuan_3/test_dashboard.mjs
+✔ dashboard renders fresh, stale, empty and missing snapshots distinctly (3.949ms)
+✔ running EC2, monthly total independent of date filter, stale and cleared views (1.3613ms)
+✔ dashboard displays HTTP 401 and restores the refresh button (0.6405ms)
+✔ dashboard displays HTTP 503 and restores the refresh button (0.5652ms)
+✔ charts distinguish zero, missing dates and credits (2.059ms)
+✔ history follows cursor, breaks gaps and clears on token change (1.1686ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 109.8653
+
+$ python tuan_4/test_notifications.py
+test_below_threshold_and_unknown_unit (__main__.Notifications.test_below_threshold_and_unknown_unit) ... ok
+test_boundary_repeated_days_and_next_month (__main__.Notifications.test_boundary_repeated_days_and_next_month) ... ok
+test_ec2_crossing_dispatch_and_test_isolation (__main__.Notifications.test_ec2_crossing_dispatch_and_test_isolation) ... ok
+test_ec2_details_pages_duplicates_missing_tags_and_limit (__main__.Notifications.test_ec2_details_pages_duplicates_missing_tags_and_limit) ... ok
+test_partial_cost_keeps_last_success (__main__.Notifications.test_partial_cost_keeps_last_success) ... ok
+test_retry_keeps_original_amount (__main__.Notifications.test_retry_keeps_original_amount) ... ok
+test_sns_failure_retries_after_lease (__main__.Notifications.test_sns_failure_retries_after_lease) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.014s
+
+OK
+{"kind": "cost_email_published", "version": "a", "messageId": "offline"}
+{"kind": "cost_email_duplicate", "version": "a", "messageId": null}
+{"kind": "cost_email_duplicate", "version": "b", "messageId": null}
+{"kind": "cost_email_published", "version": "c", "messageId": "offline"}
+{"kind": "ec2_email_published", "version": "a", "messageId": "offline"}
+{"kind": "ec2_email_duplicate", "version": "a", "messageId": null}
+{"kind": "cost_email_published", "version": "a", "messageId": "retried"}
+
+$ python tuan_4/test_lab_schedules.py
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.070s
+
+OK
+Inventory ENABLED rate(15 minutes)
+Cost DISABLED cron(30 1 * * ? *)
+Inventory ENABLED rate(15 minutes)
+Cost ENABLED cron(30 1 * * ? *)
+Both rules: ENABLED -> DISABLED
+Inventory ENABLED rate(15 minutes)
+Cost ENABLED cron(30 1 * * ? *)
+Inventory ENABLED rate(15 minutes)
+Cost ENABLED cron(30 1 * * ? *)
+Inventory ENABLED rate(15 minutes)
+Cost ENABLED cron(30 1 * * ? *)
+Both rules: ENABLED -> DISABLED
+Preview only. Use --apply to update.
+Inventory ENABLED rate(15 minutes)
+Cost ENABLED cron(30 1 * * ? *)
+Already ENABLED
+Inventory ENABLED rate(15 minutes)
+Cost ENABLED cron(30 1 * * ? *)
+Both rules: ENABLED -> DISABLED
+Inventory DISABLED rate(15 minutes)
+Cost DISABLED cron(30 1 * * ? *)
+Verified DISABLED
+Inventory DISABLED rate(15 minutes)
+Cost DISABLED cron(30 1 * * ? *)
+Both rules: DISABLED -> ENABLED
+Inventory ENABLED rate(15 minutes)
+Cost ENABLED cron(30 1 * * ? *)
+Verified ENABLED
+Inventory ENABLED rate(15 minutes)

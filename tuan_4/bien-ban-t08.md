@@ -37,7 +37,7 @@ Ba lỗi Cost ngày 22/12 nằm ngoài cửa sổ trên. [Quy trình quản lý 
 
 ## Phòng ngừa trong Learner Lab
 
-Nếu dự án chỉ cần chạy trong phiên thực hành, trước End Lab có thể cập nhật stack chính bằng mẫu hiện có, giữ các tham số khác và chuyển cả `ScheduleState` và `CostScheduleState` sang `DISABLED`. Đợi UPDATE_COMPLETE, kiểm tra cả hai rule và các lượt đang xử lý. Khi Lab Ready trở lại, đặt lại cả hai thành `ENABLED` và kiểm tra target. Khoảng tạm dừng sẽ thiếu snapshot, kể cả lượt Cost 08:30 nếu chưa bật lại. Nếu yêu cầu thu liên tục, giữ lịch và báo quản trị viên Academy kèm mã sự kiện để xác minh giới hạn SCP. Không thay đổi LabRole để xử lý lệnh cấm cấp tổ chức.
+Nếu dự án chỉ cần chạy trong phiên thực hành, trước End Lab có thể cập nhật stack chính bằng mẫu hiện có, giữ các tham số khác và chuyển cả `ScheduleState` và `CostScheduleState` sang `DISABLED`. Đợi UPDATE_COMPLETE, kiểm tra cả hai rule và các lượt đang xử lý. Khi Lab Ready trở lại, đặt lại cả hai thành `ENABLED` và kiểm tra target. Khoảng tạm dừng sẽ thiếu snapshot, kể cả lượt Cost 12:00 giờ Việt Nam theo lịch mới nếu chưa bật lại. Nếu yêu cầu thu liên tục, giữ lịch và báo quản trị viên Academy kèm mã sự kiện để xác minh giới hạn SCP. Không thay đổi LabRole để xử lý lệnh cấm cấp tổ chức.
 
 ## Đối chiếu CloudWatch ban đầu ngày 22/12
 
@@ -69,3 +69,9 @@ Một mốc Drop của Inventory không tìm thấy Received tương ứng trong
 Một khoảng Inventory bổ sung bắt đầu 20/12 lúc 10:37 UTC có điểm Errors ở phút 10:37 và điểm Invocations ở phút 10:39. Bảng 300 giây xem chúng là cùng khoảng, dữ liệu 60 giây tách được hai phút. Khoảng này có log nhưng không có dấu hiệu lỗi theo bộ lọc đã sử dụng.
 
 [JSON truy vấn](evidence/week4-t08-live.json) · [CSV đối chiếu từng mốc](evidence/Tuan_4_T08_ket_qua.csv) · [Nguồn mốc Tuần 3](../tuan_3/evidence/cloudwatch-aligned.csv)
+
+## Đối chiếu ngày 28/12/2026
+
+**Sau khi chuyển giờ.** [Lịch chính 12:00](evidence/cost-noon-28-12.png) hoàn tất lúc 12:00:10.058 trong phiên Lab. CloudFormation chỉ cập nhật giờ CostRule. Các mốc 08:30 bên dưới thuộc lịch cũ.
+
+Ngày 28/12 xuất hiện thêm ba lần chặn KMS của Cost cùng phút với Errors. Các lượt này nằm ngoài cửa sổ 271 lỗi ban đầu. Khi Lab mở, Cost chạy thủ công thành công lúc 11:23:51 giờ Việt Nam. Chưa xác nhận thành công tự động lúc 08:30. [Minh chứng AWS](nghiem-thu-28-12.md)

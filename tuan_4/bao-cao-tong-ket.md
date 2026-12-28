@@ -1,24 +1,26 @@
 # Operations dashboard for the Learner Lab — Báo cáo Tuần 4
 
-**Đề tài 655 · AWS Learner Lab · us-east-1 · Cập nhật 27/12/2026**
+**Đề tài 655 · AWS Learner Lab · us-east-1 · Cập nhật 28/12/2026**
 
 Dashboard hiển thị trạng thái EC2, RDS, SageMaker, EKS và chi phí ước tính theo ngày. Hệ thống phát cảnh báo khi số EC2 đang chạy chuyển từ dưới ngưỡng sang đạt hoặc vượt ngưỡng. Ngưỡng demo là 1 máy. Mã và CloudFormation của stack chính nằm ở [Tuần 2](../tuan_2/README.md). Đợt kiểm thử ngày 22/12 sử dụng mã tại commit `862ec0a`.
 
 **Cập nhật 27/12.** Ngoài cảnh báo số máy, Lambda Cost kiểm tra tổng chi phí tháng UTC với ngưỡng 10 USD. Dashboard bổ sung danh sách EC2 đang chạy. [Đối chiếu bản triển khai](van-hanh.md)
+
+**[Kiểm tra 28/12](nghiem-thu-28-12.md).** Dashboard S3 hiển thị ba biểu đồ. Lịch sử EC2 trả 143 lượt qua hai trang. Thư khớp snapshot lúc 04:21:57 UTC. Lịch Cost 08:30 giờ Việt Nam tiếp tục gặp lệnh cấm giải mã của SCP. Lần gọi thủ công sau khi mở Lab đã cập nhật được cache. Sau khi đổi giờ, [lịch chính 12:00](evidence/cost-noon-28-12.png) tự tạo snapshot khớp API trong phiên Lab.
 
 ## Kiến trúc
 
 ```mermaid
 flowchart TD
     A["EventBridge · 15 phút"] --> I["Lambda Inventory"]
-    B["EventBridge · 08:30 UTC+7"] --> C["Lambda Cost · ngưỡng tháng 10 USD"]
+    B["EventBridge · 12:00 UTC+7"] --> C["Lambda Cost · ngưỡng tháng 10 USD"]
     V["EC2 · RDS · SageMaker · EKS"] --> I
     CE["Cost Explorer"] --> C
     I --> D["DynamoDB · snapshot và cache"]
     C --> D
     I --> N["SNS FIFO"] --> Q["SQS xác minh"]
-    S["S3 riêng tư · URL ký trước"] --> U["Dashboard trình duyệt"]
-    U --> G["API Gateway · kiểm tra tham số"] --> R["Lambda Reader · xác thực token"] --> D
+    S["S3 riêng tư · URL ký trước"] --> U["Dashboard · số lượng, lịch sử và chi phí theo ngày"]
+    U --> G["API Gateway · kiểm tra tham số"] --> R["Lambda Reader · token và phân trang"] --> D
     I -. log .-> W["CloudWatch Logs"]
     W -->|alert_publish hoặc cost_threshold| L["Lambda chuyển tiếp"]
     L -->|Đọc snapshot và ghi khóa chống lặp| D
@@ -51,7 +53,7 @@ Ngày 27/12, truy vấn DynamoDB với `PK = INV#us-east-1#EC2` và `SK = LATEST
 
 **Lịch Inventory.** [Lần đo đầu](evidence/week4-acceptance.json) chỉ thu được một lượt nên chưa đủ để tính chu kỳ. [Lần đo tiếp theo](evidence/week4-cadence.json) xác nhận hai lượt cách nhau đúng 900 giây và 8/8 snapshot khớp. [API 400](evidence/week4-snapshot.json) · [Kiểm thử ngày 22/12](evidence/local-tests.txt) · [Báo cáo Tuần 3](../tuan_3/bao-cao-nop.md)
 
-**Lịch Cost.** [Ngày 20/12](van-hanh.md#đối-chiếu-lịch-cost-lúc-0830), EventBridge kích hoạt đúng 08:30. Chính sách kiểm soát dịch vụ (SCP) chặn giải mã của LabRole và Lambda ghi nhận một sự kiện bị loại lúc 08:33. [Ngày 22/12](evidence/t08-kms.json) có thêm ba lần từ chối. Ngày 27/12, lịch thử 19:28 chạy thành công. Chưa có snapshot thành công từ lịch chính 08:30 trong đợt đối chiếu.
+**Lịch Cost.** [Ngày 20/12](van-hanh.md#đối-chiếu-lịch-cost-lúc-0830), EventBridge kích hoạt đúng 08:30. Chính sách kiểm soát dịch vụ (SCP) chặn giải mã của LabRole và Lambda ghi nhận một sự kiện bị loại lúc 08:33. [Ngày 22/12](evidence/t08-kms.json) có thêm ba lần từ chối. Ngày 27/12, lịch thử 19:28 chạy thành công. Ngày 28/12, lịch chính chuyển từ 08:30 sang 12:00 giờ Việt Nam. CloudWatch ghi nhận cost_complete từ aws.events, cùng phiên bản với DynamoDB và cùng thời điểm quan sát với API.
 
 ### Kiểm tra bổ sung ngày 27/12
 
@@ -71,4 +73,8 @@ Số tài nguyên có đủ hai tag Project và Owner tại us-east-1 tăng từ
 
 ## AI hỗ trợ và phần sinh viên xác nhận
 
-Sinh viên thực hiện video demo và xác nhận đăng ký email SNS. ChatGPT hỗ trợ viết mã, chạy kiểm thử trên AWS, đối chiếu T08 và tổng hợp kết quả. [Nhật ký thực hiện](worklog.md)
+**Sinh viên.** Trần Hữu Thành Đô chọn ngưỡng chi phí 10 USD, xác nhận đăng ký SNS, tham gia đối chiếu T08, quay và thuyết minh thao tác bật, dừng EC2. Sinh viên quyết định phạm vi demo, yêu cầu phân biệt cảnh báo mô phỏng và cảnh báo thật, rà soát nội dung và tự thực hiện commit, push.
+
+**Phần có AI hỗ trợ.** ChatGPT/Codex hỗ trợ viết và sửa mã Lambda, CloudFormation, giao diện và kiểm thử, vận hành CloudShell trong phiên được cấp quyền, đối chiếu CloudWatch với CloudTrail và soạn tài liệu. AI cũng hỗ trợ kịch bản, phụ đề, âm lượng và phần ảnh chú thích cuối video. Claude được dùng để rà soát theo tiêu chí, qua đó phát hiện thiếu biểu đồ và điểm chưa rõ trong nhật ký.
+
+**Cách kiểm chứng.** T08 dựa vào mã sự kiện và mốc giờ thay vì suy đoán thời điểm đóng Lab. Đối với cảnh báo, so thời gian quan sát và phiên bản trong thư với bản ghi API và log relay. Phần chi phí tách số trả về từ Cost Explorer, mức sử dụng Academy và ca thử 10 USD. [Nhật ký](worklog.md) · [Bằng chứng](nghiem-thu-28-12.md)

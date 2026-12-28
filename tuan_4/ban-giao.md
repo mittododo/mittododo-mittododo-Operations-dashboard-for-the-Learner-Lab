@@ -38,10 +38,14 @@ Video đã được kiểm tra ngày 27/12. [Ba ảnh dashboard](README.md#video
 
 Máy demo t3.micro chuyển sang Stopped. API và DynamoDB ghi nhận 0 máy lúc 11:40:44 UTC. Hai vùng us-east-1 và us-west-2 đều có 0 EC2 chạy, 0 ổ ở trạng thái available và 0 Elastic IP chưa liên kết. Ổ gp3 8 GiB vẫn gắn với máy demo và có thể tiếp tục phát sinh phí lưu trữ.
 
-Giữ hai stack, bucket riêng tư, lịch Inventory 15 phút và Cost 01:30 UTC để bảo vệ. Kiểm kê theo hai tag cho kết quả 19 tài nguyên tại us-east-1 và 0 tại us-west-2. Đây là số tài nguyên API tag trả về, không phải tổng tài nguyên trong tài khoản.
+Tại ngày 27/12, hai stack và bucket riêng tư được giữ lại, Inventory chạy mỗi 15 phút và Cost chạy lúc 01:30 UTC. Ngày 28/12, Cost chuyển sang 05:00 UTC. Kiểm kê theo hai tag cho kết quả 19 tài nguyên tại us-east-1 và 0 tại us-west-2. Đây là số tài nguyên API tag trả về, không phải tổng tài nguyên trong tài khoản.
 
 AWS Academy hiển thị 0,10/50 USD trước khi End Lab. Đã xác nhận Lab terminated, đồng hồ 00:00. Khi Start Lab lại, máy từng dừng có thể tự khởi động. Kiểm tra EC2 trước buổi demo. [Số liệu đối chiếu](evidence/aws-27-12.json)
 
 **Kiểm tra cuối ngày 27/12.** Sau khi xác định [SCP chặn giải mã trong các phút lỗi T08](bien-ban-t08.md), đã kiểm thử tạm dừng và bật lại cả hai lịch. Inventory giữ chu kỳ 15 phút, Cost giữ mốc 08:30 giờ Việt Nam. Lúc 22:44:39, API khớp DynamoDB với 0 máy và 0 dòng chi tiết. Hai vùng đều không có EC2 đang chạy. Academy xác nhận Terminated. Các lịch đang bật có thể tiếp tục gặp giới hạn quyền ngoài phiên. [Kết quả cuối](evidence/final-aws-27-12.json)
 
 Lần bàn giao tiếp theo có thể chạy [quy trình kiểm tra và dừng máy](van-hanh.md). Không xóa stack hoặc bucket khi còn cần tra cứu minh chứng.
+
+## Đối chiếu ngày 28/12/2026
+
+Máy demo đã dừng. API và DynamoDB cùng về 0 máy. Hai vùng không còn EC2 chạy. Giữ hai stack, bucket và ổ gp3. Lịch chính vẫn ENABLED, có thể gặp SCP ngoài phiên. Academy xác nhận Terminated, mức sử dụng 0,20/50 USD. [Minh chứng AWS](nghiem-thu-28-12.md)

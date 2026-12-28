@@ -1,8 +1,14 @@
 # Đề tài 655 · Triển khai và đối chiếu hệ thống
 
-**Ngày 27/12/2026 · us-east-1** · [Sơ đồ](bao-cao-tong-ket.md#kiến-trúc) · [Số liệu đã lược thông tin cá nhân](evidence/aws-27-12.json) · [Bàn giao](ban-giao.md)
+**Cập nhật 28/12/2026 · us-east-1** · [Sơ đồ](bao-cao-tong-ket.md#kiến-trúc) · [Số liệu đã lược thông tin cá nhân](evidence/aws-27-12.json) · [Bàn giao](ban-giao.md)
 
-## Hai chức năng mới
+## Biểu đồ và lịch sử
+
+Mặc định hiển thị bảy ngày UTC tính cả hôm nay. Khoảng ngày là [đầu, cuối), tối đa 31 ngày. Làm mới tải số lượng gần nhất và chi phí từ cache. Xem lịch sử tải riêng chỉ số đã chọn. Tải thêm lượt cũ nối trang vào đồ thị. Đổi ngày, token hoặc nguồn làm mất hiệu lực trang cũ.
+
+API cũ với `history=1` giữ giới hạn 100 bản ghi mỗi nguồn. Dashboard dùng `history=1&source=EC2` hoặc RDS, EKS, SAGEMAKER. Reader đọc giảm dần, tối đa 100 mục còn hạn mỗi trang. Nếu còn trang, truyền lại `before` bằng URLSearchParams để mã hóa dấu #. Khóa phân vùng do máy chủ xác định. Sai nguồn, định dạng hoặc ngày ngoài khoảng trả 400. [Cách kiểm tra trên AWS](nghiem-thu-28-12.md)
+
+## Chi tiết EC2 và cảnh báo chi phí
 
 - Bấm Làm mới và xem bảng dưới các thẻ tài nguyên để biết tên, Instance ID và loại máy đang chạy tại thời điểm kiểm kê. Bộ thu thập loại trùng theo ID, lưu tối đa 100 dòng chi tiết nhưng đếm toàn bộ máy chạy. Snapshot cũ chỉ có số lượng. Tên máy được hiển thị bằng textContent, không ghép vào HTML. Tránh thông tin cá nhân trong tag Name.
 - Lambda Cost lấy UnblendedCost của toàn tài khoản từ ngày 1 đến ngày hiện tại theo UTC. Ngưỡng 10 USD áp dụng cho cả tháng đang xem, độc lập với số ngày người dùng lọc. Chỉ xét sau khi đọc hết trang với đơn vị USD. Hết hạn mức 3 trang/ngày hoặc lỗi thì giữ snapshot tốt trước đó. Kiểm tra nhãn dữ liệu cũ và giờ UTC. Số liệu có thể điều chỉnh, không phải hóa đơn cuối cùng.
@@ -68,7 +74,7 @@ Inventory phát SNS FIFO cho SQS và ghi alert_publish. Cost ghi cost_threshold.
 
 Ở lượt 18:41 giờ Việt Nam, thư [TEST] xác nhận khâu gửi và chống lặp trên AWS. Lượt 19:26 bên dưới kiểm tra thêm điều kiện 10 USD bằng dữ liệu mô phỏng trên AWS, tách riêng khỏi bảng thật. Chi phí thực tế của tài khoản vẫn dưới ngưỡng.
 
-Để kiểm tra lịch khi Lab đang hoạt động, xem log Cost sau 08:30, lọc cost_complete có trigger aws.events. So versionKey trong log với SNAP# cùng phiên bản ở PK COST#LAB_ACCOUNT#YYYY-MM. Kiểm tra Invocations, Errors và AsyncEventsDropped trong cùng phút. Nếu không có log thành công, ghi thiếu bằng chứng và xem quyền LabRole, trạng thái phiên, lịch và target trước khi kết luận.
+Để kiểm tra lịch khi Lab đang hoạt động, xem log Cost sau 12:00 giờ Việt Nam (05:00 UTC), lọc cost_complete có trigger aws.events. So versionKey trong log với SNAP# cùng phiên bản ở PK COST#LAB_ACCOUNT#YYYY-MM. Kiểm tra Invocations, Errors và AsyncEventsDropped trong cùng phút. Nếu không có log thành công, ghi thiếu bằng chứng và xem quyền LabRole, trạng thái phiên, lịch và target trước khi kết luận.
 
 ## Quản lý lịch theo phiên Lab
 
@@ -97,17 +103,21 @@ python3 tuan_4/lab_schedules.py resume --apply
 python3 tuan_4/lab_schedules.py status
 ```
 
-Kiểm tra cả hai lịch `ENABLED` và giờ snapshot sau lượt chạy kế tiếp. Khoảng tạm dừng thiếu snapshot và cảnh báo mới. Nếu lỡ mốc 08:30, bật lại lịch không tự thu bù. Với yêu cầu giám sát liên tục, giữ lịch bật và chuyển mã sự kiện T08 cho quản trị viên AWS Academy.
+Kiểm tra cả hai lịch `ENABLED` và giờ snapshot sau lượt chạy kế tiếp. Khoảng tạm dừng thiếu snapshot và cảnh báo mới. Nếu lỡ mốc 12:00, bật lại lịch không tự thu bù. Với yêu cầu giám sát liên tục, giữ lịch bật và chuyển mã sự kiện T08 cho quản trị viên AWS Academy.
 
 Lệnh áp dụng dùng lại mẫu CloudFormation hiện có và giữ các tham số ngoài `ScheduleState`, `CostScheduleState`. Nếu hai lịch khác trạng thái, target sai hoặc cập nhật lỗi, xem CloudFormation → Events và EventBridge → Targets trước khi thử lại. Chạy lại `tuan_2/deploy.sh` sẽ bật cả hai lịch.
 
 **Phạm vi kiểm thử.** [Năm ca ngoại tuyến](test_lab_schedules.py) kiểm tra chế độ chỉ đọc, tạm dừng và bật lại, trạng thái không đồng nhất, sai target và cập nhật chưa có hiệu lực. Ngày 27/12 đã chạy `pause --apply` và `resume --apply` trên stack thật. Xác nhận cả hai lịch DISABLED lúc 22:42:55 và ENABLED lúc 22:43:27 giờ Việt Nam. Mỗi lần kiểm tra đối chiếu cả target lẫn biểu thức lịch. [Minh chứng](evidence/final-aws-27-12.json)
 
+## Lịch Cost lúc 12 giờ
+
+Từ ngày 28/12/2026, rule chính CostRule của stack learner-lab-ops-week2 chạy hằng ngày lúc 12:00 giờ Việt Nam (05:00 UTC, `cron(0 5 * * ? *)`). Mở Lab trước giờ chạy và kiểm tra hai lịch ENABLED. Khi đã có log, chạy `python3 tuan_4/check_cost_schedule.py` từ thư mục dự án trên CloudShell. Không gọi Cost thủ công trong lúc đối chiếu. Đổi giờ giúp kiểm thử trong phiên Lab, không thay đổi SCP hay tự động mở Lab.
+
 ## Đối chiếu lịch Cost lúc 08:30
 
 **Sự cố ngày 20/12, giờ Việt Nam.** EventBridge kích hoạt đúng lịch. CloudTrail ghi nhận chính sách kiểm soát dịch vụ (SCP) của tổ chức chặn quyền `kms:Decrypt` của `LabRole`. Lambda Cost không tạo được snapshot cho lượt này.
 
-**Kết quả kiểm tra lại ngày 27/12.** Lúc 19:28, [lịch thử chạy một lần](evidence/cost-integration-27-12.json) tự gọi đúng hàm Cost. API trả 200, khớp thời gian và số tiền trong DynamoDB. Lúc 22:43, [cả hai lịch đã bật lại](evidence/final-aws-27-12.json) sau khi thử tạm dừng theo phiên. Chưa có bằng chứng một lượt 08:30 hoàn tất thành công.
+**Kết quả kiểm tra lại ngày 27/12.** Lúc 19:28, [lịch thử chạy một lần](evidence/cost-integration-27-12.json) tự gọi đúng hàm Cost. API trả 200, khớp thời gian và số tiền trong DynamoDB. Lúc 22:43, [cả hai lịch đã bật lại](evidence/final-aws-27-12.json) sau khi thử tạm dừng theo phiên. Ngày 28/12, [CloudTrail ghi ba lần SCP từ chối](nghiem-thu-28-12.md) lúc 08:30, 08:31, 08:33. Lần chạy thủ công trong Lab thành công. Không có bằng chứng thành công ở giờ cũ. [Lượt tự động 12:00 ngày 28/12](evidence/cost-noon-28-12.png) đã hoàn tất trong phiên Lab.
 
 | Ngày 20/12 (UTC+7) | Chỉ số CloudWatch | Đối chiếu với CloudTrail |
 | --- | --- | --- |
@@ -122,7 +132,7 @@ Ngày 22/12, CloudTrail ghi thêm ba lượt từ chối tương tự, ngoài c�
 
 ## Kiểm thử tích hợp tối 27/12
 
-Ngày 27/12/2026, lịch EventBridge chạy một lần lúc 12:28 UTC gọi hàm Cost thật. CloudWatch ghi `cost_complete` với `trigger=aws.events`. Bản ghi SNAP# và LATEST khớp phiên bản. API trả 200 và khớp tổng chi phí tháng cùng thời điểm 12:28:45.742 UTC. Lịch chính vẫn là `cron(30 1 * * ? *)`. Kết quả này chỉ xác minh luồng tự động ở giờ thử.
+Ngày 27/12/2026, lịch EventBridge chạy một lần lúc 12:28 UTC gọi hàm Cost thật. CloudWatch ghi `cost_complete` với `trigger=aws.events`. Bản ghi SNAP# và LATEST khớp phiên bản. API trả 200 và khớp tổng chi phí tháng cùng thời điểm 12:28:45.742 UTC. Lịch chính tại thời điểm đó là `cron(30 1 * * ? *)`. Kết quả này chỉ xác minh luồng tự động ở giờ thử.
 
 Trong ca tích hợp riêng, hai Lambda và một bảng DynamoDB tạm sử dụng mã thu thập và chuyển tiếp của dự án. Dữ liệu lũy kế mô phỏng đi vào hàm `cost_snapshot` thay cho kết quả Cost Explorer. CloudWatch Logs chuyển hai sự kiện đạt ngưỡng cho Lambda relay. Khóa tháng lưu Message ID ở mốc 10 USD. Lượt 11 USD ghi `cost_email_duplicate`. Gmail nhận đúng thư thử mang phiên bản của mốc 10 USD. [Dữ liệu và mã đối chiếu](evidence/cost-integration-27-12.json)
 
@@ -144,7 +154,7 @@ Trong tuan_2 của bản mã đầy đủ, chạy `python3 test_email_aws.py` đ
 
 ## Kiểm tra cục bộ và dọn máy
 
-Từ gốc repo, chạy `python tuan_4/verify_project.py` với Python 3.11 trở lên, Node.js 22 trở lên và Git. Lệnh chạy kiểm tra nhanh Tuần 2, 9 kiểm thử hồi quy, 4 kiểm thử giao diện, 7 kiểm thử thông báo và 5 kiểm thử quản lý lịch. Lệnh cũng sinh hai mẫu CloudFormation, đối chiếu biên bản ngày 27/12 với cấu hình, kiểm tra sự hiện diện và định dạng hai ảnh JPEG, rồi rà mẫu bí mật trong văn bản. Quét mẫu không đọc nội dung hình ảnh, video hay kho nén. CI dùng cùng lệnh, không cần AWS credentials.
+Từ gốc repo, chạy `python tuan_4/verify_project.py` với Python 3.11 trở lên, Node.js 22 trở lên và Git. Lệnh chạy kiểm tra nhanh Tuần 2, 10 kiểm thử hồi quy, 6 kiểm thử giao diện, 7 kiểm thử thông báo và 6 kiểm thử quản lý và đối chiếu lịch. Lệnh cũng sinh hai mẫu CloudFormation, đối chiếu biên bản ngày 27/12 với cấu hình, kiểm tra sự hiện diện và định dạng hai ảnh JPEG, rồi rà mẫu bí mật trong văn bản. Quét mẫu không đọc nội dung hình ảnh, video hay kho nén. CI dùng cùng lệnh, không cần AWS credentials.
 
 Trong CloudShell ở thư mục tuan_2, chạy `python3 cleanup_demo.py` để chỉ kiểm kê. Muốn dừng máy, dùng `python3 cleanup_demo.py --stop ID_MAY_DEMO` với ID vừa kiểm tra. Script yêu cầu đúng một máy demo-dashboard-ec2 ở us-east-1 và không xóa ổ đĩa. Sau dừng, chạy `python3 check_lab.py --inventory`, xác nhận running 0, sau đó End Lab. Không dùng Reset Lab.
 

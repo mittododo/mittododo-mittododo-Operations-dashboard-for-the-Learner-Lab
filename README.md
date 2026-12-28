@@ -7,6 +7,8 @@
 
 Dashboard hiển thị EC2, RDS, SageMaker, EKS và chi phí tài khoản. Tại `us-east-1`, người dùng có thể xem tên, ID, loại EC2 đang chạy và nhận email khi số máy chạm ngưỡng hoặc chi phí lũy kế tháng đạt 10 USD.
 
+**[Nghiệm thu 28/12](tuan_4/nghiem-thu-28-12.md)** · Dashboard S3 có ba biểu đồ, đã đọc 143 lượt EC2 qua hai trang. Email khớp snapshot, máy demo đã dừng. [Lịch Cost chính lúc 12:00](tuan_4/evidence/cost-noon-28-12.png) tự chạy thành công sau khi chuyển từ 08:30 sang 12:00 giờ Việt Nam.
+
 [Chạy và kiểm tra dự án](tuan_4/van-hanh.md) · [Minh chứng demo](tuan_4/README.md#video-demo) · [Sơ đồ kiến trúc](tuan_4/bao-cao-tong-ket.md#kiến-trúc)
 
 | Tài liệu | Nội dung |
@@ -45,7 +47,7 @@ Dashboard hiển thị EC2, RDS, SageMaker, EKS và chi phí tài khoản. Tại
 
 - Dashboard hiển thị tên, ID và loại máy EC2 đang chạy. Ngày 27/12, API và DynamoDB cùng ghi nhận số máy giảm từ 1 về 0 sau khi dừng máy demo.
 - Gmail nhận cảnh báo khi EC2 thật chạm ngưỡng 1 máy. Với ngưỡng chi phí 10 USD, hai lần gọi gửi thử cùng khóa tạo một thư. Chi phí thực tế vẫn dưới ngưỡng.
-- [Điều tra T08](tuan_4/bien-ban-t08.md) ngày 27/12 xác nhận chính sách kiểm soát dịch vụ (SCP) chặn `kms:Decrypt` trong các mốc lỗi ngày 19–20/12. Inventory đã thu lại dữ liệu. Lịch thử Cost lúc 19:28 ngày 27/12 tạo snapshot khớp API. Chưa ghi nhận snapshot thành công từ lịch chính 08:30.
+- [Điều tra T08](tuan_4/bien-ban-t08.md) ngày 27/12 xác nhận chính sách kiểm soát dịch vụ (SCP) chặn `kms:Decrypt` trong các mốc lỗi ngày 19–20/12. Inventory đã thu lại dữ liệu. Lịch thử Cost lúc 19:28 ngày 27/12 tạo snapshot khớp API. Lịch cũ 08:30 gặp giới hạn SCP. Từ 28/12, lịch chính chạy lúc 12:00 trong phiên Lab đã được kiểm chứng.
 - [25/25 ca kiểm thử cục bộ](tuan_4/evidence/local-tests-27-12.txt) đạt. [Cả hai lịch đã được tạm dừng rồi bật lại](tuan_4/evidence/final-aws-27-12.json). Hai vùng đã kiểm kê đều có 0 EC2 đang chạy khi kết thúc phiên Lab.
 
 [Báo cáo Tuần 4](tuan_4/bao-cao-tong-ket.md) · [Kết quả AWS ngày 27/12](tuan_4/evidence/aws-27-12.json) · [Chi phí và bàn giao](tuan_4/ban-giao.md)

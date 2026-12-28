@@ -20,6 +20,11 @@ table{border-collapse:collapse;width:100%;background:white}th,td{padding:8px;tex
 .budget{padding:12px 16px;border-left:4px solid #7954B3;background:#E9E4F5;color:#302840}
 .reached{background:#fff0ee;border-color:#b63a45;color:#81232b}
 progress{accent-color:#7954B3}
+body{background:#f8f7fc;color:#302840}
+button{background:#654195}select{font:inherit;padding:9px;border-radius:6px}
+.plot{overflow-x:auto}svg{display:block;width:100%;min-width:690px;fill:#403653;font:14px system-ui}
+.detail h2{font-size:1.15rem;margin:0 0 10px;color:#603994}
+.controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
 </style>
 <main>
 <h1>Vận hành AWS Learner Lab</h1>
@@ -30,14 +35,126 @@ progress{accent-color:#7954B3}
 <p id="status" role="status"></p>
 <h2>Tài nguyên theo nguồn</h2><section class="grid" id="inventory"></section>
 <section id="machines" aria-live="polite"></section>
-<h2>Chi phí ước tính theo ngày</h2><div id="cost"></div>
+<section class="detail"><h2>Số lượng theo snapshot gần nhất</h2>
+<div class="plot" id="overview"></div><p>Đơn vị theo từng loại tài nguyên · Dấu — là thiếu dữ liệu. Xem độ mới trên từng thẻ.</p></section>
+<section class="detail"><h2>Lịch sử tài nguyên · UTC</h2>
+<div class="controls"><select id="metric" aria-label="Chọn chỉ số lịch sử">
+<option value="EC2.running">EC2 · Running</option><option value="RDS.available">RDS · Available</option>
+<option value="SAGEMAKER.endpoints">SageMaker · Endpoints</option><option value="SAGEMAKER.notebooks">SageMaker · Notebooks</option>
+<option value="EKS.active">EKS · Active</option></select>
+<button id="load">Xem lịch sử</button><button id="more" hidden>Tải thêm lượt cũ</button></div>
+<p id="note" role="status"></p><div class="plot" id="timeline"></div></section>
+<section class="detail"><h2>Chi phí ước tính theo ngày · USD</h2>
+<div class="plot" id="spending"></div><p>Ngày thiếu dữ liệu được đánh dấu —. Xem trạng thái cache và số liệu gốc bên dưới.</p></section><div id="cost"></div>
 </main>
 <script>
 const endpoint = '__API_URL__';
 const by = id => document.getElementById(id);
 const make = (tag,text) => { const el=document.createElement(tag); el.textContent=text; return el; };
-const today=new Date(), yesterday=new Date(today); yesterday.setUTCDate(today.getUTCDate()-1);
-by('start').value=yesterday.toISOString().slice(0,10); by('end').value=today.toISOString().slice(0,10);
+const isoDay=offset=>new Date(Date.now()+offset*86400000).toISOString().slice(0,10);
+by('start').value=isoDay(-6); by('end').value=isoDay(1);
+const metrics={EC2:['running'],RDS:['available'],SAGEMAKER:['endpoints','notebooks'],EKS:['active']};
+const svgNode=(tag,attrs,text='')=>{
+  const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [key,val] of Object.entries(attrs)) el.setAttribute(key,val);
+  el.textContent=text;
+  return el;
+};
+function chart(id,label,points,line=false){
+  const box=by(id);
+  box.replaceChildren();
+  const valid=points.filter(p=>Number.isFinite(p.v));
+  if(!valid.length){box.append(make('p','Chưa có dữ liệu để vẽ biểu đồ.'));return;}
+  const fmt=n=>Number(n.toPrecision(5)).toString();
+  const lo=Math.min(0,...valid.map(p=>p.v)),hi=Math.max(0,...valid.map(p=>p.v))||(lo<0?0:1);
+  const y=v=>174-141*(v-lo)/(hi-lo);
+  const svg=svgNode('svg',{viewBox:'0 0 900 218',role:'img','aria-label':label});
+  const add=(tag,a,t)=>{const el=svgNode(tag,a,t);svg.append(el);return el;};
+  for(const v of new Set([lo,0,hi])){
+    add('line',{x1:85,x2:876,y1:y(v),y2:y(v),stroke:v===0?'#897a9e':'#e1daef'});
+    add('text',{x:78,y:y(v)+5,'text-anchor':'end'},fmt(v));
+  }
+  const step=780/points.length, first=points[0].t, last=points.at(-1).t;
+  let prev, labelX=-Infinity;
+  for(const [i,p] of points.entries()){
+    const x=line?(last===first?485:141+680*(p.t-first)/(last-first)):90+step*(i+.5);
+    if(line?(i===points.length-1||x-labelX>135&&x<690):i%Math.ceil(points.length/10)===0){
+      add('text',{x,y:204,'text-anchor':'middle'},p.name);
+      labelX=x;
+    }
+    if(!Number.isFinite(p.v)){
+      add('text',{x,y:104,'text-anchor':'middle'},'—');prev=null;continue;
+    }
+    const h=y(p.v),fill=p.v<0?'#ae4654':'#7954b3';
+    let mark;
+    if(line){
+      if(prev && p.t-prev.t<=20*60000) add('line',{x1:prev.x,y1:prev.h,x2:x,y2:h,stroke:fill,'stroke-width':2});
+      mark=add('circle',{cx:x,cy:h,r:3.6,fill});
+      prev={x,h,t:p.t};
+    }else{
+      const w=Math.min(84,step*.63);
+      mark=add('rect',{x:x-w/2,y:Math.min(h,y(0))-Number(p.v===0),width:w,height:Math.max(2,Math.abs(y(0)-h)),rx:2,fill});
+      if(points.length<=8)add('text',{x,y:h-8,'text-anchor':'middle'},fmt(p.v));
+    }
+    mark.append(svgNode('title',{},p.tip+' · '+p.v));
+  }
+  box.append(svg);
+}
+let cursor=null, samples=[], activeQuery='';
+function resetHistory(){
+  samples=[];cursor=null;activeQuery='';
+  by('more').hidden=true;by('timeline').replaceChildren();by('note').textContent='';
+}
+function drawHistory(){
+  const metric=by('metric').value.split('.')[1];
+  const rows=samples.map(s=>({name:s.scheduledAt.slice(5,16).replace('T',' '),t:Date.parse(s.scheduledAt),
+    tip:s.scheduledAt+' · '+metric,v:s.counts[metric]==null?NaN:Number(s.counts[metric])})).sort((a,b)=>a.t-b.t);
+  chart('timeline','Lịch sử '+by('metric').value+' theo UTC',rows,true);
+  by('note').textContent=rows.length+' snapshot · '+(cursor?'Còn trang cũ hơn. ':'Đã đọc hết khoảng chọn. ')+
+    'Đường ngắt khi hai lượt cách nhau hơn 20 phút.';
+  by('more').hidden=!cursor;
+}
+function params(){
+  return new URLSearchParams({region:'us-east-1',startDate:by('start').value,endDate:by('end').value});
+}
+async function read(qs){
+  const response=await fetch(endpoint+'?'+qs,{headers:{Authorization:'Bearer '+by('token').value},cache:'no-store'});
+  if(!response.ok) throw new Error('API phản hồi HTTP '+response.status);
+  return response.json();
+}
+let revision=0;
+function clearView(){
+  revision++;
+  resetHistory();
+  for(const id of ['inventory','machines','cost','overview','spending']) by(id).replaceChildren();
+  by('status').textContent='';
+}
+for(const id of ['start','end','token']) by(id).addEventListener('input',clearView);
+by('metric').addEventListener('change',resetHistory);
+async function loadPage(more){
+  if(!more) resetHistory();
+  const qs=params(),source=by('metric').value.split('.')[0];
+  qs.set('history','1');qs.set('source',source);
+  if(more && (!cursor || activeQuery!==qs.toString()))return;
+  activeQuery=qs.toString();
+  if(more)qs.set('before',cursor);
+  const current=revision, key=activeQuery;
+  by('load').disabled=by('more').disabled=true;
+  by('note').textContent='Đang đọc lịch sử…';
+  try{
+    const data=await read(qs);
+    if(current!==revision || key!==activeQuery)return;
+    const page=data.inventoryHistory[source];
+    if(page.truncated && !page.before) throw new Error('API chưa hỗ trợ phân trang.');
+    samples.push(...page.snapshots);
+    cursor=page.before;
+    drawHistory();
+  }catch(err){
+    if(current===revision && key===activeQuery){clearView();by('note').textContent=err.message;}
+  }finally{by('load').disabled=by('more').disabled=false;}
+}
+by('load').addEventListener('click',()=>loadPage(false));
+by('more').addEventListener('click',()=>loadPage(true));
 const state={OK:'Đã cập nhật',EMPTY:'Không có tài nguyên',STALE:'Dữ liệu cũ',NO_DATA:'Chưa có snapshot',ERROR:'Lỗi nguồn',PARTIAL:'Dữ liệu chưa đầy đủ'};
 function showMachines(item, region) {
   const section = by('machines');
@@ -64,6 +181,16 @@ function showMachines(item, region) {
 }
 function show(data) {
   showMachines(data.inventory.EC2, data.region);
+  const labels=['EC2','RDS','SM endpoints','SM notebooks','EKS'];
+  const totals=Object.entries(metrics).flatMap(([src,keys])=>keys.map(k=>data.inventory[src]?.data?.[k]));
+  chart('overview','Số lượng tài nguyên',totals.map((v,i)=>({name:labels[i],tip:labels[i],v:v==null?NaN:Number(v)})));
+  const days=new Map(Object.values(data.cost).flatMap(m=>m.days.map(d=>[d.day,d])));
+  const costs=[];
+  for(let t=Date.parse(by('start').value);t<Date.parse(by('end').value);t+=86400000){
+    const day=new Date(t).toISOString().slice(0,10), row=days.get(day);
+    costs.push({name:day.slice(5),tip:day+' USD',v:row?.unit==='USD' && row.amount!=null?Number(row.amount):NaN});
+  }
+  chart('spending','Chi phí theo ngày UTC, USD',costs);
   by('inventory').replaceChildren();
   for (const [name,item] of Object.entries(data.inventory)) {
     const card=make('article',''); card.append(make('h3',name),make('p',state[item.status] || item.status));
@@ -82,7 +209,7 @@ function show(data) {
     by('cost').append(make('h3',month),make('p',(state[item.status]||item.status)+(item.observedAt?' · '+item.observedAt:'')));
     if(item.monthUsd != null){
       const notice = make('p','Lũy kế từ đầu tháng đến lần cập nhật · '+
-        Number(item.monthUsd).toFixed(4)+' USD / '+item.thresholdUsd+' USD · '+
+        Number(item.monthUsd).toFixed(4).replace(/^-0[.]0000$/,'0.0000')+' USD / '+item.thresholdUsd+' USD · '+
         (item.reached?'Đã chạm ngưỡng':'Dưới ngưỡng'));
       notice.className = item.reached ? 'budget reached' : 'budget';
       by('cost').append(notice);
@@ -94,15 +221,16 @@ function show(data) {
   }
 }
 by('query').addEventListener('submit',async event=>{
-  event.preventDefault(); const button=event.submitter; button.disabled=true; by('status').textContent='Đang đọc snapshot…';
-  const qs=new URLSearchParams({region:'us-east-1',startDate:by('start').value,endDate:by('end').value});
+  event.preventDefault(); const button=event.submitter; button.disabled=true;
+  clearView();
+  const current=revision;
+  by('status').textContent='Đang đọc snapshot…';
   try{
-    const response=await fetch(endpoint+'?'+qs,{headers:{Authorization:'Bearer '+by('token').value},cache:'no-store'});
-    if(!response.ok) throw new Error('API phản hồi HTTP '+response.status);
-    show(await response.json()); by('status').textContent='Đã tải dữ liệu.';
+    const data=await read(params());
+    if(current!==revision)return;
+    show(data); by('status').textContent='Đã tải dữ liệu.';
   }catch(error){
-    for (const id of ['inventory','machines','cost']) by(id).replaceChildren();
-    by('status').textContent=error.message;
+    if(current===revision){clearView();by('status').textContent=error.message;}
   }finally{button.disabled=false;}
 });
 </script>
