@@ -4,7 +4,7 @@
 
 Trần Hữu Thành Đô · 24110012 · AWS Academy Learner Lab · us-east-1 · 28/12/2026
 
-[Nội dung Projects-FIT](Projects-FIT.md) · [Báo cáo nộp](bao-cao-nop.md) · [Báo cáo tổng kết](bao-cao-tong-ket.md) · [Kiến trúc](bao-cao-tong-ket.md#kiến-trúc) · [Nhật ký](worklog.md) · [Hướng dẫn vận hành](van-hanh.md)
+[Báo cáo nộp](bao-cao-nop.md) · [Báo cáo tổng kết](bao-cao-tong-ket.md) · [Kiến trúc](bao-cao-tong-ket.md#kiến-trúc) · [Nhật ký](worklog.md) · [Hướng dẫn vận hành](van-hanh.md)
 
 Dashboard đọc dữ liệu đã lưu trong DynamoDB. Khi hai lịch bật, Inventory kiểm kê bốn dịch vụ mỗi 15 phút và Cost cập nhật lúc 12:00 giờ Việt Nam. Trong lần thử ngày 27/12, cả 10 lượt làm mới trả HTTP 200 trong 430–461 ms. Bộ đếm truy vấn Cost Explorer giữ nguyên ở 2.
 
