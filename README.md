@@ -12,7 +12,7 @@ Dashboard hiển thị EC2, RDS, SageMaker, EKS và chi phí tài khoản. Tại
 
 **[Nghiệm thu 28/12](tuan_4/nghiem-thu-28-12.md)** · Dashboard S3 có ba biểu đồ, đã đọc 143 lượt EC2 qua hai trang. Email khớp snapshot, máy demo đã dừng. [Lịch Cost chính lúc 12:00](tuan_4/evidence/cost-noon-28-12.png) tự chạy thành công sau khi chuyển từ 08:30 sang 12:00 giờ Việt Nam.
 
-[Chạy và kiểm tra dự án](tuan_4/van-hanh.md) · [Minh chứng demo](tuan_4/README.md#video-demo) · [Sơ đồ kiến trúc](tuan_4/bao-cao-tong-ket.md#kiến-trúc)
+[Chạy và kiểm tra dự án](tuan_4/van-hanh.md) · [Minh chứng demo](tuan_4/README.md#demo.md) · [Sơ đồ kiến trúc](tuan_4/bao-cao-tong-ket.md#kiến-trúc)
 
 | Tài liệu | Nội dung |
 | --- | --- |
