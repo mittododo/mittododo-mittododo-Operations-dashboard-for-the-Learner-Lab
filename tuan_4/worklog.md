@@ -8,7 +8,7 @@ Em phụ trách đề tài cá nhân, từ lựa chọn tình huống kiểm th�
 
 
 
-| STT | Mốc tháng 12/2026 | Công việc cần xác nhận | Giờ | Phút | Minh chứng |
+| STT | Mốc tháng 12/2026 | Công việc | Giờ | Phút | Minh chứng |
 |---:|---|---|---:|---:|---|
 | 1 | 22, 27–28/12 | Điều tra T08, đối chiếu các mốc lỗi Inventory và Cost với CloudWatch và CloudTrail | 2 | 0 | [Biên bản](bien-ban-t08.md) · [CSV](evidence/Tuan_4_T08_ket_qua.csv) |
 | 2 | 22, 27–28/12 | Kiểm tra lịch EventBridge, snapshot DynamoDB, phản hồi API, quyền S3 và thao tác làm mới dashboard | 1 | 30 | [Hai chu kỳ](evidence/week4-cadence.json) · [Kết quả AWS](evidence/final-aws-27-12.json) |
