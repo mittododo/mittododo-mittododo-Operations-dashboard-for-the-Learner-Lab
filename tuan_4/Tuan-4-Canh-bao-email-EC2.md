@@ -35,7 +35,7 @@ flowchart LR
 
 ## Đối chiếu ngày 28/12/2026
 
-Email thực nhận có cùng thời gian quan sát 04:21:57.869 UTC và phiên bản với lượt Inventory 04:21:55.454Z. Đây là lần đối chiếu riêng sau video ngày 26/12. [Minh chứng AWS](nghiem-thu-28-12.md)
+Email thực nhận có cùng thời gian quan sát 04:21:57.869 UTC và phiên bản với lượt Inventory 04:21:55.454Z. Đây là lượt kiểm thử độc lập trên AWS. [Minh chứng AWS](nghiem-thu-28-12.md)
 
 ## Thư trong video nộp ngày 28/12
 

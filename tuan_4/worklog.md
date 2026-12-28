@@ -6,9 +6,9 @@ Sinh viên phụ trách đề tài 655, lựa chọn tình huống kiểm thử,
 | --- | --- | --- | --- |
 | 22/12 | Đối chiếu T08, xem xét giả thuyết phiên Lab kết thúc giữa chừng | Tổng hợp metric, kiểm tra JSON, lập biên bản ban đầu | [T08](bien-ban-t08.md) · [Nghiệm thu](evidence/week4-acceptance.json) |
 | 22/12 | Chuẩn bị nội dung báo cáo và kịch bản demo | Soạn sơ đồ, tính dự toán, chạy kiểm thử và tổng hợp kết quả | [Chi phí](chi-phi-thang.md) · [Hai chu kỳ](evidence/week4-cadence.json) |
-| 26/12 | Xác nhận đăng ký SNS, quay và thuyết minh luồng bật, dừng EC2 | Hỗ trợ kịch bản, cấu hình cảnh báo, kiểm tra log và thư | [Các cảnh trong video](README.md#video-demo) |
-| 27/12 | Chọn ngưỡng 10 USD, xem lại video, yêu cầu điều chỉnh phụ đề, âm lượng và làm rõ nguyên nhân T08 | Hỗ trợ dựng video, sửa mã, triển khai, kiểm tra CloudTrail, kiểm thử chống gửi trùng | [Kết quả AWS](evidence/final-aws-27-12.json) · [Thử ngưỡng](evidence/cost-integration-27-12.json) |
-| 28/12 | Đối chiếu nhận xét chấm thử với yêu cầu đề tài, xác nhận thời gian T08 và demo | Bổ sung biểu đồ, phân trang, thử trên S3, đối chiếu email, kiểm kê, dựng phụ lục video và xác minh [lịch Cost 12:00](evidence/cost-noon-28-12.png) theo yêu cầu đổi giờ | [Nghiệm thu](nghiem-thu-28-12.md) |
+| 26/12 | Xác nhận đăng ký SNS và kiểm tra luồng bật, dừng EC2 | Hỗ trợ kịch bản, cấu hình cảnh báo, kiểm tra log và thư | [Kiểm thử EC2 và SNS](Tuan-4-Canh-bao-email-EC2.md) |
+| 27/12 | Chọn ngưỡng 10 USD, yêu cầu làm rõ nguyên nhân T08 | Hỗ trợ sửa mã, triển khai, kiểm tra CloudTrail, kiểm thử chống gửi trùng | [Kết quả AWS](evidence/final-aws-27-12.json) · [Thử ngưỡng](evidence/cost-integration-27-12.json) |
+| 28/12 | Đối chiếu nhận xét chấm thử với yêu cầu đề tài, xác nhận thời gian T08 và demo, quay và thuyết minh AWS-24110012.mp4 | Bổ sung biểu đồ, phân trang, thử trên S3, đối chiếu email, kiểm kê, canh phụ đề và cân bằng âm lượng và xác minh [lịch Cost 12:00](evidence/cost-noon-28-12.png) theo yêu cầu đổi giờ | [Nghiệm thu](nghiem-thu-28-12.md) |
 
 ## Thời lượng trực tiếp
 

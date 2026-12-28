@@ -2,12 +2,12 @@
 
 ## Tình trạng theo lần kiểm tra gần nhất
 
-Sau khi quay demo buổi tối 28/12, giao diện AWS Academy hiển thị **Terminated**, đồng hồ **00:00** và mức sử dụng **0,20/50 USD**. Chỉ số ngân sách có thể cập nhật chậm. Trạng thái phiên không xác nhận trạng thái từng quy tắc EventBridge.
+Sau khi quay demo ngày 28/12, giao diện AWS Academy hiển thị **Terminated**, đồng hồ **00:00** và mức sử dụng **0,20/50 USD**. Chỉ số ngân sách có thể cập nhật chậm. Trạng thái phiên không xác nhận trạng thái từng quy tắc EventBridge.
 
 | Hạng mục | Kết quả lưu được | Khi mở lại |
 |---|---|---|
-| EC2 | Chiều 28/12, hai vùng có 0 máy chạy. [Video buổi tối](evidence/demo-0916.png) xác nhận 0 máy tại us-east-1 lúc 19:29:21 giờ Việt Nam. | Kiểm tra cả hai vùng vì Start Lab có thể khởi động lại máy. |
-| EventBridge và CloudWatch | Phiên chiều kết thúc với hai lịch DISABLED và bốn alarm OK. Video buổi tối không xác nhận lại trạng thái cuối phiên của hai lịch. | Đọc trạng thái trước khi bật lại. Kiểm tra lần chạy kế tiếp của Inventory và Cost. |
+| EC2 | Chiều 28/12, hai vùng có 0 máy chạy. [Thẻ EC2 tại 09:16](evidence/demo-0916.png) xác nhận 0 máy tại us-east-1 lúc 19:29:21 giờ Việt Nam. | Kiểm tra cả hai vùng vì Start Lab có thể khởi động lại máy. |
+| EventBridge và CloudWatch | Phiên chiều kết thúc với hai lịch DISABLED và bốn alarm OK. Video không hiển thị trạng thái hai lịch khi kết thúc phiên. | Đọc trạng thái trước khi bật lại. Kiểm tra lần chạy kế tiếp của Inventory và Cost. |
 | Hạ tầng giữ lại | Hai stack và bucket riêng tư phục vụ bảo vệ. Ổ gp3 8 GiB gắn với máy demo vẫn có thể phát sinh phí. | Đối chiếu Project và Owner trước khi dọn. |
 | Ngân sách | [Academy](evidence/end28.png) ghi 0,20/50 USD trong ngày 28/12. | Ghi số cuối đợt sau phiên cuối cùng. |
 
@@ -35,7 +35,7 @@ Ngày 26/12, bổ sung stack `learner-lab-ops-ec2-email` trong `us-east-1`. Khi 
 2. So khớp danh sách theo Project/Owner với tài nguyên thực tế. Chỉ dọn tài nguyên thử hoặc tài nguyên đã xác nhận không cần bàn giao. Ca SNS xóa hai tin SQS đã khớp. Khi rà DynamoDB, kiểm tra mục `TEST#…` / `ALERT#COUNT` theo log của ca thử, vì mã tạo trạng thái riêng và không gắn TTL cho mục này.
 3. Đọc lại danh sách tài nguyên và trạng thái lịch. Ghi trạng thái sau dọn, lý do giữ từng mục, mốc kết thúc Lab và mức chi phí quan sát khi chốt.
 
-## Trạng thái sau demo
+## Kiểm thử EC2 ngày 26/12
 
 [Trước khi bật](evidence/ec2-truoc.png), [khi chạm ngưỡng](evidence/ec2-cham-nguong.png) và [sau khi dừng](evidence/ec2-sau.png) là ba ảnh từ đợt ngày 26/12 tại us-east-1.
 

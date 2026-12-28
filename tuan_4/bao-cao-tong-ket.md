@@ -53,7 +53,7 @@ flowchart TD
 
 Video **AWS-24110012.mp4** dài **09:39,63**. Ngày 28/12, thẻ EC2 tại us-east-1 hiển thị 0 máy lúc 11:27:53.237 UTC, 1 máy lúc 12:13:08.771 và 0 máy lúc 12:29:21.406. Thư ở phút 06:26 ghi 12:13:01.471 UTC. Mốc trong thư sớm hơn lần đọc trên dashboard 7,3 giây. [Mục lục và ảnh trích](demo.md)
 
-Trong lượt kiểm thử riêng ngày 26/12, dashboard ghi nhận 0 → 1 → 0 EC2 đang chạy tại các mốc 16:37:27, 16:42:20 và 16:52:50 UTC. Lượt giữa hiển thị cảnh báo. Khi dừng máy và kiểm kê lại, dashboard trở về dưới ngưỡng. [Trước](evidence/ec2-truoc.png) · [Chạm ngưỡng](evidence/ec2-cham-nguong.png) · [Sau](evidence/ec2-sau.png)
+Trong lần kiểm thử EC2 độc lập ngày 26/12, dashboard ghi nhận 0 → 1 → 0 EC2 đang chạy tại các mốc 16:37:27, 16:42:20 và 16:52:50 UTC. Lượt giữa hiển thị cảnh báo. Khi dừng máy và kiểm kê lại, dashboard trở về dưới ngưỡng. [Trước](evidence/ec2-truoc.png) · [Chạm ngưỡng](evidence/ec2-cham-nguong.png) · [Sau](evidence/ec2-sau.png)
 
 Ngày 27/12, truy vấn DynamoDB với `PK = INV#us-east-1#EC2` và `SK = LATEST` cho kết quả khớp với API cả về thời điểm và số máy đang chạy. Lúc 11:39:15 UTC có 1 máy. Sau khi dừng máy, lúc 11:40:44 UTC số máy về 0. [Kết quả đối chiếu](evidence/aws-27-12.json)
 
@@ -95,7 +95,7 @@ AWS chấp nhận cả hai mẫu CloudFormation. Hai mẫu khớp stack hiện h
 
 DynamoDB on-demand phù hợp với tải thưa. Với 300 lượt làm mới và 30 trang Cost Explorer trong 30 ngày, mô hình có máy demo và thư cảnh báo là 1,1944 USD. Bốn alarm và phần đọc ghi bổ sung tăng khoảng 0,4066 USD, đưa tổng lên **1,6010 USD/tháng** trước ưu đãi. Mức dùng toàn Lab trên Academy lần lượt là 0 USD ngày 22/12, 0,10 USD ngày 27/12 và **0,20/50 USD** tại lần quan sát ngày 28/12. [Chi phí tháng](chi-phi-thang.md)
 
-Phiên chiều 28/12 ghi nhận 0 EC2 chạy ở cả hai vùng, bốn alarm OK và hai lịch DISABLED trước End Lab. Video buổi tối xác nhận lại 0 EC2 tại us-east-1. Giữ hai stack, bucket và ổ gp3 8 GiB để phục vụ buổi bảo vệ. [Bàn giao và dọn tài nguyên](ban-giao.md)
+Phiên chiều 28/12 ghi nhận 0 EC2 chạy ở cả hai vùng, bốn alarm OK và hai lịch DISABLED trước End Lab. Tại phút 09:16, video ghi nhận 0 EC2 tại us-east-1. Giữ hai stack, bucket và ổ gp3 8 GiB để phục vụ buổi bảo vệ. [Bàn giao và dọn tài nguyên](ban-giao.md)
 
 ## AI hỗ trợ và phần sinh viên xác nhận
 
