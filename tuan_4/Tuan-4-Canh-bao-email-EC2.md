@@ -31,8 +31,12 @@ flowchart LR
 
 ![Thư SNS về EC2 tại us-east-1, thời điểm kiểm kê 16:02:05.959 UTC](evidence/email-ec2.png)
 
-Ảnh trích từ phút 06:25 của [video demo](README.md#video-demo). Trường Snapshot trong thư dùng để đối chiếu với phiên bản ở log group `/aws/lambda/learner-lab-ops-ec2-email-relay`. Thời điểm 16:02:05.959 UTC là giờ kiểm kê trong thư. Lượt kiểm kê lúc 16:42:20 UTC trên dashboard diễn ra sau đó.
+Ảnh này thuộc lượt thử ngày 26/12. Trường Snapshot trong thư dùng để đối chiếu với phiên bản ở log group `/aws/lambda/learner-lab-ops-ec2-email-relay`. Thời điểm 16:02:05.959 UTC là giờ kiểm kê trong thư. Lượt kiểm kê lúc 16:42:20 UTC trên dashboard diễn ra sau đó.
 
 ## Đối chiếu ngày 28/12/2026
 
 Email thực nhận có cùng thời gian quan sát 04:21:57.869 UTC và phiên bản với lượt Inventory 04:21:55.454Z. Đây là lần đối chiếu riêng sau video ngày 26/12. [Minh chứng AWS](nghiem-thu-28-12.md)
+
+## Thư trong video nộp ngày 28/12
+
+Ở phút 06:26 của [bản nộp](demo.md), thư báo 1 EC2, ngưỡng 1, cập nhật lúc 12:13:01.471 UTC. Thẻ EC2 lúc 06:00 ghi 12:13:08.771 UTC. Hai mốc cách nhau 7,3 giây. Để kiểm tra phiên bản khớp chính xác, dùng [thư của lượt 04:21:57 UTC](evidence/gmail28.png) và [log relay](evidence/metrics28.png).

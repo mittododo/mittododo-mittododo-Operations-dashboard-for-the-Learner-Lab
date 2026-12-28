@@ -2,11 +2,11 @@
 
 **Đề tài 655 · AWS Learner Lab · us-east-1 · Cập nhật 28/12/2026**
 
-Dashboard hiển thị trạng thái EC2, RDS, SageMaker, EKS và chi phí ước tính theo ngày. Hệ thống phát cảnh báo khi số EC2 đang chạy chuyển từ dưới ngưỡng sang đạt hoặc vượt ngưỡng. Ngưỡng demo là 1 máy. Mã và CloudFormation của stack chính nằm ở [Tuần 2](../tuan_2/README.md). Đợt kiểm thử ngày 22/12 sử dụng mã tại commit `862ec0a`.
+**Trần Hữu Thành Đô · MSSV 24110012**
 
-**Cập nhật 27/12.** Ngoài cảnh báo số máy, Lambda Cost kiểm tra tổng chi phí tháng UTC với ngưỡng 10 USD. Dashboard bổ sung danh sách EC2 đang chạy. [Đối chiếu bản triển khai](van-hanh.md)
+Dashboard hiển thị tài nguyên đang hoạt động, lịch sử kiểm kê và chi phí theo ngày. Lambda Inventory kiểm kê EC2, RDS, SageMaker và EKS mỗi 15 phút khi lịch bật. Lambda Cost cập nhật lúc 12:00 giờ Việt Nam. Người dùng có thể làm mới mà không gọi trực tiếp Cost Explorer. [Mã nguồn](../tuan_2/) · [Nhật ký](worklog.md)
 
-**[Kiểm tra 28/12](nghiem-thu-28-12.md).** Dashboard S3 hiển thị ba biểu đồ. Lịch sử EC2 trả 143 lượt qua hai trang. Thư khớp snapshot lúc 04:21:57 UTC. Lịch Cost 08:30 giờ Việt Nam tiếp tục gặp lệnh cấm giải mã của SCP. Lần gọi thủ công sau khi mở Lab đã cập nhật được cache. Sau khi đổi giờ, [lịch chính 12:00](evidence/cost-noon-28-12.png) tự tạo snapshot khớp API trong phiên Lab.
+**Kết quả ngày 28/12.** Hai stack hiện hữu cập nhật thành công. [Dashboard S3](nghiem-thu-28-12.md) có ba biểu đồ và trả 143 bản ghi EC2 qua hai trang. [Lịch Cost mới](evidence/cost-noon-28-12.png) tự tạo snapshot khớp API trong phiên Lab. [37/37 ca ngoại tuyến](evidence/verify-655.txt) đạt. Các đợt 12, 25 và 29 ca bên dưới là các phiên bản trước của bộ kiểm thử.
 
 ## Kiến trúc
 
@@ -51,7 +51,9 @@ flowchart TD
 
 ## Demo và đối chiếu
 
-Ngày 26/12, dashboard ghi nhận 0 → 1 → 0 EC2 đang chạy tại các mốc 16:37:27, 16:42:20 và 16:52:50 UTC. Lượt giữa hiển thị cảnh báo. Khi dừng máy và kiểm kê lại, dashboard trở về dưới ngưỡng. [Ảnh theo mốc video](README.md#video-demo)
+Video **AWS-24110012.mp4** dài **09:39,63**. Ngày 28/12, thẻ EC2 tại us-east-1 hiển thị 0 máy lúc 11:27:53.237 UTC, 1 máy lúc 12:13:08.771 và 0 máy lúc 12:29:21.406. Thư ở phút 06:26 ghi 12:13:01.471 UTC. Mốc trong thư sớm hơn lần đọc trên dashboard 7,3 giây. [Mục lục và ảnh trích](demo.md)
+
+Trong lượt kiểm thử riêng ngày 26/12, dashboard ghi nhận 0 → 1 → 0 EC2 đang chạy tại các mốc 16:37:27, 16:42:20 và 16:52:50 UTC. Lượt giữa hiển thị cảnh báo. Khi dừng máy và kiểm kê lại, dashboard trở về dưới ngưỡng. [Trước](evidence/ec2-truoc.png) · [Chạm ngưỡng](evidence/ec2-cham-nguong.png) · [Sau](evidence/ec2-sau.png)
 
 Ngày 27/12, truy vấn DynamoDB với `PK = INV#us-east-1#EC2` và `SK = LATEST` cho kết quả khớp với API cả về thời điểm và số máy đang chạy. Lúc 11:39:15 UTC có 1 máy. Sau khi dừng máy, lúc 11:40:44 UTC số máy về 0. [Kết quả đối chiếu](evidence/aws-27-12.json)
 
@@ -59,6 +61,10 @@ Ngày 27/12, truy vấn DynamoDB với `PK = INV#us-east-1#EC2` và `SK = LATEST
 
 | Ca | Môi trường | Kết quả |
 | --- | --- | --- |
+| Hồi quy sau nâng cấp | Cục bộ, 28/12 | 11 hồi quy + 6 giao diện + 9 thông báo + 6 quản lý lịch + 5 vận hành = 37 ca. [Nhật ký chạy](evidence/verify-655.txt) |
+| Thu hồi token | AWS, 28/12 | [Token cũ trả 401 và token mới trả 200](evidence/live655-token.jpg). Thời hạn thử 24 giờ. |
+| Cảnh báo vận hành | AWS, 28/12 | Đặt trạng thái thử cho Inventory trong [bốn alarm](evidence/live655-alarm.jpg). [Hộp thư nhận cảnh báo](evidence/live655-inbox.jpg). Không gây lỗi Lambda thật. |
+| Cảnh báo đa dịch vụ | Cục bộ và AWS, 28/12 | EC2 thật có thư khớp phiên bản lúc 04:21:57.869 UTC. RDS, SageMaker và EKS chỉ thử ngưỡng bằng dữ liệu mô phỏng ngoại tuyến. |
 | Snapshot mới và API lịch sử | AWS, 22/12 | Hai lượt 10:21:10 và 10:36:10 giờ Việt Nam cách nhau 900 giây. Cả 8/8 snapshot khớp giữa log Lambda, DynamoDB và API lịch sử. |
 | Snapshot mới, cũ, thiếu, rỗng | Cục bộ, 22/12 | 12/12 ca đạt, bao gồm phân biệt bốn trạng thái dữ liệu. |
 | Kiểm thử sau nâng cấp | Cục bộ, 27/12 | 25/25 ca đạt, gồm 5 ca quản lý lịch theo phiên, 9 ca hồi quy Python, 4 ca giao diện và 7 ca kiểm tra thu thập dữ liệu và cảnh báo. [Bộ kiểm thử](verify_project.py) |
@@ -87,14 +93,14 @@ AWS chấp nhận cả hai mẫu CloudFormation. Hai mẫu khớp stack hiện h
 
 ## Chi phí và bàn giao
 
-DynamoDB on-demand phù hợp với tải kiểm kê định kỳ và lượt làm mới thưa. Mô hình gốc khoảng **0,40 USD/tháng** cho dashboard. Khi tính cả ổ gp3, 10 giờ EC2 và IPv4, tổng dự kiến tăng từ 1,1875 lên **1,1944 USD/tháng** sau nâng cấp. Chi phí API Cost Explorer chiếm khoảng **0,30 USD/tháng** theo giả định một trang/ngày. AWS Academy hiển thị mức sử dụng toàn tài khoản **0 USD ngày 22/12** và **0,10 USD ngày 27/12** trên hạn mức 50 USD. [Chi phí tháng](chi-phi-thang.md)
+DynamoDB on-demand phù hợp với tải thưa. Với 300 lượt làm mới và 30 trang Cost Explorer trong 30 ngày, mô hình có máy demo và thư cảnh báo là 1,1944 USD. Bốn alarm và phần đọc ghi bổ sung tăng khoảng 0,4066 USD, đưa tổng lên **1,6010 USD/tháng** trước ưu đãi. Mức dùng toàn Lab trên Academy lần lượt là 0 USD ngày 22/12, 0,10 USD ngày 27/12 và **0,20/50 USD** tại lần quan sát ngày 28/12. [Chi phí tháng](chi-phi-thang.md)
 
-Số tài nguyên có đủ hai tag Project và Owner tại us-east-1 tăng từ 15 ngày 22/12 lên 19 ngày 27/12. Khi kết thúc phiên Lab, hai vùng đã kiểm kê đều có 0 EC2 chạy. Hai stack và ổ gp3 8 GiB được giữ lại để phục vụ buổi bảo vệ. [Bàn giao và dọn tài nguyên](ban-giao.md)
+Phiên chiều 28/12 ghi nhận 0 EC2 chạy ở cả hai vùng, bốn alarm OK và hai lịch DISABLED trước End Lab. Video buổi tối xác nhận lại 0 EC2 tại us-east-1. Giữ hai stack, bucket và ổ gp3 8 GiB để phục vụ buổi bảo vệ. [Bàn giao và dọn tài nguyên](ban-giao.md)
 
 ## AI hỗ trợ và phần sinh viên xác nhận
 
 **Sinh viên.** Trần Hữu Thành Đô chọn ngưỡng chi phí 10 USD, xác nhận đăng ký SNS, tham gia đối chiếu T08, quay và thuyết minh thao tác bật, dừng EC2. Sinh viên quyết định phạm vi demo, yêu cầu phân biệt cảnh báo mô phỏng và cảnh báo thật, rà soát nội dung và tự thực hiện commit, push.
 
-**Phần có AI hỗ trợ.** ChatGPT/Codex hỗ trợ viết và sửa mã Lambda, CloudFormation, giao diện và kiểm thử, vận hành CloudShell trong phiên được cấp quyền, đối chiếu CloudWatch với CloudTrail và soạn tài liệu. AI cũng hỗ trợ kịch bản, phụ đề, âm lượng và phần ảnh chú thích cuối video. Claude được dùng để rà soát theo tiêu chí, qua đó phát hiện thiếu biểu đồ và điểm chưa rõ trong nhật ký.
+**Phần có AI hỗ trợ.** ChatGPT/Codex hỗ trợ viết và sửa mã Lambda, CloudFormation, giao diện và kiểm thử, vận hành CloudShell trong phiên được cấp quyền, đối chiếu CloudWatch với CloudTrail và soạn tài liệu. AI cũng hỗ trợ kịch bản, phụ đề, cân bằng âm lượng và đối chiếu các mốc trong video. Claude được dùng để rà soát theo tiêu chí, qua đó phát hiện thiếu biểu đồ và điểm chưa rõ trong nhật ký.
 
 **Cách kiểm chứng.** T08 dựa vào mã sự kiện và mốc giờ thay vì suy đoán thời điểm đóng Lab. Đối với cảnh báo, so thời gian quan sát và phiên bản trong thư với bản ghi API và log relay. Phần chi phí tách số trả về từ Cost Explorer, mức sử dụng Academy và ca thử 10 USD. [Nhật ký](worklog.md) · [Bằng chứng](nghiem-thu-28-12.md)

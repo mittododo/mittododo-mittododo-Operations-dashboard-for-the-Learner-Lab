@@ -1,27 +1,31 @@
 # Tuần 4 · Operations dashboard for the Learner Lab
 
-**Đề tài 655 · Trần Hữu Thành Đô · 24110012**  
+**Đề tài 655 · Trần Hữu Thành Đô · MSSV 24110012**
+
 AWS Academy Learner Lab · us-east-1 · 28/12/2026
 
-## Kết quả nghiệm thu
+Em đã kiểm tra luồng từ lịch EventBridge đến dashboard S3, xử lý sự cố T08 và thử cảnh báo qua email. Bản demo **AWS-24110012.mp4** dài **09:39,63**, nộp riêng. [Mục lục video](demo.md) · [Sơ đồ kiến trúc](bao-cao-tong-ket.md#kiến-trúc)
 
-Dashboard S3 riêng tư hiển thị số lượng, lịch sử và chi phí. Lambda Inventory kiểm kê bốn dịch vụ mỗi 15 phút khi lịch bật. Lambda Cost chạy lúc 12 giờ Việt Nam. Nút Làm mới chỉ đọc dữ liệu đã lưu trong DynamoDB.
+## Kết quả theo năm đầu việc
 
-| Hạng mục | Kết quả và minh chứng |
+1. **Điều tra T08.** Em đối chiếu [178 mốc Inventory và 2 mốc Cost](evidence/Tuan_4_T08_ket_qua.csv). Trong cửa sổ 19–20/12, 271 lỗi Lambda trùng hàm và phút với 271 lượt SCP từ chối `kms:Decrypt`. Không có Request ID chung để ghép từng sự kiện. [Lịch Cost mới lúc 12:00](evidence/cost-noon-28-12.png) chạy tự động thành công trong phiên Lab. [Biên bản](bien-ban-t08.md)
+2. **Kiểm thử.** Hai lượt Inventory cách nhau 900 giây, [8/8 snapshot](evidence/week4-cadence.json) khớp giữa Lambda, DynamoDB và API. Ngày 27/12, [10/10 lần làm mới](evidence/final-aws-27-12.json) trả 200 trong 430–461 ms, bộ đếm Cost Explorer giữ ở 2. [Bộ kiểm thử ngoại tuyến](evidence/verify-655.txt) đạt 37/37 ca gồm 11 hồi quy, 6 giao diện, 9 thông báo, 6 quản lý lịch và 5 vận hành.
+3. **Chi phí.** Em chọn DynamoDB on-demand do tải thưa. Với 300 lượt làm mới, 10 giờ chạy máy demo, ổ gp3 8 GiB và bốn alarm tính đủ giá, dự toán là **1,60 USD/tháng**. [Academy ngày 28/12](evidence/end28.png) hiển thị **0,20/50 USD** cho toàn Lab. [So sánh hai chế độ DynamoDB](chi-phi-thang.md)
+4. **Báo cáo và demo.** Em quay và thuyết minh luồng EC2 **0 → 1 → 0**. Dashboard có biểu đồ chi phí và [lịch sử EC2 qua hai trang](evidence/page143.png). [Ảnh và kết quả đối chiếu](nghiem-thu-28-12.md)
+5. **Bàn giao.** Phiên chiều 28/12 ghi nhận máy demo dừng, hai vùng có 0 EC2 chạy, bốn alarm OK và hai lịch DISABLED trước End Lab. Giữ hai stack, bucket và ổ đĩa để bảo vệ. Buổi tối, dashboard ghi nhận 0 EC2 tại us-east-1 lúc 19:29:21 giờ Việt Nam. Sau buổi quay, Academy hiển thị Terminated và đồng hồ 00:00. [Kiểm kê và phạm vi xác nhận](ban-giao.md)
+
+## Phạm vi kiểm chứng
+
+| Hạng mục | Kết quả |
 |---|---|
-| T08 | [Đối chiếu](bien-ban-t08.md) cho thấy 271 lỗi Lambda trùng hàm và phút với 271 lượt SCP từ chối giải mã. [Lịch Cost chính](nghiem-thu-28-12.md) đã chạy trong phiên Lab. |
-| Hạ tầng | [Hai stack cập nhật thành công](evidence/live655-deploy.jpg), S3 bật cả bốn chặn truy cập công khai. HTML trên S3 khớp mã triển khai, API trả 200. |
-| Ngưỡng | [Dashboard](evidence/live655-dashboard.jpg) ghi nhận 1 EC2, RDS, SageMaker và EKS đều bằng 0. Ba luồng mới đã kiểm thử bằng dữ liệu giả lập ngoại tuyến. Chưa tạo tài nguyên thật để vượt ngưỡng. |
-| Lỗi hệ thống | [Bốn alarm](evidence/live655-alarm.jpg) theo dõi Inventory, Cost, Relay và API. Đặt trạng thái thử cho Inventory. [Gmail nhận thư](evidence/live655-inbox.jpg) khớp mốc 16:49:54 giờ Việt Nam. Không tạo lỗi Lambda thật. |
-| Truy cập | [Sau khi đổi token](evidence/live655-token.jpg), API trả 401 với token cũ và 200 với token mới. Hạn dùng 24 giờ. |
-| Chi phí | [Bảng và biểu đồ](evidence/live655-cost.jpg) hiển thị 0.0000 USD cho các giá trị rất gần 0. Ngưỡng tháng vẫn so trên số gốc. [Dự toán](chi-phi-thang.md) khoảng 1,60 USD/tháng nếu tính đủ giá bốn alarm, chưa tính biến động theo lưu lượng. |
+| Cảnh báo tài nguyên | [EC2 thật](Tuan-4-Canh-bao-email-EC2.md) có thư khi đạt 1 máy. Chuỗi mô phỏng 0 → 1 → 2 → 0 → 1 tạo hai tin SQS. Ngưỡng RDS, SageMaker và EKS đã thử ngoại tuyến. |
+| Cảnh báo chi phí | Dữ liệu thử 9,99 → 10 → 11 USD trên AWS tạo [một thư tại 10 USD](evidence/email-cost-10usd.jpg). |
+| CloudWatch | [Bốn alarm](evidence/live655-alarm.jpg) theo dõi Inventory, Cost, Relay và API 5XX. Đặt trạng thái thử cho Inventory đã tạo [thư báo lỗi](evidence/live655-inbox.jpg). |
+| Truy cập | [API thiếu tham số](evidence/week4-snapshot.json) trả 400. [Token cũ và mới](evidence/live655-token.jpg) lần lượt trả 401 và 200. Token thử có hạn 24 giờ. S3 bật cả bốn tùy chọn chặn công khai. |
+| Triển khai | [Hai stack hiện hữu](evidence/live655-deploy.jpg) cập nhật thành công. Chức năng tạo bucket mới được thử bằng mô phỏng. |
 
-**37 ca ngoại tuyến đạt** gồm 11 ca hồi quy, 6 giao diện, 9 thông báo, 6 quản lý lịch và 5 vận hành. Công cụ tạo bucket đã thử bằng mô phỏng. Đợt triển khai dùng lại bucket hiện hữu.
+## Phân công và AI hỗ trợ
 
-## Bàn giao
+Em chọn tình huống và ngưỡng cảnh báo, tham gia đối chiếu T08, xác nhận đăng ký SNS, quay và thuyết minh video, rà soát kết quả và quản lý phiên bản. ChatGPT/Codex hỗ trợ sửa mã, triển khai, chạy kiểm thử, phân tích log, kiểm tra email, tổng hợp báo cáo, làm phụ đề và xử lý âm thanh. Claude hỗ trợ rà soát theo tiêu chí. Em dùng JSON, CSV, ảnh AWS và thư nhận được để kiểm chứng kết quả.
 
-[Bản xem trước](evidence/live655-preview.jpg) liệt kê hai stack, bucket, máy demo và ổ đĩa. Máy demo sau đó đã dừng. Hai vùng kiểm tra đều có 0 EC2 đang chạy. Hai lịch đã tạm dừng trước End Lab. Không xóa tài nguyên trước bảo vệ.
-
-[Hướng dẫn mở lại](van-hanh.md) · [Kiến trúc và lựa chọn thiết kế](bao-cao-tong-ket.md) · [Kiểm thử](evidence/verify-655.txt) · [Nhật ký](worklog.md)
-
-Sinh viên xác nhận 4 giờ cho T08 và quay demo cộng lại. AI hỗ trợ cập nhật mã, chạy kiểm thử, triển khai, đối chiếu email và dựng thêm ba cảnh minh chứng. Video nộp riêng trong tệp AWS-655-demo.mp4.
+[Nhật ký cá nhân](worklog.md) · [Báo cáo tổng kết](bao-cao-tong-ket.md) · [Hướng dẫn mở lại Lab](van-hanh.md) · [Mã nguồn](../tuan_2/)

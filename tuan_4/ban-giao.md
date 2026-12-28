@@ -1,5 +1,16 @@
 # Kiểm kê và bàn giao AWS
 
+## Tình trạng theo lần kiểm tra gần nhất
+
+Sau khi quay demo buổi tối 28/12, giao diện AWS Academy hiển thị **Terminated**, đồng hồ **00:00** và mức sử dụng **0,20/50 USD**. Chỉ số ngân sách có thể cập nhật chậm. Trạng thái phiên không xác nhận trạng thái từng quy tắc EventBridge.
+
+| Hạng mục | Kết quả lưu được | Khi mở lại |
+|---|---|---|
+| EC2 | Chiều 28/12, hai vùng có 0 máy chạy. [Video buổi tối](evidence/demo-0916.png) xác nhận 0 máy tại us-east-1 lúc 19:29:21 giờ Việt Nam. | Kiểm tra cả hai vùng vì Start Lab có thể khởi động lại máy. |
+| EventBridge và CloudWatch | Phiên chiều kết thúc với hai lịch DISABLED và bốn alarm OK. Video buổi tối không xác nhận lại trạng thái cuối phiên của hai lịch. | Đọc trạng thái trước khi bật lại. Kiểm tra lần chạy kế tiếp của Inventory và Cost. |
+| Hạ tầng giữ lại | Hai stack và bucket riêng tư phục vụ bảo vệ. Ổ gp3 8 GiB gắn với máy demo vẫn có thể phát sinh phí. | Đối chiếu Project và Owner trước khi dọn. |
+| Ngân sách | [Academy](evidence/end28.png) ghi 0,20/50 USD trong ngày 28/12. | Ghi số cuối đợt sau phiên cuối cùng. |
+
 **Vận hành theo phiên** · [Kiểm tra, tạm dừng và bật lại lịch Inventory, Cost](van-hanh.md#quản-lý-lịch-theo-phiên-lab). Nếu cần thu thập liên tục, giữ hai lịch bật và theo dõi [giới hạn SCP của Learner Lab](bien-ban-t08.md).
 
 **Mốc kiểm kê trước dọn:** 22/12/2026 03:24:13 UTC (10:24:13 giờ Việt Nam). Region us-east-1. Stack `learner-lab-ops-week2` ở trạng thái UPDATE_COMPLETE. Số lượng từ CloudFormation describe-stack-resources. Lần đọc lúc 03:31:05 UTC tìm thấy 15 tài nguyên có đủ Project/Owner tại us-east-1, gồm 1 bucket S3 và 1 stack CloudFormation, và 0 tài nguyên mang tag dự án tại us-west-2. API kiểm kê tag và CloudFormation có phạm vi khác nhau. [JSON kiểm kê tag](evidence/week4-inventory.json)
@@ -26,7 +37,7 @@ Ngày 26/12, bổ sung stack `learner-lab-ops-ec2-email` trong `us-east-1`. Khi 
 
 ## Trạng thái sau demo
 
-Video đã được kiểm tra ngày 27/12. [Ba ảnh dashboard](README.md#video-demo) ghi nhận diễn biến ngày 26/12 tại us-east-1.
+[Trước khi bật](evidence/ec2-truoc.png), [khi chạm ngưỡng](evidence/ec2-cham-nguong.png) và [sau khi dừng](evidence/ec2-sau.png) là ba ảnh từ đợt ngày 26/12 tại us-east-1.
 
 | Giờ UTC | EC2 đang chạy | Kết quả quan sát |
 | --- | ---: | --- |
@@ -46,9 +57,9 @@ AWS Academy hiển thị 0,10/50 USD trước khi End Lab. Đã xác nhận Lab 
 
 Lần bàn giao tiếp theo có thể chạy [quy trình kiểm tra và dừng máy](van-hanh.md). Không xóa stack hoặc bucket khi còn cần tra cứu minh chứng.
 
-## Đối chiếu ngày 28/12/2026
+## Phiên sáng 28/12/2026
 
-Máy demo đã dừng. API và DynamoDB cùng về 0 máy. Hai vùng không còn EC2 chạy. Giữ hai stack, bucket và ổ gp3. Lịch chính vẫn ENABLED, có thể gặp SCP ngoài phiên. Academy xác nhận Terminated, mức sử dụng 0,20/50 USD. [Minh chứng AWS](nghiem-thu-28-12.md)
+Máy demo đã dừng. API và DynamoDB cùng về 0 máy. Hai vùng không còn EC2 chạy. Giữ hai stack, bucket và ổ gp3. Trong lần kiểm tra buổi sáng, lịch chính vẫn ENABLED, có thể gặp SCP ngoài phiên. Academy xác nhận Terminated, mức sử dụng 0,20/50 USD. [Minh chứng AWS](nghiem-thu-28-12.md)
 
 
 ## Bàn giao cuối chiều 28/12

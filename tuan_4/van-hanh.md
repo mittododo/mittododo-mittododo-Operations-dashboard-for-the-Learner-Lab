@@ -131,7 +131,7 @@ Kiểm tra cả hai lịch `ENABLED` và giờ snapshot sau lượt chạy kế 
 
 Lệnh áp dụng dùng lại mẫu CloudFormation hiện có và giữ các tham số ngoài `ScheduleState`, `CostScheduleState`. Nếu hai lịch khác trạng thái, target sai hoặc cập nhật lỗi, xem CloudFormation → Events và EventBridge → Targets trước khi thử lại. Chạy lại `tuan_2/deploy.sh` sẽ bật cả hai lịch.
 
-**Phạm vi kiểm thử.** [Năm ca ngoại tuyến](test_lab_schedules.py) kiểm tra chế độ chỉ đọc, tạm dừng và bật lại, trạng thái không đồng nhất, sai target và cập nhật chưa có hiệu lực. Ngày 27/12 đã chạy `pause --apply` và `resume --apply` trên stack thật. Xác nhận cả hai lịch DISABLED lúc 22:42:55 và ENABLED lúc 22:43:27 giờ Việt Nam. Mỗi lần kiểm tra đối chiếu cả target lẫn biểu thức lịch. [Minh chứng](evidence/final-aws-27-12.json)
+**Phạm vi kiểm thử.** Trong [sáu ca ngoại tuyến](test_lab_schedules.py), một ca kiểm tra thời điểm và dữ liệu của lịch Cost tự động. Năm ca còn lại kiểm tra chế độ chỉ đọc, tạm dừng và bật lại, trạng thái không đồng nhất, sai target và cập nhật chưa có hiệu lực. Ngày 27/12 đã chạy `pause --apply` và `resume --apply` trên stack thật. Xác nhận cả hai lịch DISABLED lúc 22:42:55 và ENABLED lúc 22:43:27 giờ Việt Nam. Mỗi lần kiểm tra đối chiếu cả target lẫn biểu thức lịch. [Minh chứng](evidence/final-aws-27-12.json)
 
 ## Lịch Cost lúc 12 giờ
 

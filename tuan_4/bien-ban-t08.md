@@ -72,6 +72,6 @@ Một khoảng Inventory bổ sung bắt đầu 20/12 lúc 10:37 UTC có điểm
 
 ## Đối chiếu ngày 28/12/2026
 
-**Sau khi chuyển giờ.** [Lịch chính 12:00](evidence/cost-noon-28-12.png) hoàn tất lúc 12:00:10.058 trong phiên Lab. CloudFormation chỉ cập nhật giờ CostRule. Các mốc 08:30 bên dưới thuộc lịch cũ.
+**Sau khi chuyển giờ.** [Lịch chính 12:00](evidence/cost-noon-28-12.png) hoàn tất lúc 12:00:10.058 trong phiên Lab. CloudFormation chỉ cập nhật giờ CostRule. Các mốc 08:30 thuộc lịch cũ.
 
 Ngày 28/12 xuất hiện thêm ba lần chặn KMS của Cost cùng phút với Errors. Các lượt này nằm ngoài cửa sổ 271 lỗi ban đầu. Khi Lab mở, Cost chạy thủ công thành công lúc 11:23:51 giờ Việt Nam. Chưa xác nhận thành công tự động lúc 08:30. [Minh chứng AWS](nghiem-thu-28-12.md)
