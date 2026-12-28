@@ -31,18 +31,6 @@ Dashboard đọc dữ liệu đã lưu trong DynamoDB. Khi hai lịch bật, Inv
 | Lỗi hệ thống | [Bốn alarm](evidence/live655-alarm.jpg) theo dõi Inventory, Cost, Relay và API 5XX. Đặt trạng thái thử cho alarm Inventory đã tạo [email](evidence/live655-inbox.jpg). |
 | Triển khai | [Hai stack hiện hữu](evidence/live655-deploy.jpg) cập nhật thành công. Chưa thử dựng từ tài khoản trống. |
 
-## Video demo
-
-Nộp riêng **AWS-24110012.mp4** · 2152 × 1080 · 30 fps · 158 đoạn phụ đề tiếng Việt đã gắn vào hình. Các mốc sau tính từ đầu video. Thời điểm trên dashboard dùng UTC ngày 28/12/2026.
-
-| Mốc phát | Nội dung | Quan sát |
-|---|---|---|
-| 04:05 | [Trước khi bật](evidence/demo-0405.png) | 0 EC2 lúc 11:27:53.237 UTC |
-| 06:00 | [Chạm ngưỡng](evidence/demo-0600.png) | 1 EC2 lúc 12:13:08.771 UTC |
-| 06:26 | Gmail | Thư ghi 1 EC2, ngưỡng 1, cập nhật lúc 12:13:01.471 UTC |
-| 09:16 | [Sau khi dừng](evidence/demo-0916.png) | 0 EC2 lúc 12:29:21.406 UTC |
-
-Thư và thẻ EC2 cách nhau 7,3 giây. Hai màn hình cùng ghi nhận 1 máy nhưng không chứng minh cùng phiên bản snapshot. [Ca đối chiếu đúng phiên bản](nghiem-thu-28-12.md) dùng dữ liệu riêng lúc 04:21:57.869 UTC.
 
 ## Kiểm thử tích hợp tối 27/12
 
