@@ -49,3 +49,17 @@ Lần bàn giao tiếp theo có thể chạy [quy trình kiểm tra và dừng m
 ## Đối chiếu ngày 28/12/2026
 
 Máy demo đã dừng. API và DynamoDB cùng về 0 máy. Hai vùng không còn EC2 chạy. Giữ hai stack, bucket và ổ gp3. Lịch chính vẫn ENABLED, có thể gặp SCP ngoài phiên. Academy xác nhận Terminated, mức sử dụng 0,20/50 USD. [Minh chứng AWS](nghiem-thu-28-12.md)
+
+
+## Bàn giao cuối chiều 28/12
+
+Hai stack UPDATE_COMPLETE. Đã bổ sung tag Project và Owner cho EC2 demo cùng ổ gp3 8 GiB sau khi đối chiếu ID và điểm gắn. [Preview 09:51:31 UTC](evidence/live655-preview.jpg) ghi nhận 5 phiên bản hoặc dấu xóa trên S3. Sau đó dừng máy bằng cleanup_demo.py. Inventory lúc 09:53:07 UTC khớp API, cả hai vùng không còn EC2 chạy. Bốn alarm về OK, hai lịch DISABLED, Lab Terminated. [Cách mở lại](van-hanh.md).
+
+Chạy trong thư mục tuan_2 của CloudShell để xem kế hoạch.
+
+```bash
+owner=$(aws cloudformation describe-stacks --stack-name learner-lab-ops-week2 --query "Stacks[0].Parameters[?ParameterKey=='Owner'].ParameterValue|[0]" --output text)
+python3 ops.py cleanup --owner "$owner"
+```
+
+Chỉ sau bảo vệ, sao lưu dữ liệu cần giữ, kiểm tra toàn bộ bucket và các tài nguyên cùng hai tag ở cả hai vùng. Cờ `--confirm-delete` yêu cầu chuỗi `DELETE-<AccountID>-<bucket>`. Khi xác nhận đúng, script xử lý máy đã dừng và ổ đĩa được gắn tag, stack email, stack chính rồi mọi phiên bản trong bucket dự án và bucket. Không dùng nếu bucket có dữ liệu khác. Ngoài phạm vi này, đối chiếu riêng tài nguyên thiếu tag, tài nguyên tạo thủ công và hạ tầng của Academy. Chưa chạy xóa thật.

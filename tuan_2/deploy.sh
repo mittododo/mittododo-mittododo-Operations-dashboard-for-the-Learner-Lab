@@ -22,6 +22,11 @@ if [[ ! -s .demo-token ]]; then
   fi
   python3 -c 'import secrets; print(secrets.token_urlsafe(32))' > .demo-token
 fi
+if [[ ! -s .demo-expiry ]]; then
+  echo "$(( $(date +%s) + 86400 ))" > .demo-expiry
+fi
+expiry=$(cat .demo-expiry)
+[[ "$expiry" =~ ^[0-9]{10}$ ]] && (( expiry > $(date +%s) )) || { echo 'Rotate expired token first'; exit 1; }
 hash=$(python3 -c 'import hashlib,pathlib; print(hashlib.sha256(pathlib.Path(".demo-token").read_bytes().strip()).hexdigest())')
 python3 - <<'PY'
 import pathlib, zipfile
@@ -36,8 +41,8 @@ template_id=$(sha256sum stack.py | cut -d' ' -f1)
 python3 stack.py "$template_id" > stack.json
 aws cloudformation deploy --stack-name "$stack" --template-file stack.json --no-fail-on-empty-changeset \
   --parameter-overrides "ArtifactBucket=$bucket" "CodeKey=$code_key" "Owner=$owner" \
-  "UiOrigin=https://$bucket.s3.us-east-1.amazonaws.com" "TokenHash=$hash" \
-  "Ec2Threshold=$ec2_limit" "CostThresholdUsd=$cost_limit" \
+  "UiOrigin=https://$bucket.s3.us-east-1.amazonaws.com" "TokenHash=$hash" "TokenExpiresAt=$expiry" \
+  "RdsThreshold=${RDS_THRESHOLD:-1}" "EksThreshold=${EKS_THRESHOLD:-1}" "SageMakerThreshold=${SAGEMAKER_THRESHOLD:-1}" "Ec2Threshold=$ec2_limit" "CostThresholdUsd=$cost_limit" \
   "InventoryRate=$rate" "ScheduleState=ENABLED" "CostScheduleState=ENABLED" \
   --tags Project=learner-lab-ops-dashboard "Owner=$owner"
 aws cloudformation describe-stacks --stack-name "$stack" --query 'Stacks[0].Outputs' --output json > stack-outputs.json
@@ -58,6 +63,6 @@ output() {
 python3 email_stack.py > email-stack.json
 aws cloudformation deploy --stack-name "$email_stack" --template-file email-stack.json --no-fail-on-empty-changeset \
   --parameter-overrides "InventoryName=$(output Inventory)" "SnapshotsName=$(output Snapshots)" \
-  "CostName=$(output Cost)" "Ec2Threshold=$ec2_limit" "CostThresholdUsd=$cost_limit" "${recipient[@]}" \
+  "CostName=$(output Cost)" "RdsThreshold=${RDS_THRESHOLD:-1}" "EksThreshold=${EKS_THRESHOLD:-1}" "SageMakerThreshold=${SAGEMAKER_THRESHOLD:-1}" "Ec2Threshold=$ec2_limit" "CostThresholdUsd=$cost_limit" "${recipient[@]}" \
   --tags Project=learner-lab-ops-dashboard "Owner=$owner"
 printf 'Dashboard and email stack deployed. Confirm any new subscription in your inbox.\n'

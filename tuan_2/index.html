@@ -60,12 +60,15 @@ const svgNode=(tag,attrs,text='')=>{
   el.textContent=text;
   return el;
 };
+function usd(n){
+  return n==null || !Number.isFinite(Number(n)) ? '—' : Number(n).toFixed(4).replace(/^-0[.]0000$/,'0.0000');
+}
 function chart(id,label,points,line=false){
   const box=by(id);
   box.replaceChildren();
   const valid=points.filter(p=>Number.isFinite(p.v));
   if(!valid.length){box.append(make('p','Chưa có dữ liệu để vẽ biểu đồ.'));return;}
-  const fmt=n=>Number(n.toPrecision(5)).toString();
+  const fmt=id==="spending"?usd:n=>Number(n.toPrecision(5)).toString();
   const lo=Math.min(0,...valid.map(p=>p.v)),hi=Math.max(0,...valid.map(p=>p.v))||(lo<0?0:1);
   const y=v=>174-141*(v-lo)/(hi-lo);
   const svg=svgNode('svg',{viewBox:'0 0 900 218',role:'img','aria-label':label});
@@ -96,7 +99,7 @@ function chart(id,label,points,line=false){
       mark=add('rect',{x:x-w/2,y:Math.min(h,y(0))-Number(p.v===0),width:w,height:Math.max(2,Math.abs(y(0)-h)),rx:2,fill});
       if(points.length<=8)add('text',{x,y:h-8,'text-anchor':'middle'},fmt(p.v));
     }
-    mark.append(svgNode('title',{},p.tip+' · '+p.v));
+    mark.append(svgNode('title',{},p.tip+' · '+fmt(p.v)));
   }
   box.append(svg);
 }
@@ -188,7 +191,7 @@ function show(data) {
   const costs=[];
   for(let t=Date.parse(by('start').value);t<Date.parse(by('end').value);t+=86400000){
     const day=new Date(t).toISOString().slice(0,10), row=days.get(day);
-    costs.push({name:day.slice(5),tip:day+' USD',v:row?.unit==='USD' && row.amount!=null?Number(row.amount):NaN});
+    costs.push({name:day.slice(5),tip:day+' USD',v:row?.unit==='USD' && row.amount!=null?Number(usd(row.amount)):NaN});
   }
   chart('spending','Chi phí theo ngày UTC, USD',costs);
   by('inventory').replaceChildren();
@@ -209,14 +212,14 @@ function show(data) {
     by('cost').append(make('h3',month),make('p',(state[item.status]||item.status)+(item.observedAt?' · '+item.observedAt:'')));
     if(item.monthUsd != null){
       const notice = make('p','Lũy kế từ đầu tháng đến lần cập nhật · '+
-        Number(item.monthUsd).toFixed(4).replace(/^-0[.]0000$/,'0.0000')+' USD / '+item.thresholdUsd+' USD · '+
+        usd(item.monthUsd)+' USD / ' +usd(item.thresholdUsd)+' USD · '+
         (item.reached?'Đã chạm ngưỡng':'Dưới ngưỡng'));
       notice.className = item.reached ? 'budget reached' : 'budget';
       by('cost').append(notice);
     }
     if(!item.days.length) continue;
     const table=make('table',''); const head=table.createTHead().insertRow(); for(const h of ['Ngày UTC','Chi phí','Dữ liệu'])head.append(make('th',h));
-    const body=table.createTBody(); for(const row of item.days){const tr=body.insertRow();for(const v of [row.day,row.amount+' '+row.unit,row.estimated?'Ước tính':'Ghi nhận'])tr.append(make('td',v));}
+    const body=table.createTBody(); for(const row of item.days){const tr=body.insertRow();for(const v of [row.day,usd(row.amount)+' '+row.unit,row.estimated?'Ước tính':'Ghi nhận'])tr.append(make('td',v));}
     by('cost').append(table);
   }
 }

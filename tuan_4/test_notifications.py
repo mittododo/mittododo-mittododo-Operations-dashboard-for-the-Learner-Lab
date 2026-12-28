@@ -85,6 +85,27 @@ class Notifications(unittest.TestCase):
         self.sample("11")
         collector.log.assert_not_called()
 
+    def test_inventory_totals_and_independent_limits(self):
+        data = [({"running":0},[]),{"available":1},{"endpoints":1,"notebooks":2},{"active":4}]
+        with patch.object(collector,"collect",side_effect=data), patch.object(collector,"alert") as alert, patch.dict(
+                os.environ,RESOURCE_THRESHOLD="1",RDS_THRESHOLD="2",SAGEMAKER_THRESHOLD="3",EKS_THRESHOLD="5"):
+            collector.inventory({},MagicMock(aws_request_id="offline"))
+            self.assertEqual([(c.args[0].split("#")[-1],*c.args[2:]) for c in alert.call_args_list],
+                             [("EC2",0,1),("RDS",1,2),("SAGEMAKER",3,3),("EKS",4,5)])
+
+    def test_three_sources_and_duplicate_delivery(self):
+        for source, payload in [("RDS",{"available":2}),("EKS",{"active":2}),
+                                 ("SAGEMAKER",{"endpoints":1,"notebooks":1})]:
+            pk = "INV#us-east-1#"+source
+            collector.save(pk,"a","OK",payload)
+            event = dict(kind="alert_publish",pk=pk,version="a",threshold=2)
+            with patch.dict(os.environ,{source+"_THRESHOLD":"2"}):
+                relay.notify(dict(event,threshold=3),"inv")
+                relay.notify(event,"inv")
+                relay.notify(event,"inv")
+            self.assertIn(source,self.sns.publish.call_args.kwargs["Subject"])
+        self.assertEqual(self.sns.publish.call_count,3)
+
     def test_ec2_crossing_dispatch_and_test_isolation(self):
         collector.save(self.vm, "a", "OK", {"running": 1})
         event = {"kind": "alert_publish", "pk": self.vm, "version": "a"}

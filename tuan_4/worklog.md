@@ -15,3 +15,6 @@ Sinh viên phụ trách đề tài 655, lựa chọn tình huống kiểm thử,
 Sinh viên xác nhận **4 giờ cho phần T08 và quay demo cộng lại**. Các mốc kiểm thử, soạn thảo và triển khai có AI hỗ trợ được ghi riêng theo công việc. Không suy diễn thêm thời lượng cá nhân từ khoảng cách giữa các commit hay thời gian hệ thống chạy.
 
 [Phân công và cách kiểm chứng kết quả AI](bao-cao-tong-ket.md#ai-hỗ-trợ-và-phần-sinh-viên-xác-nhận)
+
+
+Ngày 28/12, AI hỗ trợ triển khai hai stack, kiểm tra CloudWatch và Gmail, đổi token, đối chiếu S3, xem trước tài nguyên, dừng máy demo, cập nhật báo cáo và video. [Kết quả](bao-cao-nop.md). Không cộng thời gian tự động vào giờ cá nhân.

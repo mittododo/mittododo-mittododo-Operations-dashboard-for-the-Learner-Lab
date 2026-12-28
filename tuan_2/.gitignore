@@ -7,3 +7,6 @@ stack.json
 stack-outputs.json
 invoke-*.json
 week2-evidence.json
+
+.demo-expiry
+.demo-token.*

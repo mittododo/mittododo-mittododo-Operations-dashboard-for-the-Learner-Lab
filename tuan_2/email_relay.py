@@ -42,24 +42,27 @@ def notify(event, group):
     pk = event.get("pk", "")
     version = event.get("version")
     region = os.environ["AWS_REGION"]
-    ec2 = (group == os.environ["INVENTORY_LOG"] and event.get("kind") == "alert_publish"
-           and pk == f"INV#{region}#EC2")
+    service = pk.split("#")[-1] if isinstance(pk, str) else ""
+    inventory = (group == os.environ["INVENTORY_LOG"] and event.get("kind") == "alert_publish"
+           and service in ("EC2", "RDS", "SAGEMAKER", "EKS") and pk == f"INV#{region}#{service}")
     cost = (group == os.environ["COST_LOG"] and event.get("kind") == "cost_threshold"
             and re.fullmatch(r"COST#LAB_ACCOUNT#\d{4}-(0[1-9]|1[0-2])", pk))
-    if not (ec2 or cost) or not version:
+    if not (inventory or cost) or not version:
         return
     snap = TABLE.get_item(Key={"PK": pk, "SK": "SNAP#" + version}, ConsistentRead=True)["Item"]
     if snap["outcome"] != "OK" or snap["versionKey"] != version:
         return
     payload = snap["payload"]
-    if ec2:
-        count = int(payload["running"])
-        threshold = int(os.environ["THRESHOLD"])
+    if inventory:
+        fields = {"EC2": ("running",), "RDS": ("available",), "EKS": ("active",),
+                  "SAGEMAKER": ("endpoints", "notebooks")}
+        count = sum(int(payload[field]) for field in fields[service])
+        threshold = int(os.environ["THRESHOLD" if service == "EC2" else service + "_THRESHOLD"])
         if count < threshold or int(event.get("threshold", threshold)) != threshold:
             return
-        kind, sk = "ec2", "EMAIL#EC2#" + version
-        title = "EC2 cham nguong"
-        body = f"Vùng {region}\nSố EC2 đang chạy {count}\nNgưỡng {threshold}"
+        kind, sk = service.lower(), f"EMAIL#{service}#" + version
+        title = f"{service} cham nguong"
+        body = f"Vùng {region}\nSố {service} hoạt động {count}\nNgưỡng {threshold}"
     else:
         threshold = Decimal(os.environ["COST_THRESHOLD_USD"])
         if payload.get("thresholdUsd") != threshold or payload["monthUsd"] < threshold:

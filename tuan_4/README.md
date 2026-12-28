@@ -1,5 +1,7 @@
 # Tuần 4 — Nghiệm thu và bàn giao
 
+**[Báo cáo nộp tuần 4](bao-cao-nop.md)** · [Phiên kiểm tra chiều 28/12](van-hanh.md) · Video mới dài 9 phút 58,52 giây, gồm 15 giây minh chứng bổ sung sau bản buổi trưa.
+
 Đề tài 655 · Operations dashboard for the Learner Lab · us-east-1 · Cập nhật 28/12/2026.
 
 **Trần Hữu Thành Đô · MSSV 24110012** · [Báo cáo tổng kết](bao-cao-tong-ket.md) · [Cảnh báo qua email](Tuan-4-Canh-bao-email-EC2.md) · [Bàn giao](ban-giao.md)
@@ -55,7 +57,7 @@ Lịch chính kích hoạt đúng 08:30 ngày 20/12, nhưng SCP chặn `kms:Decr
 
 ## Video demo
 
-Video nộp riêng, thời lượng 9 phút 44 giây. Phần bổ sung từ 08:48 dùng ảnh kiểm thử có chú thích. Bảng EC2, biểu đồ và email EC2 lấy từ AWS. Thư chi phí dùng số liệu mô phỏng trên AWS.
+Bản buổi trưa dài khoảng 9 phút 44 giây. Phần bổ sung từ 08:48 dùng ảnh kiểm thử có chú thích. Bảng EC2, biểu đồ và email EC2 lấy từ AWS. Thư chi phí dùng số liệu mô phỏng trên AWS.
 
 | 04:04 · Trước khi bật | 05:53 · Chạm ngưỡng | 08:25 · Sau lệnh dừng |
 | --- | --- | --- |

@@ -36,7 +36,7 @@ class ReaderRegression(unittest.TestCase):
         def client(name, **kwargs):
             self.fail(f"Reader unexpectedly requested AWS client {name}")
 
-        env = {"TABLE_NAME": "offline", "TOKEN_HASH": hashlib.sha256(TOKEN.encode()).hexdigest(),
+        env = {"TABLE_NAME": "offline", "TOKEN_EXPIRES_AT": "4102444800", "TOKEN_HASH": hashlib.sha256(TOKEN.encode()).hexdigest(),
                "UI_ORIGIN": ORIGIN, "AWS_REGION": "us-east-1"}
         spec = importlib.util.spec_from_file_location("week2_reader", WEEK2 / "reader.py")
         self.reader = importlib.util.module_from_spec(spec)
@@ -108,6 +108,14 @@ class ReaderRegression(unittest.TestCase):
         self.assertEqual(body["inventory"]["EC2"]["data"], previous["payload"])
         self.assertEqual(body["inventory"]["RDS"]["status"], "ERROR")
         self.assertNotIn("data", body["inventory"]["RDS"])
+
+    def test_rotation_and_expiration(self):
+        with patch.dict(os.environ, TOKEN_EXPIRES_AT="100", TOKEN_HASH=hashlib.sha256(b"replacement").hexdigest()):
+            with patch.object(self.reader.time,"time",return_value=99):
+                self.assertEqual(self.call()[0],401)
+                self.assertEqual(self.call(token="replacement")[0],200)
+            with patch.object(self.reader.time,"time",return_value=100):
+                self.assertEqual(self.call(token="replacement")[0],401)
 
     def test_bad_token_or_values_do_not_read_dynamo(self):
         for token, args, expected in (("", self.args, 401), ("invalid", self.args, 401),

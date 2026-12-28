@@ -27,7 +27,27 @@ flowchart TD
     L -->|Gửi khi đủ điều kiện| T["SNS Standard"] --> M["Email đã xác nhận"]
     C -. log .-> W
     R -. log .-> W
+    I -. Errors .-> A1["CloudWatch Alarm · Inventory"]
+    C -. Errors .-> A2["CloudWatch Alarm · Cost"]
+    L -. Errors .-> A3["CloudWatch Alarm · Relay"]
+    G -. 5XXError .-> A4["CloudWatch Alarm · API"]
+    A1 --> T
+    A2 --> T
+    A3 --> T
+    A4 --> T
 ```
+
+### Lựa chọn thiết kế
+
+| Quyết định | Lý do và giới hạn |
+|---|---|
+| Tách Reader khỏi bộ thu thập | Giảm lượt gọi Cost Explorer khi làm mới. Người xem cần kiểm tra thời gian snapshot. |
+| Lưu trạng thái riêng theo vùng và dịch vụ | Chỉ phát khi chuyển từ dưới ngưỡng sang đạt hoặc vượt ngưỡng. Lần đầu tạo mốc so sánh. Mỗi dịch vụ mặc định ngưỡng 1. |
+| SNS FIFO cho SQS, SNS Standard cho email | Hàng đợi hỗ trợ kiểm chứng sự kiện. Relay đọc đúng phiên bản trong DynamoDB để hạn chế thư trùng. |
+| Bốn alarm gửi thẳng vào SNS Standard | Relay gặp lỗi vẫn có đường báo riêng. Mỗi alarm xét tổng lỗi trong 60 giây, ngưỡng 1. Thiếu dữ liệu không tính là lỗi nên cần kiểm tra lịch riêng. |
+| Token chung hết hạn | Phù hợp phạm vi demo. Không phân biệt từng người dùng. Đổi token sẽ ngắt quyền truy cập của mọi người đang dùng token cũ. |
+
+**[Đợt nghiệm thu chiều 28/12](bao-cao-nop.md)** đã bổ sung ngưỡng RDS available, EKS active và tổng endpoint cùng notebook SageMaker InService. Xem [quy trình vận hành](van-hanh.md) trước khi mở lại Lab.
 
 ## Demo và đối chiếu
 

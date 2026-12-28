@@ -50,3 +50,16 @@ Ngày 22/12/2026, giao diện Learner Lab hiển thị Used $0 of $50. Đây là
 ## Đối chiếu ngày 28/12/2026
 
 Cuối phiên, Academy hiển thị 0,20/50 USD cho toàn Lab. Cost trong phiên trả −3,9 × 10⁻⁹ USD, xấp xỉ 0 USD. Đây là hai nguồn có thời điểm và phạm vi ghi nhận riêng. Dự toán ban đầu chưa gồm thao tác xem lịch sử tùy chọn. Mỗi trang bổ sung một yêu cầu API, một lượt Reader và truy vấn DynamoDB theo một nguồn, tối đa 100 snapshot còn hạn. Số lượt đọc tính phí phụ thuộc kích thước và cả các mục hết hạn đã đọc. Không gọi thêm Cost Explorer khi tải trang. [Minh chứng AWS](nghiem-thu-28-12.md)
+
+
+## Phần tăng thêm sau triển khai chiều 28/12
+
+Ước tính cho 30 ngày nếu bật lịch liên tục, 2.880 lượt kiểm kê và 300 lượt làm mới. Giả định mỗi trạng thái không quá 1 KiB, mỗi lần đọc nhất quán không quá 4 KiB.
+
+| Khoản | Phép tính | USD/tháng |
+|---|---|---:|
+| [CloudWatch](https://aws.amazon.com/cloudwatch/pricing/) | 4 alarm tiêu chuẩn × 1 metric × 0,10 USD | 0,400000 |
+| [DynamoDB](https://aws.amazon.com/dynamodb/pricing/on-demand/) ghi | 3 × 2.880 × 0,625 / 1.000.000 | 0,005400 |
+| DynamoDB đọc | 3 × (2.880 + 300) × 0,125 / 1.000.000 | 0,001193 |
+
+**Tăng khoảng 0,4066 USD/tháng**. Cộng với 1,1944 USD của mô hình gồm máy demo thành khoảng **1,6010 USD/tháng** trước ưu đãi. Nếu cả bốn alarm được miễn phí thì khoảng 1,2010 USD. Không giả định Lab chắc chắn được miễn phí. Chưa cộng các đợt phát sinh thêm email, log, lần gọi Relay hoặc lần thử lại vì chưa có tần suất dài hạn. Kịch bản này không phải hóa đơn thực tế.

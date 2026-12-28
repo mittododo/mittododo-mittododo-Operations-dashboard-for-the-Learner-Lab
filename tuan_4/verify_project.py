@@ -83,9 +83,8 @@ def check_cost_evidence(main):
 
 
 def check_links():
-    files = subprocess.check_output(
-        ["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"], cwd=ROOT
-    ).decode().split("\0")
+    from check_secrets import project_files
+    files = project_files()
     paths = set(filter(None, files))
     checked = 0
     for name in sorted(paths):
@@ -153,6 +152,7 @@ if __name__ == "__main__":
     run("week 2 smoke + refresh x10", PY, "tuan_2/test_local.py")
     run("week 3 regression", PY, "tuan_3/test_local.py")
     run("dashboard", "node", "--test", "tuan_3/test_dashboard.mjs")
+    run("operations and alarms", PY, "tuan_4/test_ops.py")
     run("notifications", PY, "tuan_4/test_notifications.py")
     run("Lab schedule controls (6 offline tests)", PY, "tuan_4/test_lab_schedules.py")
     run("email smoke defaults to dry run", PY, "tuan_2/test_email_aws.py")

@@ -1,5 +1,29 @@
 # Đề tài 655 · Triển khai và đối chiếu hệ thống
 
+## Mở lại sau đợt kiểm thử chiều 28/12
+
+Chờ Lab Ready, mở CloudShell us-east-1. Hai lịch đã được tạm dừng và xác minh DISABLED trước End Lab. Thư mục hoạt động là `~/upgrade655/tuan_2`. Không dùng lại token ở thư mục noon655.
+
+```bash
+cd ~/upgrade655/tuan_2
+python3 ~/lab_schedules.py resume --apply
+python3 ops.py rotate --hours 24
+python3 check_lab.py --inventory
+```
+
+Chỉ cần đổi khi hết hạn hoặc muốn thu hồi token. Đọc riêng tệp .demo-token, không quay màn hình lúc đọc. Khi cập nhật bị gián đoạn, kiểm tra trạng thái stack trước khi xử lý .demo-token.pending. Không đưa các tệp token lên Git. Dùng hướng dẫn tạo URL ký trước ở dưới.
+
+| Lệnh trong tuan_2 | Tác dụng |
+|---|---|
+| `python3 ops.py bucket --owner 24110012` | Chỉ dùng trên tài khoản mới. Dùng dòng export do lệnh in ra trước khi chạy deploy.sh. |
+| `python3 ops.py alarm-test` | Gửi một thư thử Inventory khi alarm đang OK. Kiểm tra lý do TEST 655 và giờ UTC. |
+| `python3 ops.py cleanup --owner "$owner"` | Chỉ xem trước. Lấy Owner theo lệnh ở biên bản bàn giao. |
+| `python3 ~/lab_schedules.py pause --apply` | Tạm dừng hai lịch trước khi kết thúc Lab. |
+
+Biến triển khai EC2_THRESHOLD, RDS_THRESHOLD, SAGEMAKER_THRESHOLD và EKS_THRESHOLD mặc định đều bằng 1. Giá trị được dùng ở cả Inventory và Relay. Ba alarm Lambda theo dõi Errors, alarm API theo dõi 5XXError của Learner Lab Week 2, stage week2. Kiểm tra log của đúng hàm hoặc Reader khi nhận thư. Alarm không phát hiện ngoại lệ mà ứng dụng đã bắt và xử lý thành trạng thái dữ liệu.
+
+
+
 **Cập nhật 28/12/2026 · us-east-1** · [Sơ đồ](bao-cao-tong-ket.md#kiến-trúc) · [Số liệu đã lược thông tin cá nhân](evidence/aws-27-12.json) · [Bàn giao](ban-giao.md)
 
 ## Biểu đồ và lịch sử
@@ -154,7 +178,7 @@ Trong tuan_2 của bản mã đầy đủ, chạy `python3 test_email_aws.py` đ
 
 ## Kiểm tra cục bộ và dọn máy
 
-Từ gốc repo, chạy `python tuan_4/verify_project.py` với Python 3.11 trở lên, Node.js 22 trở lên và Git. Lệnh chạy kiểm tra nhanh Tuần 2, 10 kiểm thử hồi quy, 6 kiểm thử giao diện, 7 kiểm thử thông báo và 6 kiểm thử quản lý và đối chiếu lịch. Lệnh cũng sinh hai mẫu CloudFormation, đối chiếu biên bản ngày 27/12 với cấu hình, kiểm tra sự hiện diện và định dạng hai ảnh JPEG, rồi rà mẫu bí mật trong văn bản. Quét mẫu không đọc nội dung hình ảnh, video hay kho nén. CI dùng cùng lệnh, không cần AWS credentials.
+Từ gốc repo, chạy `python tuan_4/verify_project.py` với Python 3.11 trở lên, Node.js 22 trở lên và Git. Lệnh chạy kiểm tra nhanh Tuần 2, 11 kiểm thử hồi quy, 6 kiểm thử giao diện, 9 kiểm thử thông báo, 5 kiểm thử vận hành và 6 kiểm thử quản lý và đối chiếu lịch. Lệnh cũng sinh hai mẫu CloudFormation, đối chiếu biên bản ngày 27/12 với cấu hình, kiểm tra sự hiện diện và định dạng hai ảnh JPEG, rồi rà mẫu bí mật trong văn bản. Quét mẫu không đọc nội dung hình ảnh, video hay kho nén. CI dùng cùng lệnh, không cần AWS credentials.
 
 Trong CloudShell ở thư mục tuan_2, chạy `python3 cleanup_demo.py` để chỉ kiểm kê. Muốn dừng máy, dùng `python3 cleanup_demo.py --stop ID_MAY_DEMO` với ID vừa kiểm tra. Script yêu cầu đúng một máy demo-dashboard-ec2 ở us-east-1 và không xóa ổ đĩa. Sau dừng, chạy `python3 check_lab.py --inventory`, xác nhận running 0, sau đó End Lab. Không dùng Reset Lab.
 

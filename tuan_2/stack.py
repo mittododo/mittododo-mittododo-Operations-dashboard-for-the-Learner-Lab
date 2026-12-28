@@ -36,10 +36,11 @@ res["VerificationSubscription"] = resource("AWS::SNS::Subscription", Protocol="s
     Endpoint=attr("VerificationQueue"), TopicArn=ref("Alerts"), RawMessageDelivery=True)
 res["VerificationSubscription"]["DependsOn"] = "QueuePolicy"
 
+limits = {s.upper()+"_THRESHOLD": ref(s+"Threshold") for s in ("Rds", "SageMaker", "Eks")}
 for name, handler, env in (
-    ("Inventory", "collector.inventory", {"TOPIC_ARN": ref("Alerts"), "RESOURCE_THRESHOLD": ref("Ec2Threshold")}),
+    ("Inventory", "collector.inventory", {"TOPIC_ARN": ref("Alerts"), **limits, "RESOURCE_THRESHOLD": ref("Ec2Threshold")}),
     ("Cost", "collector.cost", {"COST_THRESHOLD_USD": ref("CostThresholdUsd")}),
-    ("Reader", "reader.handler", {"TOKEN_HASH": ref("TokenHash"), "UI_ORIGIN": ref("UiOrigin")}),
+    ("Reader", "reader.handler", {"TOKEN_EXPIRES_AT": ref("TokenExpiresAt"), "TOKEN_HASH": ref("TokenHash"), "UI_ORIGIN": ref("UiOrigin")}),
 ):
     res[name] = resource("AWS::Lambda::Function", Runtime="python3.12", Handler=handler,
         Role=sub("arn:${AWS::Partition}:iam::${AWS::AccountId}:role/LabRole"),
@@ -93,6 +94,9 @@ parameters = {k: {"Type": "String"} for k in ("ArtifactBucket", "CodeKey", "Owne
 parameters["Ec2Threshold"] = {"Type": "String", "Default": "1", "AllowedPattern": "[1-9][0-9]*"}
 parameters["CostThresholdUsd"] = {"Type": "String", "Default": "10",
     "AllowedPattern": r"(?:[1-9][0-9]*(?:\.[0-9]{1,2})?|0\.(?:[1-9][0-9]?|0[1-9]))"}
+for s in ("Rds", "SageMaker", "Eks"):
+    parameters[s+"Threshold"] = dict(parameters["Ec2Threshold"])
+parameters["TokenExpiresAt"] = {"Type":"String", "AllowedPattern":"[0-9]{10}"}
 parameters["TokenHash"] = {"Type": "String", "NoEcho": True, "AllowedPattern": "[a-f0-9]{64}"}
 parameters["InventoryRate"] = {"Type": "String", "Default": "rate(15 minutes)",
                                "AllowedValues": ["rate(1 minute)", "rate(15 minutes)"]}

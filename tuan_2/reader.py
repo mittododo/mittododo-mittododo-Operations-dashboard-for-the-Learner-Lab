@@ -1,6 +1,7 @@
 """Read snapshots and cost cache. This handler has no Cost Explorer client."""
 import hashlib
 import hmac
+import time
 import json
 import os
 import re
@@ -35,7 +36,7 @@ def response(code, data, origin):
 def source_view(pk, hours):
     latest = load(pk, "LATEST")
     attempt = load(pk, "LAST_ATTEMPT")
-    alert = load(pk, "ALERT#COUNT") if pk.endswith("#EC2") else None
+    alert = load(pk, "ALERT#COUNT") if pk.startswith("INV#") else None
     view = {"status": "NO_DATA", "lastAttempt": attempt, "alert": alert}
     if latest:
         if pk.endswith("#EC2") and "details" in latest:
@@ -89,7 +90,7 @@ def handler(event, context):
                           "status": code, "dynamoRead": read, "costExplorerCalls": 0}))
         return response(code, payload, origin)
 
-    if not token or not hmac.compare_digest(hashlib.sha256(token.encode()).hexdigest(), os.environ["TOKEN_HASH"]):
+    if not token or time.time() >= int(os.environ.get("TOKEN_EXPIRES_AT", "0")) or not hmac.compare_digest(hashlib.sha256(token.encode()).hexdigest(), os.environ["TOKEN_HASH"]):
         return finish(401, {"error": "Unauthorized"})
     args = event.get("queryStringParameters") or {}
     try:

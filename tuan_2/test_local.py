@@ -36,7 +36,7 @@ def client(name):
     raise AssertionError("Unexpected AWS client " + name)
 
 
-env = {"TABLE_NAME": "offline", "TOKEN_HASH": hashlib.sha256(token.encode()).hexdigest(),
+env = {"TABLE_NAME": "offline", "TOKEN_EXPIRES_AT": "4102444800", "TOKEN_HASH": hashlib.sha256(token.encode()).hexdigest(),
        "UI_ORIGIN": origin, "AWS_REGION": "us-east-1"}
 with patch.dict(os.environ, env), patch.dict(sys.modules, {"boto3": SimpleNamespace(resource=resource,client=client)}):
     reader = importlib.import_module("reader")

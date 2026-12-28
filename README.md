@@ -1,5 +1,8 @@
 # Bảng điều khiển vận hành AWS Learner Lab
 
+**28/12 · Bản sau nghiệm thu chiều** · [Báo cáo nộp](tuan_4/bao-cao-nop.md) · [Mở lại Lab và đổi token](tuan_4/van-hanh.md). Hai lịch tạm dừng trước End Lab. Các mốc dưới đây thuộc các lần kiểm tra trước.
+
+
 **Sinh viên** — Trần Hữu Thành Đô  
 **Nhóm đề tài** — Monitoring & Operations
 

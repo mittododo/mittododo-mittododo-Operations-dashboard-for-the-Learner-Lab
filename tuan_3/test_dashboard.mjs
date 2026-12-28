@@ -68,7 +68,7 @@ test('dashboard renders fresh, stale, empty and missing snapshots distinctly', a
   assert.match(stale.text(), /RDS Dữ liệu cũ available · 3 Cập nhật UTC · 2026-01-01T00/);
   assert.match(empty.text(), /EKS Không có tài nguyên active · 0/);
   assert.equal(missing.text().trim(), 'SAGEMAKER Chưa có snapshot');
-  assert.match(state.ids.cost.text(), /2026-01-01 1.00 USD Ước tính/);
+  assert.match(state.ids.cost.text(), /2026-01-01 1[.]0000 USD Ước tính/);
   assert.equal(state.ids.status.textContent, 'Đã tải dữ liệu.');
   assert.equal(state.button.disabled, false);
   assert.equal(state.requests[0].options.headers.Authorization, 'Bearer local-fixture');
@@ -82,7 +82,7 @@ test('running EC2, monthly total independent of date filter, stale and cleared v
   const page = setup(reply);
   await page.refresh();
   assert.match(page.ids.machines.text(), /Dữ liệu cũ.*<lab> i-demo t3.micro Running/);
-  assert.match(page.ids.cost.text(), /10.2000 USD \/ 10 USD · Đã chạm ngưỡng/);
+  assert.match(page.ids.cost.text(), /10.2000 USD \/ 10[.]0000 USD · Đã chạm ngưỡng/);
   ec2.data.running = 0;
   await page.refresh();
   assert.equal(page.ids.machines.text(), '');
@@ -109,7 +109,11 @@ test('charts distinguish zero, missing dates and credits', async () => {
   page.ids.end.value='2026-12-04';
   await page.refresh();
   assert.match(page.ids.overview.text(),/EC2 · 0/);
-  assert.match(page.ids.spending.text(),/-2.4e-9.*12-02.*—.*12-03/);
+  for(const panel of [page.ids.spending,page.ids.cost]){
+    assert.doesNotMatch(panel.text(), /-0[.]0000|[0-9][eE][-+][0-9]/);
+    assert.match(panel.text(), /0[.]0000/);
+  }
+  assert.match(page.ids.spending.text(),/0[.]0000.*12-02.*—.*12-03/);
   assert.equal(page.requests.length,1);
 });
 

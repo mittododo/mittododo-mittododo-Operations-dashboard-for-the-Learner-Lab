@@ -1,5 +1,6 @@
 """Read-only post-deployment check. Store a filtered API response, never credentials."""
 import json
+import os
 import hashlib
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -24,7 +25,7 @@ def main():
             return json.load(response)
 
     s3 = boto3.client("s3", region_name=REGION)
-    obj = s3.get_object(Bucket="learner-lab-ops-dashboard-w1-2b7e1a", Key="dashboard/index.html")
+    obj = s3.get_object(Bucket=os.getenv("DASHBOARD_BUCKET","learner-lab-ops-dashboard-w1-2b7e1a"), Key="dashboard/index.html")
     html = obj["Body"].read()
     assert html == (root/"index.html").read_text().replace("__API_URL__", cfg["ApiUrl"]).encode()
     assert token.encode() not in html

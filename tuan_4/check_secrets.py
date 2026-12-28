@@ -1,5 +1,6 @@
 """Check common plaintext secrets in text files and reachable Git history. No values printed."""
 import re
+import os
 import subprocess
 from pathlib import Path
 
@@ -19,6 +20,13 @@ def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT)
 
 
+def project_files():
+    if (ROOT/".git").exists() or os.environ.get("GIT_DIR"):
+        return git("ls-files", "--cached", "--others", "--exclude-standard", "-z").decode().split("\0")
+    return [p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*")
+            if p.is_file() and "__pycache__" not in p.parts]
+
+
 def scan(label, body):
     if b"\0" in body:
         return
@@ -29,13 +37,16 @@ def scan(label, body):
 
 if __name__ == "__main__":
     findings = set()
-    names = git("ls-files", "--cached", "--others", "--exclude-standard", "-z").decode().split("\0")
+    names = project_files()
     for name in filter(None, names):
         path = ROOT / name
         if path.is_file() and not path.is_symlink():
             if path.name in (".demo-token", ".env", "credentials"):
                 findings.add((name, "private file"))
             scan(name, path.read_bytes())
+    if not (ROOT/".git").exists() and not os.environ.get("GIT_DIR"):
+        print("Source archive only, Git history unavailable. Findings:", len(findings))
+        raise SystemExit(bool(findings))
     history = git("log", "--all", "--full-history", "-m", "-p", "--no-ext-diff", "--format=commit %H")
     for commit in history.split(b"\ncommit "):
         scan(commit.splitlines()[0].decode()[:19], commit)

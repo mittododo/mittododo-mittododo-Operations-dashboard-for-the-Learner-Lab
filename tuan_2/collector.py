@@ -148,8 +148,8 @@ def inventory(event, context):
             results[service] = save(pk, run, "OK" if any(counts.values()) else "EMPTY",
                                     counts, details=details)
             results[service]["counts"] = counts
-            if service == "ec2":
-                alert(pk, run, counts["running"], int(os.environ.get("RESOURCE_THRESHOLD", "1")))
+            key = "RESOURCE_THRESHOLD" if service == "ec2" else service.upper() + "_THRESHOLD"
+            alert(pk, run, sum(counts.values()), int(os.environ.get(key, "1")))
         log("inventory", trigger=event.get("source", "manual"), id=event.get("id", context.aws_request_id),
             service=service, region=REGION, result=results[service])
     return results

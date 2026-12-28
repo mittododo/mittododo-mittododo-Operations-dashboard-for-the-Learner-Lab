@@ -1,5 +1,6 @@
 """Run real AWS verification and write a sanitized JSON record."""
 import json
+import os
 import pathlib
 import re
 import subprocess
@@ -12,7 +13,7 @@ from uuid import uuid4
 
 UTC = timezone.utc
 SERVICES = ("ec2", "rds", "sagemaker", "eks")
-BUCKET = "learner-lab-ops-dashboard-w1-2b7e1a"
+BUCKET = os.getenv("DASHBOARD_BUCKET","learner-lab-ops-dashboard-w1-2b7e1a")
 ORIGIN = f"https://{BUCKET}.s3.us-east-1.amazonaws.com"
 OUT = {v["OutputKey"]: v["OutputValue"] for v in json.loads(pathlib.Path("stack-outputs.json").read_text())}
 TOKEN = pathlib.Path(".demo-token").read_text().strip()
