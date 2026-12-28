@@ -97,10 +97,8 @@ DynamoDB on-demand phù hợp với tải thưa. Với 300 lượt làm mới v�
 
 Phiên chiều 28/12 ghi nhận 0 EC2 chạy ở cả hai vùng, bốn alarm OK và hai lịch DISABLED trước End Lab. Tại phút 09:16, video ghi nhận 0 EC2 tại us-east-1. Giữ hai stack, bucket và ổ gp3 8 GiB để phục vụ buổi bảo vệ. [Bàn giao và dọn tài nguyên](ban-giao.md)
 
-## AI hỗ trợ và phần sinh viên xác nhận
+## AI hỗ trợ 
 
-**Sinh viên.** Trần Hữu Thành Đô chọn ngưỡng chi phí 10 USD, xác nhận đăng ký SNS, tham gia đối chiếu T08, quay và thuyết minh thao tác bật, dừng EC2. Sinh viên quyết định phạm vi demo, yêu cầu phân biệt cảnh báo mô phỏng và cảnh báo thật, rà soát nội dung và tự thực hiện commit, push.
+**Phần có AI hỗ trợ.** ChatGPT/Codex hỗ trợ viết và sửa mã Lambda, CloudFormation, giao diện, đối chiếu CloudWatch với CloudTrail và soạn tài liệu. AI cũng hỗ trợ kịch bản video. Rà soát theo tiêu chí, qua đó phát hiện thiếu biểu đồ và điểm chưa rõ trong nhật ký.
 
-**Phần có AI hỗ trợ.** ChatGPT/Codex hỗ trợ viết và sửa mã Lambda, CloudFormation, giao diện và kiểm thử, vận hành CloudShell trong phiên được cấp quyền, đối chiếu CloudWatch với CloudTrail và soạn tài liệu. AI cũng hỗ trợ kịch bản, phụ đề, cân bằng âm lượng và đối chiếu các mốc trong video. Claude được dùng để rà soát theo tiêu chí, qua đó phát hiện thiếu biểu đồ và điểm chưa rõ trong nhật ký.
 
-**Cách kiểm chứng.** T08 dựa vào mã sự kiện và mốc giờ thay vì suy đoán thời điểm đóng Lab. Đối với cảnh báo, so thời gian quan sát và phiên bản trong thư với bản ghi API và log relay. Phần chi phí tách số trả về từ Cost Explorer, mức sử dụng Academy và ca thử 10 USD. [Nhật ký](worklog.md) · [Bằng chứng](nghiem-thu-28-12.md)
