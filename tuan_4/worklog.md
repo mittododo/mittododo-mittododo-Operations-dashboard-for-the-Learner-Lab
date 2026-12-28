@@ -37,4 +37,4 @@ Em phụ trách đề tài cá nhân, từ lựa chọn tình huống kiểm th�
 
 
 
-[Phân công và cách kiểm chứng kết quả AI](bao-cao-tong-ket.md#ai-hỗ-trợ-và-phần-sinh-viên-xác-nhận) · [Báo cáo tuần 4](bao-cao-nop.md)
+ [Báo cáo tuần 4](bao-cao-nop.md)
