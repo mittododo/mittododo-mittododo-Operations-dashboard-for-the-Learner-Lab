@@ -15,7 +15,7 @@ Em phụ trách đề tài cá nhân, từ lựa chọn tình huống kiểm th�
 | 3 | 26–28/12 | Xác nhận đăng ký SNS, kiểm tra bật và dừng EC2, đối chiếu email, cảnh báo trùng và CloudWatch Alarm | 1 | 0 | [EC2 và SNS](Tuan-4-Canh-bao-email-EC2.md) · [Alarm](evidence/live655-alarm.jpg) |
 | 4 | 22, 27–28/12 | Chọn ngưỡng 10 USD, rà dự toán tháng, đối chiếu ngân sách Lab và so sánh hai chế độ DynamoDB | 0 | 45 | [Chi phí](chi-phi-thang.md) · [Thử ngưỡng](evidence/cost-integration-27-12.json) |
 | 5 | 28/12 | Quay màn hình và thuyết minh video AWS-24110012.mp4 | 2 | 30 | [Mục lục video](demo.md) |
-| 6 | 22, 28/12 | Chuẩn bị kịch bản, rà sơ đồ và báo cáo, chọn minh chứng, kiểm tra phụ đề và âm thanh | 1 | 30 | [Báo cáo tổng kết](bao-cao-tong-ket.md) · [Mốc demo](README.md#video-demo) |
+| 6 | 22, 28/12 | Chuẩn bị kịch bản, rà sơ đồ và báo cáo, chọn minh chứng, kiểm tra phụ đề và âm thanh | 1 | 30 | [Báo cáo tổng kết](bao-cao-tong-ket.md) · [Mốc demo](demo.md) |
 | 7 | 22, 27–28/12 | Rà danh sách tài nguyên, trạng thái EC2, hai lịch và kết quả kết thúc phiên Lab | 0 | 30 | [Bàn giao](ban-giao.md) · [Kiểm kê](evidence/week4-inventory.json) |
 | 8 | 28/12 | Kiểm tra thay đổi, đồng bộ tài liệu với video, commit và push lên GitHub | 0 | 30 | [Hồ sơ tuần 4](README.md) · Commit `35f4367` và `f1a4541` |
 | | | **Tổng thời gian trực tiếp tuần 4** | **10** | **15** | [Kế hoạch tuần 4](../tuan_3/09-week4-plan.md) |
